@@ -19,6 +19,7 @@ Cada clase parte de una pregunta concreta y termina con mediciones reales en el 
 | --- | --- | --- |
 | 6 | [Sustancias puras y mezclas](evaluaciones/06-sustancias-puras-y-mezclas/) | Clasificación de la materia, esquemas de partículas, tablero para dibujar mezclas, soluciones, coloides y suspensiones, comprensión lectora (la leche como sistema coloidal). La página no guarda datos: los alumnos capturan el resultado de cada parte. |
 | 6 (recuperatorio) | [Preparación para el recuperatorio](evaluaciones/06-recuperatorio-preparacion/) | Repaso de las ideas centrales, 10 preguntas rápidas y 10 consignas con esquemas de partículas (identificar y dibujar elementos, compuestos y mezclas) y 8 consignas de comprensión lectora sobre el capítulo 2 del libro. La página no guarda datos. |
+| 1 (práctica) | [El método científico: guía de estudio y práctica](evaluaciones/01-metodo-cientifico-practica/) | Repaso de materia, método científico e informe de laboratorio, con 14 consignas (clasificar, identificar pasos, informe y caso de Arquímedes). La página no guarda datos. |
 
 ## Laboratorio
 
