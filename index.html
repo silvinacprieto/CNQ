@@ -18,41 +18,56 @@ a.clase:hover, a.clase:focus-visible { border-color: var(--accent); outline: non
 .clase .n { font-family: var(--font-mono); font-size: 28px; color: var(--accent); text-align: center; }
 .clase .t { font-family: var(--font-display); font-size: 24px; font-weight: 700; display: block; }
 .clase .d { font-size: 16px; color: var(--muted); }
-.pendiente { opacity: .55; }
+.seccion { display: grid; gap: 4px; margin-top: 12px; }
+.seccion p { margin: 0; color: var(--muted); }
 </style>
 </head>
 <body>
 <header class="top">
   <div class="kicker">CIENCIAS NATURALES – QUÍMICA · 1.ER AÑO</div>
-  <h1>Simuladores para las clases de Química</h1>
-  <p class="lead">Páginas interactivas para proyectar en el laboratorio y usar desde las netbooks. Todos los valores se pueden comprobar con la balanza, la probeta, la regla y el calibre.</p>
+  <h1>Páginas para las clases de Química</h1>
+  <p class="lead">Simuladores para proyectar en el laboratorio y páginas de práctica para usar desde las netbooks. Todos los valores se pueden comprobar con la balanza, la probeta, la regla y el calibre.</p>
 </header>
 <main>
+  <div class="seccion"><h2>Clases</h2></div>
   <div class="clases">
     <a class="clase" href="clases/01-materia-medicion-densidad/simuladores/">
       <span class="n">01</span>
-      <span><span class="t">Materia, medición y densidad</span><span class="d">Tres encuentros: materia y propiedades; perímetro, superficie y volumen; unidades y análisis dimensional; densidad, flotación y suelo.</span></span>
+      <span><span class="t">Materia, medición y densidad</span><span class="d">Tres encuentros: el problema de la corona y el TP N° 1 (¿el aire es materia?); propiedades, perímetro, área y volumen; tabla de saltos y despeje; densidad, modelo de partículas, flotación y suelo.</span></span>
     </a>
-    <div class="clase pendiente">
+    <a class="clase" href="clases/02-tabla-periodica/">
       <span class="n">02</span>
-      <span><span class="t">Próximamente</span></span>
-    </div>
+      <span><span class="t">Tabla periódica: primera aproximación</span><span class="d">Para quienes aprobaron la Evaluación N° 6. Guía de apuntes, tabla de los 118 elementos, entrenador de símbolos y nombres, partículas del átomo, isótopos y comprensión lectora del capítulo 3 del libro.</span></span>
+    </a>
   </div>
-  <h2 style="margin-top:12px">Autoevaluaciones</h2>
+
+  <div class="seccion">
+    <h2>Práctica y autoevaluaciones</h2>
+    <p>Estas páginas no guardan respuestas: al terminar cada parte, haz una captura de pantalla del resultado.</p>
+  </div>
   <div class="clases">
+    <a class="clase" href="evaluaciones/01-metodo-cientifico-practica/">
+      <span class="n">E1</span>
+      <span><span class="t">El método científico: guía de estudio y práctica</span><span class="d">Repaso de materia, método científico e informe de laboratorio (TP N° 1, TP N° 2 y Evaluación N° 1), con 14 consignas y el caso de Arquímedes.</span></span>
+    </a>
     <a class="clase" href="evaluaciones/06-sustancias-puras-y-mezclas/">
       <span class="n">E6</span>
-      <span><span class="t">Evaluación N° 6: Sustancias puras y mezclas</span><span class="d">Las mismas preguntas de la evaluación, con corrección y explicación inmediatas. La página no guarda respuestas: haz una captura del resultado de cada parte.</span></span>
+      <span><span class="t">Evaluación N° 6: Sustancias puras y mezclas</span><span class="d">Las mismas preguntas de la evaluación, con corrección y explicación inmediatas y un tablero para dibujar mezclas.</span></span>
+    </a>
+    <a class="clase" href="evaluaciones/06-recuperatorio-preparacion/">
+      <span class="n">R6</span>
+      <span><span class="t">Preparación para el recuperatorio de la Evaluación N° 6</span><span class="d">Repaso de las ideas centrales, preguntas rápidas, consignas con esquemas de partículas (identificar y dibujar elementos, compuestos y mezclas) y comprensión lectora del capítulo 2 del libro.</span></span>
     </a>
   </div>
-  <h2 style="margin-top:12px">Planificación</h2>
+
+  <div class="seccion"><h2>Planificación</h2></div>
   <div class="clases">
     <a class="clase" href="planificacion-2027/">
       <span class="n">27</span>
       <span><span class="t">Planificación de clases 2027</span><span class="d">Todas las clases del año, con las evaluaciones y los recuperatorios distribuidos, y la cobertura de los 24 aprendizajes.</span></span>
     </a>
   </div>
-  <p class="nota">Guías, fichas y código en el repositorio: <a href="https://github.com/silvinacprieto/CNQ">github.com/silvinacprieto/CNQ</a></p>
+  <p class="nota">Guías, fichas y código en el repositorio: <a href="https://github.com/silvinacprieto/CNQ">github.com/silvinacprieto/CNQ</a> · Ing. Agr. Silvina C. Prieto</p>
 </main>
 </body>
 </html>
