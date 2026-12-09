@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unidad A – Laboratorio, materia y método científico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../clases/01-materia-medicion-densidad/simuladores/estilo.css">
+<link rel="stylesheet" href="../../recursos/practica.css">
+<style>
+/* Pestañas: Teoría · Actividades en clase · Trabajos prácticos · Evaluación */
+.pestanas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 760px) { .pestanas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pestanas a {
+  display: grid; gap: 2px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink); text-decoration: none; min-height: 64px;
+}
+.pestanas a b { font-family: var(--font-display); font-size: 20px; }
+.pestanas a span { font-size: 13px; color: var(--muted); }
+.pestanas a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.pestanas a[aria-current="page"] span { color: inherit; opacity: .85; }
+.panel[hidden] { display: none; }
+.clase { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); overflow: hidden; }
+.clase > summary { list-style: none; cursor: pointer; padding: 16px 20px; display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; min-height: 64px; }
+.clase > summary::-webkit-details-marker { display: none; }
+.clase > summary .n { font-family: var(--font-mono); font-size: 22px; color: var(--accent); }
+.clase > summary .t { font-family: var(--font-display); font-size: 21px; font-weight: 700; }
+.clase > summary .f { font-size: 14px; color: var(--muted); display: block; font-family: var(--font-body); font-weight: 400; }
+.clase > summary::after { content: "▾"; font-size: 20px; color: var(--muted); }
+.clase[open] > summary::after { content: "▴"; }
+.clase .contenido { padding: 0 20px 20px; display: grid; gap: 14px; }
+.clase .contenido h3 { font-size: 19px; margin-top: 6px; }
+.clase .contenido p, .clase .contenido li { font-size: 17px; }
+.ap { font-size: 13px; color: var(--muted); font-family: var(--font-mono); }
+.recuadro { border-left: 4px solid var(--accent); background: var(--bg); padding: 12px 16px; border-radius: 0 10px 10px 0; }
+.recuadro.atencion { border-left-color: var(--warn); }
+.recuadro.lectura { border-left-color: #5a6fb0; }
+.definicion { font-size: 19px; font-weight: 600; }
+.libro { font-size: 15px; color: var(--muted); }
+.lectura-texto { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; line-height: 1.65; font-size: 17px; }
+.lectura-texto h4 { margin: 0 0 8px; font-size: 18px; }
+ol.consignas > li { margin-bottom: 8px; }
+.entrega { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.entrega div { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 15px; }
+.entrega b { display: block; font-size: 16px; margin-bottom: 4px; }
+.boton.cal { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+.modelo { font-size: 18px; font-style: italic; }
+.grilla-inst { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.inst { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px; text-align: center; color: #1d2320; font-size: 14px; }
+.inst svg { width: 100%; height: 110px; display: block; }
+.inst b { display: block; font-size: 15px; }
+.pictos { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.picto { display: grid; justify-items: center; gap: 6px; text-align: center; font-size: 15px; }
+.picto .rombo { width: 64px; height: 64px; transform: rotate(45deg); border: 5px solid #d62020; background: #fff; display: grid; place-items: center; border-radius: 4px; margin: 10px; }
+.picto .rombo span { transform: rotate(-45deg); font-size: 30px; line-height: 1; }
+.tabla-datos { border-collapse: collapse; }
+.tabla-datos th, .tabla-datos td { border: 1px solid var(--line); padding: 6px 12px; text-align: center; }
+.chequeo { display: grid; gap: 6px; }
+.panel { display: grid; gap: 14px; }
+.panel[hidden] { display: none; }
+.contenido a { color: var(--accent); }
+.chequeo label { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; cursor: pointer; }
+.chequeo input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; margin-top: 2px; }
+@media print {
+  nav.secciones, .pestanas, .no-imprimir { display: none !important; }
+  .panel[hidden] { display: none !important; }
+  .clase > summary::after { content: ""; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="kicker">CIENCIAS NATURALES – QUÍMICA · 1.ER AÑO · UNIDAD A · MARZO Y ABRIL</div>
+  <h1>Laboratorio, materia y método científico</h1>
+  <p class="lead">Cinco clases y una evaluación. Cada clase tiene su <strong>teoría</strong>, que se explica en clase; <strong>actividades</strong> para comprobar en el momento si se entendió; un <strong>trabajo práctico</strong> para resolver y entregar, con comprensión lectora y motricidad fina; y al final, la <strong>evaluación</strong>.</p>
+</header>
+
+<nav class="secciones" aria-label="Navegación">
+  <div class="fila">
+    <a class="volver" href="../../index.html">← Todas las páginas</a>
+    <a href="../../planificacion-2027/">Planificación 2027</a>
+    <button type="button" id="tema">Tema oscuro</button>
+  </div>
+</nav>
+
+<main>
+  <div class="pestanas" role="tablist" aria-label="Partes de la unidad">
+    <a href="#teoria" data-panel="teoria" role="tab"><b>1 · Teoría</b><span>Lo que se explica en clase</span></a>
+    <a href="#actividades" data-panel="actividades" role="tab"><b>2 · Actividades</b><span>Para resolver en clase</span></a>
+    <a href="#tp" data-panel="tp" role="tab"><b>3 · Trabajos prácticos</b><span>Para resolver y entregar</span></a>
+    <a href="#evaluacion" data-panel="evaluacion" role="tab"><b>4 · Evaluación</b><span>Martes 6 de abril</span></a>
+  </div>
+
+<!-- ======================================================== TEORÍA -->
+<section class="panel" id="panel-teoria" role="tabpanel" aria-label="Teoría">
+
+<details class="clase" open id="t1">
+  <summary><span class="n">C1</span><span><span class="t">Normas de seguridad en el laboratorio</span><span class="f">Martes 2 de marzo · Presentación del año</span></span></summary>
+  <div class="contenido">
+    <div class="ap">Aprendizaje 16 · Normas de seguridad</div>
+    <p>El laboratorio es el lugar donde ponemos a prueba nuestras ideas. Allí hay vidrio, fuego, electricidad y sustancias que pueden ser peligrosas. Las normas de seguridad no están para complicarnos: están para que <strong>nadie se lastime</strong> y para que los resultados sean confiables.</p>
+    <h3>Las normas que siempre se cumplen</h3>
+    <ul>
+      <li><strong>Escuchar y leer antes de hacer.</strong> Se trabaja solo con la indicación de la docente y siguiendo los pasos del protocolo.</li>
+      <li><strong>Ropa y pelo.</strong> Guardapolvo abrochado, pelo atado y calzado cerrado. Anteojos de seguridad cuando se indique.</li>
+      <li><strong>Nada a la boca.</strong> En el laboratorio no se come, no se bebe y nunca se prueba una sustancia.</li>
+      <li><strong>No oler de cerca.</strong> Si hay que reconocer un olor, se acerca el aire con la mano (se «abanica») hacia la nariz, sin acercar la cara al recipiente.</li>
+      <li><strong>Leer la etiqueta.</strong> Antes de usar una sustancia se lee su nombre y sus pictogramas de peligro.</li>
+      <li><strong>Calma y orden.</strong> No se corre, no se juega y la mesada queda libre de mochilas y camperas.</li>
+      <li><strong>Al calentar,</strong> la boca del tubo de ensayo apunta hacia donde no hay nadie.</li>
+      <li><strong>Avisar siempre.</strong> Si algo se rompe, se derrama o alguien se lastima, se avisa enseguida a la docente, aunque parezca poco.</li>
+      <li><strong>Al terminar,</strong> se ordena el material, los residuos van donde indica la docente y se lavan las manos.</li>
+    </ul>
+    <h3>Pictogramas de peligro</h3>
+    <p>Las etiquetas de los productos químicos usan rombos con borde rojo que indican el tipo de peligro. Se usan en casi todo el mundo.</p>
+    <div class="pictos">
+      <div class="picto"><div class="rombo"><span>🔥</span></div><b>Inflamable</b>Se prende fuego con facilidad (alcohol, nafta).</div>
+      <div class="picto"><div class="rombo"><span>☠️</span></div><b>Tóxico</b>Puede causar daños graves aunque sea en poca cantidad.</div>
+      <div class="picto"><div class="rombo"><span>🧪</span></div><b>Corrosivo</b>Quema la piel y daña los metales (ácidos fuertes, soda cáustica).</div>
+      <div class="picto"><div class="rombo"><span>❗</span></div><b>Irritante o nocivo</b>Irrita la piel, los ojos o las vías respiratorias.</div>
+      <div class="picto"><div class="rombo"><span>🐟</span></div><b>Peligro para el ambiente</b>Daña a los seres vivos del agua; no se tira por la pileta.</div>
+    </div>
+    <p class="nota">Los dibujos son una representación simplificada: en las etiquetas reales los símbolos son negros sobre fondo blanco.</p>
+    <div class="recuadro atencion"><strong>Antes de empezar cada clase:</strong> saber dónde están la salida, el matafuego, el botiquín y la pileta para lavarse.</div>
+    <p class="libro" data-libro="c1"></p>
+  </div>
+</details>
+
+<details class="clase" id="t2">
+  <summary><span class="n">C2</span><span><span class="t">Material e instrumentos de laboratorio</span><span class="f">Martes 9 de marzo · Probetas, embudos y filtros</span></span></summary>
+  <div class="contenido">
+    <div class="ap">Aprendizaje 17 · Material e instrumentos de laboratorio</div>
+    <p>Cada material tiene una función. Algunos sirven para <strong>contener</strong> o mezclar, otros para <strong>medir</strong> y otros para <strong>separar</strong>. Elegir el correcto es parte de trabajar bien.</p>
+    <div class="grilla-inst" id="instrumentos"></div>
+    <h3>Medir volúmenes: la probeta</h3>
+    <p>El vaso de precipitado tiene marcas, pero son aproximadas. Para medir un volumen con más exactitud se usa la <strong>probeta</strong>. Para leerla:</p>
+    <ul>
+      <li>se apoya sobre la mesada, en una superficie horizontal;</li>
+      <li>los ojos quedan a la altura del líquido;</li>
+      <li>se lee la parte de abajo de la curva que forma el agua, llamada <strong>menisco</strong>.</li>
+    </ul>
+    <p>La <strong>apreciación</strong> de un instrumento es el valor de su división más chica. En una probeta de 100 mL con divisiones de 1 mL no se puede leer con más detalle que 1 mL.</p>
+    <div class="recuadro">Para practicar la lectura de la probeta: <a href="../../clases/01-materia-medicion-densidad/simuladores/e1.html#probeta">simulador de la probeta</a>.</div>
+    <p class="libro" data-libro="c2"></p>
+  </div>
+</details>
+
+<details class="clase" id="t3">
+  <summary><span class="n">C3</span><span><span class="t">¿Qué es la materia?</span><span class="f">Martes 16 de marzo · TP N° 3: ¿el aire es materia?</span></span></summary>
+  <div class="contenido">
+    <div class="ap">Aprendizaje 1 · Concepto de materia</div>
+    <p class="definicion">Materia es todo aquello que tiene masa y ocupa un lugar en el espacio.</p>
+    <p>Es la <strong>regla de oro</strong>: para que algo sea materia tiene que cumplir las dos condiciones.</p>
+    <ul>
+      <li><strong>Masa:</strong> la cantidad de materia de un cuerpo. Se mide con la balanza, en gramos (g) o kilogramos (kg). Un celular tiene más masa que una pluma.</li>
+      <li><strong>Volumen:</strong> el lugar que ocupa un cuerpo. Se mide en litros (L), mililitros (mL) o centímetros cúbicos (cm³). Una botella de 1 L ocupa más lugar que una de 0,5 L.</li>
+    </ul>
+    <p>La mesa, el agua y la netbook son materia: los vemos, tienen masa y ocupan lugar. La luz, el sonido y el calor <strong>no</strong> son materia: son formas de energía, no tienen masa ni ocupan lugar.</p>
+    <div class="recuadro"><strong>El gran desafío: lo invisible.</strong> El aire nos rodea todo el tiempo, pero no lo vemos. ¿Cumple con la regla de oro? Eso es lo que vamos a averiguar en el TP N° 3, siguiendo el método científico.</div>
+    <h3>Masa y peso no son lo mismo</h3>
+    <p>La masa es la cantidad de materia y no cambia de un lugar a otro. El peso es la fuerza con la que la Tierra atrae a un cuerpo. En la Luna, un astronauta tiene la misma masa, pero pesa unas seis veces menos. En química trabajamos con la masa.</p>
+    <div class="recuadro">Simulador para proyectar: <a href="../../clases/01-materia-medicion-densidad/simuladores/e1.html#aire">la pelota en la balanza</a> y <a href="../../clases/01-materia-medicion-densidad/simuladores/e1.html#materia">¿es materia o no?</a></div>
+    <p class="libro" data-libro="c3"></p>
+  </div>
+</details>
+
+<details class="clase" id="t4">
+  <summary><span class="n">C4</span><span><span class="t">El método científico: exploración, observación e hipótesis</span><span class="f">Martes 23 de marzo</span></span></summary>
+  <div class="contenido">
+    <div class="ap">Aprendizajes 19 y 20 · Exploraciones · Hipótesis</div>
+    <p>La ciencia no es una receta rígida: es una forma organizada de buscar respuestas y de comprobarlas con evidencias. La organizamos en cinco pasos.</p>
+    <ol>
+      <li><strong>Pregunta:</strong> el problema que genera la duda. <em>¿El aire es materia?</em></li>
+      <li><strong>Hipótesis:</strong> una posible respuesta, basada en lo que ya sabemos, que se puede poner a prueba. <em>Si el aire es materia, entonces un globo inflado tendrá más masa que uno desinflado.</em></li>
+      <li><strong>Experimentación:</strong> la prueba que diseñamos para comprobar la hipótesis.</li>
+      <li><strong>Registro:</strong> la anotación ordenada de los datos y de lo que observamos.</li>
+      <li><strong>Conclusión:</strong> la respuesta a la pregunta. ¿Los datos apoyan o rechazan la hipótesis?</li>
+    </ol>
+    <h3>Observar no es lo mismo que suponer</h3>
+    <p>Una <strong>observación</strong> es lo que registramos con los sentidos o con un instrumento: «la regla se inclinó hacia el globo inflado». Una <strong>interpretación</strong> es lo que pensamos que eso significa: «el globo inflado tiene más masa». Primero se observa y se registra; después se interpreta.</p>
+    <h3>¿Cómo es una buena hipótesis?</h3>
+    <ul>
+      <li>Responde a la pregunta del problema.</li>
+      <li>Se puede <strong>poner a prueba</strong> con un experimento o una observación.</li>
+      <li>Se escribe como una afirmación, muchas veces con la forma <em>«Si…, entonces…»</em>.</li>
+      <li>Puede resultar correcta o incorrecta: una hipótesis rechazada también nos enseña algo.</li>
+    </ul>
+    <p>«Los globos son lindos» no es una hipótesis: no responde a ninguna pregunta ni se puede comprobar.</p>
+    <p class="libro" data-libro="c4"></p>
+  </div>
+</details>
+
+<details class="clase" id="t5">
+  <summary><span class="n">C5</span><span><span class="t">Datos, conclusiones e informe de laboratorio</span><span class="f">Martes 30 de marzo</span></span></summary>
+  <div class="contenido">
+    <div class="ap">Aprendizajes 18 y 21 · Datos e informes de laboratorio · Conclusiones</div>
+    <h3>Registrar datos</h3>
+    <p>Los datos se anotan <strong>en el momento</strong>, ordenados en una tabla, con su <strong>unidad</strong> y con la cantidad de decimales que permite el instrumento. Un dato sin unidad no sirve: «45» puede ser 45 g, 45 mL o 45 cm.</p>
+    <h3>Sacar una conclusión</h3>
+    <p>La conclusión <strong>responde la pregunta</strong> del problema usando los datos como evidencia, y dice si la hipótesis se <strong>acepta</strong> o se <strong>rechaza</strong>. No se inventan datos ni se concluye algo que los datos no muestran.</p>
+    <h3>El informe de laboratorio</h3>
+    <p>La ciencia necesita comunicarse. El informe tiene que permitir que cualquier persona repita la actividad y llegue a las mismas conclusiones. Tiene seis partes:</p>
+    <ol>
+      <li><strong>Encabezado:</strong> institución, asignatura, año y división, autores y título del TP.</li>
+      <li><strong>Introducción:</strong> marco teórico (un párrafo breve), el problema, el objetivo y la hipótesis (lo que creías antes de experimentar).</li>
+      <li><strong>Materiales y métodos:</strong> los elementos usados y los pasos seguidos, siempre en <strong>tiempo pasado</strong> y con tus propias palabras.</li>
+      <li><strong>Resultados:</strong> las observaciones y los datos. <strong>Solo los datos</strong>: todavía no se explica nada.</li>
+      <li><strong>Conclusión:</strong> la respuesta a la pregunta, basada en los resultados, y si la hipótesis era correcta o incorrecta.</li>
+      <li><strong>Bibliografía:</strong> las fuentes consultadas para el marco teórico.</li>
+    </ol>
+    <p class="libro" data-libro="c5"></p>
+  </div>
+</details>
+</section>
+
+<!-- ======================================================== ACTIVIDADES -->
+<section class="panel" id="panel-actividades" role="tabpanel" aria-label="Actividades en clase" hidden>
+  <p class="pregunta">Se resuelven en clase, enseguida después de la explicación. Cada respuesta se corrige en el momento. La página no guarda tus respuestas.</p>
+  <details class="clase" open><summary><span class="n">C1</span><span><span class="t">¿Seguro o peligroso?</span><span class="f">Normas de seguridad y pictogramas</span></span></summary><div class="contenido"><div id="act1"></div></div></details>
+  <details class="clase"><summary><span class="n">C2</span><span><span class="t">¿Qué material uso?</span><span class="f">Material e instrumentos de laboratorio</span></span></summary><div class="contenido"><div id="act2"></div></div></details>
+  <details class="clase"><summary><span class="n">C3</span><span><span class="t">¿Es materia?</span><span class="f">La regla de oro: masa y volumen</span></span></summary><div class="contenido"><div id="act3"></div></div></details>
+  <details class="clase"><summary><span class="n">C4</span><span><span class="t">Pasos, observaciones e hipótesis</span><span class="f">El método científico</span></span></summary><div class="contenido"><div id="act4"></div></div></details>
+  <details class="clase"><summary><span class="n">C5</span><span><span class="t">¿En qué parte del informe va?</span><span class="f">Datos, conclusiones e informe</span></span></summary><div class="contenido"><div id="act5"></div></div></details>
+</section>
+
+<!-- ======================================================== TRABAJOS PRÁCTICOS -->
+<section class="panel" id="panel-tp" role="tabpanel" aria-label="Trabajos prácticos" hidden>
+  <div class="entrega">
+    <div><b>1 · Versión digital</b>Resuelve el TP en la copia de Google Docs que la docente comparte en Classroom y entrégalo allí. Nombra el archivo así: <em>TPN°X_ApellidoInicial</em>.</div>
+    <div><b>2 · Versión en papel</b>Copia el TP a mano en tu carpeta de Química, completo, prolijo y legible. Se entrega en clase.</div>
+    <div><b>3 · Motricidad fina</b>Imprime la hoja de caligrafía (o usa una hoja de doble pauta) y copia el texto en imprenta y en cursiva. Se entrega en clase.</div>
+  </div>
+
+<details class="clase" open id="tp1">
+  <summary><span class="n">TP 1</span><span><span class="t">Seguridad en el laboratorio</span><span class="f">Clase 1 · Entrega: martes 9 de marzo</span></span></summary>
+  <div class="contenido">
+    <h3>Parte A · Comprensión lectora</h3>
+    <div class="lectura-texto">
+      <h4>Una tarde en el laboratorio</h4>
+      <p>El jueves, Tomás y Lucía llegaron tarde al laboratorio. Dejaron las mochilas sobre la mesada y, sin esperar la explicación, empezaron a trabajar. Lucía tenía el pelo suelto y el guardapolvo desabrochado.</p>
+      <p>La docente había dejado en la mesada un frasco sin rótulo. Tomás lo destapó, acercó la nariz y aspiró fuerte para saber qué era. «Huele a vinagre», dijo. Mientras tanto, Lucía calentaba agua en un tubo de ensayo y, para mirar mejor, apuntó la boca del tubo hacia su compañero.</p>
+      <p>Al terminar, Tomás golpeó sin querer un vaso de precipitado, que se rajó. Como nadie lo vio, lo guardó en el armario. Antes de irse, compartieron un paquete de galletitas sobre la mesada, todavía mojada.</p>
+    </div>
+    <ol class="consignas">
+      <li>Haz una lista de todas las normas de seguridad que no se cumplieron en el texto. Deberías encontrar al menos siete.</li>
+      <li>Para cada error, escribe qué tendrían que haber hecho Tomás y Lucía.</li>
+      <li>¿Por qué fue peligroso que Tomás guardara el vaso rajado sin avisar? ¿A quién podría afectar?</li>
+      <li>¿Qué tendría que haber tenido el frasco para que Tomás supiera qué contenía sin olerlo?</li>
+    </ol>
+    <h3>Parte B · Producción</h3>
+    <ol class="consignas" start="5">
+      <li>Diseña un cartel para la puerta del laboratorio con cinco normas que consideres las más importantes. Cada norma debe tener un dibujo.</li>
+      <li>Dibuja tres pictogramas de peligro y escribe qué significa cada uno y un ejemplo de producto que lo lleve.</li>
+    </ol>
+    <h3>Parte C · Motricidad fina</h3>
+    <p class="modelo" data-cal="TP N° 1 · Seguridad en el laboratorio">En el laboratorio trabajo con calma, sigo las indicaciones de la docente y nunca pruebo ni huelo directamente una sustancia.</p>
+  </div>
+</details>
+
+<details class="clase" id="tp2">
+  <summary><span class="n">TP 2</span><span><span class="t">Material de laboratorio</span><span class="f">Clase 2 · Entrega: martes 16 de marzo</span></span></summary>
+  <div class="contenido">
+    <h3>Parte A · Comprensión lectora</h3>
+    <div class="lectura-texto">
+      <h4>El vaso, la probeta y el embudo</h4>
+      <p>Martina necesitaba exactamente 75 mL de agua para un experimento. Tomó un vaso de precipitado de 250 mL, lo llenó hasta la marca de 75 y siguió. Cuando la docente controló, el vaso tenía en realidad 81 mL: las marcas del vaso son solo una guía, porque su forma ancha hace que una pequeña diferencia de altura sea mucho volumen.</p>
+      <p>La docente le pidió que repitiera la medición con una probeta de 100 mL. Martina la apoyó sobre la mesada, se agachó hasta que sus ojos quedaron a la altura del agua y leyó la parte de abajo de la curva que forma el líquido. Esta vez midió 75 mL con una apreciación de 1 mL.</p>
+      <p>Después tuvo que separar arena del agua. Dobló un papel de filtro en cuatro, lo abrió como un cono, lo colocó dentro del embudo y lo mojó para que se pegara a las paredes. Al volcar la mezcla, el agua pasó y la arena quedó retenida en el papel.</p>
+    </div>
+    <ol class="consignas">
+      <li>¿Por qué el vaso de precipitado no sirvió para medir 75 mL? Explícalo con tus palabras.</li>
+      <li>Escribe los tres cuidados que tuvo Martina al leer la probeta.</li>
+      <li>¿Qué significa que la probeta tenga una apreciación de 1 mL?</li>
+      <li>Ordena los pasos para armar un filtro, según el texto.</li>
+      <li>En la filtración, ¿qué pasa a través del papel y qué queda retenido?</li>
+    </ol>
+    <h3>Parte B · Producción</h3>
+    <ol class="consignas" start="6">
+      <li>Dibuja en tu carpeta seis materiales de laboratorio, escribe su nombre y para qué sirve cada uno. Clasifícalos en: para contener, para medir, para separar.</li>
+    </ol>
+    <h3>Parte C · Motricidad fina</h3>
+    <p class="modelo" data-cal="TP N° 2 · Material de laboratorio">La probeta sirve para medir volúmenes de líquidos. Se lee con los ojos a la altura del líquido, en la parte de abajo del menisco.</p>
+  </div>
+</details>
+
+<details class="clase" id="tp3">
+  <summary><span class="n">TP 3</span><span><span class="t">¿El aire es materia? Informe de laboratorio</span><span class="f">Clase 3 · Informe de laboratorio · Entrega: martes 23 de marzo</span></span></summary>
+  <div class="contenido">
+    <div class="recuadro"><strong>Objetivo:</strong> comprobar experimentalmente que el aire tiene masa y volumen.</div>
+    <h3>Parte A · La experiencia</h3>
+    <p><strong>Materiales:</strong> una pelota desinflada, un inflador de mano y la balanza de precisión. Si la balanza no está disponible, se arma la balanza de globos: dos globos iguales, una regla de madera, hilo, cinta adhesiva, tijera y un alfiler.</p>
+    <ol class="consignas">
+      <li>Antes de empezar, escribe tu <strong>hipótesis</strong>: ¿qué va a pasar con la masa de la pelota al inflarla?</li>
+      <li>Mide la masa de la pelota desinflada. Inflala de a cinco bombeos y registra la masa cada vez, en una tabla con su unidad.</li>
+      <li>Anota también qué pasa con el tamaño de la pelota.</li>
+    </ol>
+    <table class="tabla-datos"><thead><tr><th>Bombeos</th><th>Masa de la pelota (g)</th><th>¿La pelota crece?</th></tr></thead><tbody><tr><td>0</td><td></td><td></td></tr><tr><td>5</td><td></td><td></td></tr><tr><td>10</td><td></td><td></td></tr><tr><td>20</td><td></td><td></td></tr><tr><td>30</td><td></td><td></td></tr></tbody></table>
+    <h3>Parte B · El informe</h3>
+    <p>Escribe el informe con sus seis partes: encabezado, introducción (marco teórico, problema, objetivo e hipótesis), materiales y métodos (en tiempo pasado), resultados (solo los datos), conclusión (¿el aire es materia? ¿tu hipótesis era correcta?) y bibliografía. Usa el modelo de informe que está en Classroom y <strong>borra el texto de ayuda en azul</strong> antes de entregar.</p>
+    <h3>Parte C · Comprensión lectora</h3>
+    <div class="lectura-texto">
+      <h4>El aire que no vemos</h4>
+      <p>El aire es una mezcla de gases. Casi 78 de cada 100 partes son nitrógeno y unas 21 son oxígeno, el gas que respiramos. El resto es argón, un poco de dióxido de carbono y vapor de agua.</p>
+      <p>Aunque parezca que no tiene masa, un litro de aire tiene una masa de aproximadamente 1,2 gramos. Parece muy poco, pero un aula de 7 m de largo, 6 m de ancho y 3 m de alto contiene unos 126 000 litros de aire: ¡cerca de 150 kilogramos! Es como si en el aula hubiera, sin que lo notemos, dos personas adultas más.</p>
+      <p>El aire también ocupa lugar. Si se empuja un vaso boca abajo dentro de una pileta con agua, el agua no llega hasta el fondo del vaso: el aire que quedó adentro ocupa ese espacio y no la deja entrar.</p>
+    </div>
+    <ol class="consignas" start="4">
+      <li>¿Qué gases forman el aire? ¿Cuál es el más abundante?</li>
+      <li>¿Qué masa tienen 10 litros de aire? Escribe la cuenta.</li>
+      <li>¿Qué experiencia del texto muestra que el aire ocupa lugar? Explícala con tus palabras.</li>
+      <li>Con la información del texto, ¿el aire cumple la regla de oro? Justifica.</li>
+    </ol>
+    <h3>Parte D · Motricidad fina</h3>
+    <p class="modelo" data-cal="TP N° 3 · ¿El aire es materia?">La materia es todo aquello que tiene masa y ocupa un lugar en el espacio. El aire tiene masa y ocupa lugar: el aire es materia.</p>
+  </div>
+</details>
+
+<details class="clase" id="tp4">
+  <summary><span class="n">TP 4</span><span><span class="t">El método científico en la historia</span><span class="f">Clase 4 · Entrega: martes 30 de marzo</span></span></summary>
+  <div class="contenido">
+    <h3>Parte A · Comprensión lectora</h3>
+    <div class="lectura-texto">
+      <h4>El médico que pidió lavarse las manos</h4>
+      <p>En 1847, en un gran hospital de Viena, morían muchas mujeres después de dar a luz, a causa de una enfermedad llamada fiebre puerperal. El médico húngaro Ignaz Semmelweis observó algo extraño: el hospital tenía dos salas de maternidad, y en la sala atendida por médicos y estudiantes morían muchas más mujeres que en la sala atendida por parteras.</p>
+      <p>Semmelweis buscó la causa. Ese mismo año, un colega se cortó con un bisturí mientras hacía una autopsia y murió con síntomas parecidos a los de las madres. Entonces pensó: los médicos y los estudiantes iban de la sala de autopsias a la maternidad sin lavarse; quizás llevaban en las manos algo de los cadáveres que enfermaba a las pacientes. Las parteras no hacían autopsias.</p>
+      <p>Para ponerlo a prueba, ordenó que todos se lavaran las manos con una solución de cal clorada antes de atender a las pacientes. En pocos meses, las muertes en la sala de los médicos bajaron mucho y quedaron por debajo de 2 de cada 100 partos.</p>
+      <p>Aunque los datos eran claros, muchos médicos de la época no le creyeron. Años después, cuando se descubrió que los microbios causan enfermedades, se entendió que Semmelweis tenía razón.</p>
+    </div>
+    <ol class="consignas">
+      <li>¿Cuál era el <strong>problema</strong> que quería resolver Semmelweis? Escríbelo como pregunta.</li>
+      <li>¿Qué <strong>observaciones</strong> hizo? Escribe dos.</li>
+      <li>¿Cuál fue su <strong>hipótesis</strong>? Escríbela con la forma «Si…, entonces…».</li>
+      <li>¿Qué <strong>experimento</strong> hizo para ponerla a prueba?</li>
+      <li>¿Qué <strong>datos</strong> obtuvo y cuál fue la <strong>conclusión</strong>?</li>
+      <li>¿Por qué crees que algunos médicos no le creyeron? ¿Qué nos enseña esta historia sobre la ciencia?</li>
+    </ol>
+    <h3>Parte B · Producción</h3>
+    <ol class="consignas" start="7">
+      <li>Observa algo de tu casa que te genere una pregunta (por ejemplo: ¿por qué el pan se pone duro?). Escribe la pregunta, una observación y una hipótesis que se pueda poner a prueba.</li>
+    </ol>
+    <h3>Parte C · Motricidad fina</h3>
+    <p class="modelo" data-cal="TP N° 4 · El método científico">Una hipótesis es una posible respuesta al problema, que se puede poner a prueba con un experimento.</p>
+  </div>
+</details>
+
+<details class="clase" id="tp5">
+  <summary><span class="n">TP 5</span><span><span class="t">Datos, conclusiones e informe</span><span class="f">Clase 5 · Entrega: lunes 5 de abril, en la tutoría de repaso</span></span></summary>
+  <div class="contenido">
+    <h3>Parte A · Comprensión lectora: el informe de Bruno</h3>
+    <p>Bruno quería saber si las semillas de poroto necesitan agua para germinar. Lee su informe y busca los errores.</p>
+    <div class="lectura-texto">
+      <h4>Informe: ¿las semillas necesitan agua para germinar?</h4>
+      <p><strong>Hipótesis:</strong> las semillas son muy lindas.</p>
+      <p><strong>Materiales y métodos:</strong> pongo diez semillas en un frasco con algodón mojado y otras diez en un frasco con algodón seco. Los dejo cinco días en la ventana.</p>
+      <p><strong>Resultados:</strong> en el frasco con algodón mojado germinaron 9 semillas, porque el agua las ablanda y las despierta. En el frasco seco germinaron 0.</p>
+      <p><strong>Conclusión:</strong> las semillas necesitan luz para germinar.</p>
+    </div>
+    <ol class="consignas">
+      <li>¿Por qué la hipótesis de Bruno no es una hipótesis? Escribe una correcta.</li>
+      <li>¿En qué tiempo verbal tendría que estar escrita la parte de materiales y métodos? Reescríbela.</li>
+      <li>En los resultados hay una explicación que no corresponde a esa parte. ¿Cuál es? ¿Dónde tendría que ir?</li>
+      <li>¿La conclusión responde a la pregunta del problema? ¿Los datos permiten hablar de la luz? Escribe una conclusión correcta.</li>
+      <li>Arma una tabla con los resultados de Bruno, con títulos y unidades.</li>
+    </ol>
+    <h3>Parte B · Motricidad fina</h3>
+    <p class="modelo" data-cal="TP N° 5 · El informe de laboratorio">En los resultados escribo solo los datos. Las explicaciones van en la conclusión, donde respondo la pregunta y digo si la hipótesis se acepta o se rechaza.</p>
+  </div>
+</details>
+</section>
+
+<!-- ======================================================== EVALUACIÓN -->
+<section class="panel" id="panel-evaluacion" role="tabpanel" aria-label="Evaluación" hidden>
+  <div class="clase">
+   <div class="contenido" style="padding-top:20px">
+    <h2>Evaluación 1: laboratorio, materia y método científico</h2>
+    <p class="pregunta"><strong>Martes 6 de abril.</strong> Tutoría de repaso: lunes 5 de abril. Recuperatorios: R1 el martes 13 de abril y R2 el martes 20 de abril.</p>
+    <h3>¿Qué tengo que saber?</h3>
+    <div class="chequeo" id="chequeo"></div>
+    <h3>Repaso con corrección inmediata</h3>
+    <p class="nota">Diez preguntas que mezclan todos los temas de la unidad. La página no guarda tus respuestas.</p>
+    <div id="repaso"></div>
+    <h3>Para seguir practicando</h3>
+    <p><a href="../../evaluaciones/01-metodo-cientifico-practica/">El método científico: guía de estudio y práctica</a> (con el caso de Arquímedes).</p>
+    <div class="recuadro atencion"><strong>La evaluación se hace en clase.</strong> La docente comparte el enlace del formulario en Classroom el día de la evaluación.</div>
+   </div>
+  </div>
+</section>
+</main>
+<footer>Unidad A · Ciencias Naturales – Química · 1.er año · Ing. Agr. Silvina C. Prieto. Esta página no guarda datos.</footer>
+
+<script src="../../recursos/practica.js"></script>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+/* ---------- Tema ---------- */
+(() => { const b = $("#tema"), raiz = document.documentElement; let t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const ap = () => { raiz.dataset.theme = t; b.textContent = t === "dark" ? "Tema claro" : "Tema oscuro"; }; ap();
+  b.addEventListener("click", () => { t = t === "dark" ? "light" : "dark"; ap(); }); })();
+
+/* ---------- Pestañas (cada parte tiene su dirección, para compartirla en Classroom) ---------- */
+function mostrarPanel() {
+  const id = (location.hash || "#teoria").slice(1).split("-")[0];
+  const valido = ["teoria", "actividades", "tp", "evaluacion"].includes(id) ? id : "teoria";
+  $$(".panel").forEach(p => p.hidden = p.id !== "panel-" + valido);
+  $$(".pestanas a").forEach(a => a.setAttribute("aria-current", a.dataset.panel === valido ? "page" : "false"));
+}
+addEventListener("hashchange", mostrarPanel); mostrarPanel();
+
+/* ---------- Páginas del libro (la docente las completa acá; si están vacías no se muestran) ---------- */
+const LIBRO = { c1: "", c2: "", c3: "", c4: "", c5: "" };
+$$("[data-libro]").forEach(p => { const t = LIBRO[p.dataset.libro]; if (t) p.textContent = "📖 En el libro: " + t; else p.remove(); });
+
+/* ---------- Materiales de laboratorio (dibujos simples) ---------- */
+const V = "#1d2320", A = "#9fd0ea";
+const INST = [
+  ["Vaso de precipitado", "Contener, mezclar y calentar líquidos. Sus marcas son aproximadas.", `<path d="M38 22 h44 v70 q0 6 -6 6 h-32 q-6 0 -6 -6z" fill="${A}" fill-opacity=".5" stroke="${V}" stroke-width="2.5"/><path d="M34 20 h6" stroke="${V}" stroke-width="2.5"/><path d="M44 50h10M44 66h10M44 82h10" stroke="${V}" stroke-width="1.5"/>`],
+  ["Probeta", "Medir volúmenes de líquidos con más exactitud.", `<rect x="52" y="10" width="18" height="84" fill="none" stroke="${V}" stroke-width="2.5"/><rect x="53" y="50" width="16" height="44" fill="${A}" fill-opacity=".6"/><path d="M38 96 h46" stroke="${V}" stroke-width="4"/><path d="M53 20h6M53 30h6M53 40h6M53 50h6M53 60h6M53 70h6M53 80h6" stroke="${V}" stroke-width="1.3"/>`],
+  ["Erlenmeyer", "Mezclar y calentar líquidos sin que salpiquen.", `<path d="M52 12 h16 v28 l24 50 q2 6 -4 6 h-56 q-6 0 -4 -6 l24 -50z" fill="none" stroke="${V}" stroke-width="2.5"/><path d="M38 70 l44 0 l10 20 q2 6 -4 6 h-56 q-6 0 -4 -6z" fill="${A}" fill-opacity=".6"/>`],
+  ["Tubo de ensayo y gradilla", "Hacer pruebas con poca cantidad de sustancia.", `<path d="M30 40 h60 M30 40 v56 M90 40 v56" stroke="#a0522d" stroke-width="4" fill="none"/><path d="M45 14 v62 q0 8 7 8 q7 0 7 -8 v-62" fill="none" stroke="${V}" stroke-width="2.5"/><path d="M45 56 v20 q0 8 7 8 q7 0 7 -8 v-20z" fill="${A}" fill-opacity=".6"/><path d="M66 14 v62 q0 8 7 8 q7 0 7 -8 v-62" fill="none" stroke="${V}" stroke-width="2.5"/>`],
+  ["Embudo y papel de filtro", "Separar un sólido de un líquido (filtración).", `<path d="M28 18 h64 l-26 40 v36 h-12 v-36z" fill="none" stroke="${V}" stroke-width="2.5"/><path d="M36 22 h48 l-24 34z" fill="#f4f1e6" stroke="#8a8170" stroke-width="1.5"/>`],
+  ["Pipeta", "Tomar y medir volúmenes pequeños de líquido.", `<path d="M58 4 v40 q-8 4 -8 12 q0 8 8 12 v30 l2 6 l2 -6 v-30 q8 -4 8 -12 q0 -8 -8 -12 v-40" fill="none" stroke="${V}" stroke-width="2.2"/><path d="M52 56 q0 -6 8 -10 q8 4 8 10 q0 6 -8 10 q-8 -4 -8 -10z" fill="${A}" fill-opacity=".6"/>`],
+  ["Varilla de vidrio", "Revolver y ayudar a volcar líquidos.", `<rect x="57" y="6" width="6" height="94" rx="3" fill="#e6f2f7" stroke="${V}" stroke-width="2"/>`],
+  ["Balanza", "Medir la masa de los cuerpos.", `<rect x="18" y="62" width="84" height="32" rx="5" fill="#e6e9e7" stroke="${V}" stroke-width="2.5"/><rect x="40" y="70" width="40" height="14" rx="2" fill="#b9c4a6" stroke="${V}"/><rect x="30" y="52" width="60" height="8" rx="2" fill="#cfd5d2" stroke="${V}" stroke-width="2"/>`],
+  ["Termómetro", "Medir la temperatura.", `<rect x="55" y="8" width="10" height="76" rx="5" fill="#fff" stroke="${V}" stroke-width="2.2"/><circle cx="60" cy="90" r="9" fill="#d62020" stroke="${V}" stroke-width="2.2"/><rect x="58" y="40" width="4" height="46" fill="#d62020"/>`],
+  ["Mechero", "Calentar, con cuidado y siempre con la docente.", `<path d="M44 92 h32 l-6 -40 h-20z" fill="#cfd5d2" stroke="${V}" stroke-width="2.5"/><path d="M60 50 q-12 -14 0 -40 q12 26 0 40z" fill="#5a8be0" stroke="#2b56a8" stroke-width="1.5"/>`]
+];
+$("#instrumentos").innerHTML = INST.map(([n, u, s]) => `<div class="inst"><svg viewBox="0 0 120 100" role="img" aria-label="${n}">${s}</svg><b>${n}</b>${u}</div>`).join("");
+
+/* ---------- Motricidad fina: enlace a la hoja de caligrafía de cada TP ---------- */
+$$("[data-cal]").forEach(p => {
+  const texto = p.textContent.trim(), titulo = p.dataset.cal;
+  const caja = document.createElement("div"); caja.className = "recuadro lectura";
+  caja.innerHTML = `<p style="margin:0 0 6px">Copia este texto con letra prolija, primero en <strong>imprenta</strong> y después en <strong>cursiva</strong>, en una hoja de doble pauta.</p>`;
+  p.replaceWith(caja); caja.appendChild(p);
+  const a = document.createElement("a"); a.className = "boton cal no-imprimir"; a.textContent = "🖨️ Abrir la hoja de caligrafía para imprimir";
+  a.href = "../../recursos/caligrafia.html#" + new URLSearchParams({ titulo, texto }).toString();
+  a.target = "_blank"; a.rel = "noopener";
+  caja.appendChild(a);
+});
+
+/* ---------- Actividades en clase (corrección inmediata, con el motor de recursos/practica.js) ---------- */
+quiz($("#act1"), [
+  { q: "Lucía quiere saber qué contiene un frasco. ¿Qué hace?", o: ["Lo huele acercando la nariz", "Prueba una gota", "Lee la etiqueta y pregunta a la docente", "Lo mezcla con agua para ver qué pasa"], ok: 2, e: "Primero se lee la etiqueta. Nunca se prueba una sustancia y, si hay que olerla, se abanica el aire hacia la nariz." },
+  { q: "Se rompe un tubo de ensayo sobre la mesada. ¿Qué es lo correcto?", o: ["Juntar los vidrios con la mano", "Avisar enseguida a la docente", "Seguir trabajando y limpiarlo al final", "Tirarlo a la basura común"], ok: 1, e: "Siempre se avisa: la docente indica cómo juntar el vidrio sin cortarse y dónde descartarlo." },
+  { q: "¿Qué indica un rombo con una llama?", o: ["Que el producto es tóxico", "Que se prende fuego con facilidad", "Que hay que calentarlo", "Que es corrosivo"], ok: 1, e: "La llama indica que el producto es inflamable, como el alcohol." },
+  { q: "Al calentar agua en un tubo de ensayo, la boca del tubo debe apuntar…", o: ["Hacia la cara, para ver mejor", "Hacia un compañero", "Hacia donde no hay nadie", "Hacia la ventana, sin importar quién esté"], ok: 2, e: "Si el líquido salta, no tiene que alcanzar a nadie." },
+  { q: "¿Cuál de estas acciones está permitida en el laboratorio?", o: ["Tomar mate sobre la mesada", "Trabajar con el pelo atado y el guardapolvo abrochado", "Dejar la mochila sobre la mesada", "Correr para buscar un material"], ok: 1, e: "Pelo atado y guardapolvo abrochado. En el laboratorio no se come ni se bebe, y no se corre." },
+  { q: "Un pictograma con un pez y un árbol indica…", o: ["Peligro para el ambiente", "Que el producto es natural", "Que es comestible", "Que es inflamable"], ok: 0, e: "Ese producto daña a los seres vivos: no se tira por la pileta." }
+]);
+quiz($("#act2"), [
+  { q: "Necesito medir 40 mL de agua con la mayor exactitud posible. ¿Qué uso?", o: ["Vaso de precipitado", "Probeta", "Erlenmeyer", "Embudo"], ok: 1, e: "La probeta tiene marcas más precisas. Las del vaso de precipitado son aproximadas." },
+  { q: "¿Para qué sirve el embudo con papel de filtro?", o: ["Para medir masa", "Para calentar", "Para separar un sólido de un líquido", "Para medir la temperatura"], ok: 2, e: "Es la filtración: el líquido pasa y el sólido queda en el papel." },
+  { q: "¿Cómo se lee correctamente una probeta?", o: ["Desde arriba, mirando hacia abajo", "Con los ojos a la altura del líquido, en la parte de abajo del menisco", "En la parte de arriba de la curva", "Con la probeta en la mano, inclinada"], ok: 1, e: "Ojos a la altura del líquido y lectura en la parte de abajo del menisco, con la probeta apoyada." },
+  { q: "¿Qué instrumento mide la masa?", o: ["Termómetro", "Probeta", "Balanza", "Pipeta"], ok: 2, e: "La balanza mide la masa, en gramos o kilogramos." },
+  { q: "Una probeta tiene divisiones de 2 mL. ¿Cuál es su apreciación?", o: ["1 mL", "2 mL", "10 mL", "100 mL"], ok: 1, e: "La apreciación es el valor de la división más chica: 2 mL." },
+  { q: "¿Qué material sirve para hacer pruebas con muy poca cantidad de sustancia?", o: ["Tubo de ensayo", "Vaso de precipitado de 500 mL", "Balanza", "Mechero"], ok: 0, e: "El tubo de ensayo, que se apoya en la gradilla." }
+]);
+quiz($("#act3"), [
+  { q: "¿Qué dos condiciones debe cumplir algo para ser materia?", o: ["Verse y tocarse", "Tener masa y ocupar un lugar", "Tener color y olor", "Ser sólido y pesado"], ok: 1, e: "La regla de oro: tener masa y ocupar un lugar en el espacio (volumen)." },
+  { q: "¿La luz es materia?", o: ["Sí, porque se ve", "No, porque es energía: no tiene masa ni ocupa lugar", "Sí, porque viaja", "Depende del color"], ok: 1, e: "La luz, el sonido y el calor son formas de energía, no materia." },
+  { q: "¿El humo es materia?", o: ["No, porque se va con el viento", "Sí: son gases y partículas que tienen masa y ocupan lugar", "No, porque no se puede agarrar", "Solo si es negro"], ok: 1, e: "Aunque no se pueda agarrar, tiene masa y ocupa lugar." },
+  { q: "¿En qué unidad se mide la masa?", o: ["Litros", "Centímetros", "Gramos", "Grados"], ok: 2, e: "La masa se mide en gramos (g) o kilogramos (kg)." },
+  { q: "¿En qué unidad se mide el volumen?", o: ["Mililitros o centímetros cúbicos", "Kilogramos", "Metros por segundo", "Gramos"], ok: 0, e: "El volumen se mide en L, mL o cm³." },
+  { q: "Una pelota inflada tiene más masa que la misma pelota desinflada. ¿Qué demuestra?", o: ["Que la pelota creció", "Que el aire tiene masa", "Que la balanza está mal", "Que el aire no ocupa lugar"], ok: 1, e: "La diferencia de masa es la del aire que entró: el aire tiene masa." },
+  { q: "En la Luna, un astronauta…", o: ["Tiene menos masa", "Tiene la misma masa, pero pesa menos", "Pesa lo mismo", "No tiene masa"], ok: 1, e: "La masa no cambia; el peso depende de la atracción, que en la Luna es unas seis veces menor." }
+]);
+quiz($("#act4"), [
+  { q: "¿Cuál es el orden correcto de los pasos del método científico?", o: ["Hipótesis, pregunta, registro, experimentación, conclusión", "Pregunta, hipótesis, experimentación, registro, conclusión", "Experimentación, pregunta, hipótesis, conclusión, registro", "Pregunta, experimentación, hipótesis, conclusión, registro"], ok: 1, e: "Pregunta, hipótesis, experimentación, registro y conclusión." },
+  { q: "«La regla se inclinó hacia el lado del globo inflado.» Esto es…", o: ["Una observación", "Una hipótesis", "Una conclusión", "Un objetivo"], ok: 0, e: "Es lo que se vio: una observación." },
+  { q: "«Si el aire es materia, entonces el globo inflado tendrá más masa.» Esto es…", o: ["Una observación", "Un dato", "Una hipótesis", "Una conclusión"], ok: 2, e: "Es una posible respuesta que se puede poner a prueba." },
+  { q: "¿Cuál de estas frases es una hipótesis que se puede poner a prueba?", o: ["Las plantas son hermosas", "Si una planta no recibe luz, entonces crecerá menos que una que sí la recibe", "Me gustan las plantas", "Las plantas existen desde hace mucho"], ok: 1, e: "Responde a una pregunta y se puede comprobar con un experimento." },
+  { q: "Si los datos no coinciden con la hipótesis…", o: ["Se cambian los datos", "Se rechaza la hipótesis y eso también es un resultado", "Se repite hasta que coincidan", "No se anota nada"], ok: 1, e: "Una hipótesis rechazada también es conocimiento. Los datos nunca se cambian." },
+  { q: "«El globo inflado tiene más masa porque contiene aire.» Esto es…", o: ["Una observación", "Una interpretación", "Un material", "Una pregunta"], ok: 1, e: "Explica lo observado: es una interpretación, que va en la conclusión." }
+]);
+quiz($("#act5"), [
+  { q: "«Utilizamos dos globos iguales, una regla y un hilo.» ¿En qué parte del informe va?", o: ["Introducción", "Materiales y métodos", "Resultados", "Conclusión"], ok: 1, e: "Describe lo que se usó, en tiempo pasado: materiales y métodos." },
+  { q: "«Al pinchar un globo, la regla se inclinó hacia el globo inflado.» ¿Dónde va?", o: ["Resultados", "Bibliografía", "Encabezado", "Introducción"], ok: 0, e: "Es una observación: va en los resultados, sin explicaciones." },
+  { q: "«El aire es materia, porque tiene masa. La hipótesis fue correcta.» ¿Dónde va?", o: ["Introducción", "Resultados", "Conclusión", "Materiales y métodos"], ok: 2, e: "Responde la pregunta y evalúa la hipótesis: es la conclusión." },
+  { q: "¿Cuál de estos datos está bien registrado?", o: ["45", "45 g", "45 aproximadamente", "Bastante"], ok: 1, e: "Un dato necesita su número y su unidad." },
+  { q: "¿En qué tiempo verbal se escriben los materiales y métodos?", o: ["Presente", "Futuro", "Pasado", "Da lo mismo"], ok: 2, e: "En pasado: se cuenta lo que ya se hizo." },
+  { q: "¿Para qué sirve un informe de laboratorio?", o: ["Para que otra persona pueda repetir la experiencia y llegar a las mismas conclusiones", "Para tener una nota", "Para copiar los datos de otro grupo", "Para escribir opiniones"], ok: 0, e: "La ciencia se comunica para que otros puedan repetirla y comprobarla." }
+]);
+
+/* ---------- Evaluación: lista de repaso y preguntas integradoras ---------- */
+const SABER = [
+  "Nombro y explico las normas de seguridad del laboratorio y reconozco los pictogramas de peligro.",
+  "Reconozco el material de laboratorio (probeta, vaso de precipitado, Erlenmeyer, embudo, tubo de ensayo, pipeta, balanza…) y sé para qué sirve cada uno.",
+  "Leo correctamente una probeta y sé qué es la apreciación de un instrumento.",
+  "Defino materia con sus dos condiciones (masa y volumen) y doy ejemplos de lo que es y no es materia.",
+  "Explico el TP N° 3: cómo se comprobó que el aire es materia.",
+  "Nombro y ordeno los cinco pasos del método científico.",
+  "Distingo una observación de una interpretación y escribo una hipótesis que se pueda poner a prueba.",
+  "Registro datos en una tabla con unidades y escribo una conclusión que acepta o rechaza la hipótesis.",
+  "Nombro las seis partes del informe de laboratorio y qué va en cada una."
+];
+$("#chequeo").innerHTML = SABER.map(s => `<label><input type="checkbox"> ${s}</label>`).join("");
+quiz($("#repaso"), [
+  { q: "¿Qué norma NO corresponde al laboratorio?", o: ["Pelo atado", "Leer la etiqueta antes de usar una sustancia", "Probar las sustancias para reconocerlas", "Avisar si algo se rompe"], ok: 2, e: "Nunca se prueba una sustancia." },
+  { q: "Para medir 25 mL de alcohol con exactitud uso…", o: ["Vaso de precipitado", "Probeta de 100 mL", "Erlenmeyer", "Embudo"], ok: 1, e: "La probeta tiene marcas precisas." },
+  { q: "¿Cuál de estos NO es materia?", o: ["El aire", "El vapor de agua", "El sonido", "El polvo"], ok: 2, e: "El sonido es energía: no tiene masa ni ocupa lugar." },
+  { q: "En el TP N° 3, ¿qué indica que la pelota gane masa al inflarla?", o: ["Que el aire tiene masa", "Que la pelota se estira", "Que la balanza se calienta", "Que el aire no ocupa lugar"], ok: 0, e: "La masa que se agrega es la del aire." },
+  { q: "La hipótesis es…", o: ["El resultado del experimento", "Una posible respuesta al problema, que se pone a prueba", "La lista de materiales", "La bibliografía"], ok: 1, e: "Es una posible respuesta, que el experimento acepta o rechaza." },
+  { q: "¿Qué paso del método científico viene después de la experimentación?", o: ["Pregunta", "Hipótesis", "Registro", "Encabezado"], ok: 2, e: "Pregunta, hipótesis, experimentación, registro y conclusión." },
+  { q: "«Se usaron una pelota, un inflador y una balanza.» ¿En qué parte del informe va?", o: ["Resultados", "Materiales y métodos", "Conclusión", "Introducción"], ok: 1, e: "Materiales y métodos, en tiempo pasado." },
+  { q: "En los resultados de un informe se escriben…", o: ["Solo los datos y las observaciones", "Las explicaciones", "Las opiniones", "La hipótesis"], ok: 0, e: "Solo datos; las explicaciones van en la conclusión." },
+  { q: "En la historia de Semmelweis, «lavarse las manos con cal clorada antes de atender a las pacientes» fue…", o: ["El problema", "La hipótesis", "El experimento para poner a prueba su hipótesis", "La bibliografía"], ok: 2, e: "Fue la prueba que diseñó para comprobar su idea." },
+  { q: "Un dato bien registrado es…", o: ["430", "430 g", "Más o menos 430", "Mucho"], ok: 1, e: "Número y unidad." }
+]);
+</script>
+</body>
+</html>

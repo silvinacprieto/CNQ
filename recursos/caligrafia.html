@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motricidad fina – Hoja de caligrafía</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Playwrite+AR:wght@300;400&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Hoja A4 para imprimir. Las medidas están en milímetros para que la doble pauta salga igual en papel. */
+@page { size: A4; margin: 12mm 15mm; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #e9ebe8; font-family: "IBM Plex Sans", Arial, sans-serif; color: #1d2320; }
+.barra { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 12px 16px; background: #fff; border-bottom: 1px solid #d7dcd8; position: sticky; top: 0; }
+.barra button, .barra a { font: inherit; font-weight: 600; min-height: 44px; padding: 8px 16px; border-radius: 10px; border: none; background: #2b7a4b; color: #fff; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+.barra a.sec, .barra button.sec { background: #f3f4f1; color: #1d2320; border: 1px solid #d7dcd8; }
+.barra label { display: inline-flex; gap: 6px; align-items: center; }
+.barra select { font: inherit; padding: 6px; border-radius: 8px; }
+.hoja { width: 210mm; min-height: 297mm; margin: 16px auto; background: #fff; padding: 12mm 15mm; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+.encabezado { display: grid; grid-template-columns: 1fr auto; gap: 2mm 6mm; font-size: 11pt; margin-bottom: 4mm; }
+.encabezado .datos { display: grid; grid-template-columns: auto 1fr auto 28mm auto 28mm; gap: 2mm 2mm; align-items: end; grid-column: 1 / -1; }
+.encabezado .linea { border-bottom: 0.3mm solid #1d2320; height: 6mm; }
+.titulo { font-size: 15pt; font-weight: 700; margin: 0; }
+.sub { font-size: 9.5pt; color: #4a524e; margin: 0; }
+.consigna { font-size: 10.5pt; margin: 3mm 0 2mm; }
+.bloque { margin-top: 4mm; break-inside: avoid; }
+.bloque h2 { font-size: 11.5pt; margin: 0 0 1mm; }
+.bloque h2 small { font-weight: 400; color: #4a524e; }
+svg.renglon { display: block; width: 180mm; height: 16.5mm; overflow: visible; }
+.pie { margin-top: 5mm; font-size: 9pt; color: #4a524e; display: flex; justify-content: space-between; }
+@media print {
+  body { background: #fff; }
+  .barra { display: none; }
+  .hoja { margin: 0; box-shadow: none; width: auto; min-height: auto; padding: 0; }
+}
+@media screen and (max-width: 230mm) { .hoja { transform-origin: top left; } }
+</style>
+</head>
+<body>
+<div class="barra">
+  <button type="button" onclick="window.print()">Imprimir la hoja</button>
+  <label>Renglones para copiar
+    <select id="veces" aria-label="Cuántas veces se copia el texto">
+      <option value="1" selected>copiar 1 vez (una hoja)</option>
+      <option value="2">copiar 2 veces (dos hojas)</option>
+    </select>
+  </label>
+  <a class="sec" id="volver" href="javascript:history.back()">← Volver</a>
+  <span style="font-size:14px;color:#5d6762">Si no tienes impresora, copia el texto en una hoja de caligrafía de doble pauta.</span>
+</div>
+
+<div class="hoja" id="hoja">
+  <div class="encabezado">
+    <div>
+      <p class="titulo" id="titulo">Motricidad fina</p>
+      <p class="sub" id="subtitulo">Ciencias Naturales – Química · 1.er año · Ing. Agr. Silvina C. Prieto</p>
+    </div>
+    <div class="datos">
+      <span>Apellido y nombre:</span><span class="linea"></span>
+      <span>Curso:</span><span class="linea"></span>
+      <span>Fecha:</span><span class="linea"></span>
+    </div>
+  </div>
+  <p class="consigna"><strong>Consigna:</strong> copia el texto con letra prolija, primero en imprenta y después en cursiva. Apoya cada letra en la línea de abajo de la doble pauta: el cuerpo de las letras ocupa el espacio entre las dos líneas centrales; las letras altas (b, d, f, h, k, l, t y las mayúsculas) suben hasta la línea punteada de arriba y las que bajan (g, j, p, q, y) llegan a la de abajo.</p>
+  <div class="bloque" id="imprenta"></div>
+  <div class="bloque" id="cursiva"></div>
+  <div class="pie"><span>Revisa: ¿todas las letras apoyan en el renglón? ¿Dejaste espacio entre palabras? ¿Pusiste tildes y puntos?</span><span>Hoja de doble pauta</span></div>
+</div>
+
+<script>
+// Parámetros en la dirección: #titulo=...&texto=...  (los arma la página de cada unidad)
+const p = new URLSearchParams(location.hash.slice(1) || location.search.slice(1));
+const TEXTO = (p.get("texto") || "La materia es todo aquello que tiene masa y ocupa un lugar en el espacio.").trim();
+const TITULO = p.get("titulo") || "Motricidad fina";
+document.getElementById("titulo").textContent = TITULO;
+document.title = TITULO + " – Hoja de caligrafía";
+
+// Doble pauta (mm): línea de ascendentes, dos líneas centrales (cuerpo de la letra) y línea de descendentes.
+const W = 180, H = 16.5, ASC = 1.5, XTOP = 6, BASE = 10.5, DESC = 15, XALTO = BASE - XTOP;
+const FUENTES = {
+  imprenta: { familia: "Andika", peso: 400, nombre: "Imprenta" },
+  cursiva: { familia: "Playwrite AR", peso: 300, nombre: "Cursiva" }
+};
+const lienzo = document.createElement("canvas").getContext("2d");
+// Tamaño de letra para que la "x" mida exactamente el alto del cuerpo de la pauta
+function tamanoPara(f) {
+  lienzo.font = `${f.peso} 100px "${f.familia}", ${f.familia === "Andika" ? "sans-serif" : "cursive"}`;
+  const m = lienzo.measureText("x");
+  const alto = m.actualBoundingBoxAscent || 50;
+  return XALTO * 100 / alto; // en mm
+}
+function anchoTexto(f, mm, t) { lienzo.font = `${f.peso} ${mm * 10}px "${f.familia}", ${f.familia === "Andika" ? "sans-serif" : "cursive"}`; return lienzo.measureText(t).width / 10; }
+function partir(f, mm) {
+  const palabras = TEXTO.split(/\s+/), filas = [];
+  let fila = "";
+  palabras.forEach(w => {
+    const prueba = fila ? fila + " " + w : w;
+    if (anchoTexto(f, mm, prueba) <= W - 4 || !fila) fila = prueba; else { filas.push(fila); fila = w; }
+  });
+  if (fila) filas.push(fila);
+  return filas;
+}
+function renglon(texto, f, mm) {
+  const lineas = `<rect x="0" y="${XTOP}" width="${W}" height="${XALTO}" fill="#eef3f8"/>
+    <line x1="0" x2="${W}" y1="${ASC}" y2="${ASC}" stroke="#8aa0b8" stroke-width="0.2" stroke-dasharray="1.2 1"/>
+    <line x1="0" x2="${W}" y1="${XTOP}" y2="${XTOP}" stroke="#4d6a8a" stroke-width="0.25"/>
+    <line x1="0" x2="${W}" y1="${BASE}" y2="${BASE}" stroke="#1d2f45" stroke-width="0.35"/>
+    <line x1="0" x2="${W}" y1="${DESC}" y2="${DESC}" stroke="#8aa0b8" stroke-width="0.2" stroke-dasharray="1.2 1"/>`;
+  const t = texto ? `<text x="1" y="${BASE}" font-family="'${f.familia}', ${f.familia === 'Andika' ? 'sans-serif' : 'cursive'}" font-weight="${f.peso}" font-size="${mm.toFixed(2)}" fill="#1d2320">${texto.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</text>` : "";
+  return `<svg class="renglon" viewBox="0 0 ${W} ${H}" aria-hidden="true">${lineas}${t}</svg>`;
+}
+function armar() {
+  const veces = Number(document.getElementById("veces").value);
+  ["imprenta", "cursiva"].forEach(clave => {
+    const f = FUENTES[clave], mm = tamanoPara(f), filas = partir(f, mm);
+    const practica = filas.length * veces;
+    document.getElementById(clave).innerHTML =
+      `<h2>${f.nombre} <small>· modelo (${filas.length} ${filas.length > 1 ? "renglones" : "renglón"}) y ${practica} renglones para copiar</small></h2>` +
+      filas.map(r => renglon(r, f, mm)).join("") +
+      Array.from({ length: practica }, () => renglon("", f, mm)).join("");
+  });
+}
+document.getElementById("veces").addEventListener("change", armar);
+// Esperar a que carguen las tipografías para medir bien; si no hay internet, se usan las del sistema.
+(document.fonts && document.fonts.ready ? Promise.all([
+  document.fonts.load('400 40px "Andika"'), document.fonts.load('300 40px "Playwrite AR"')
+]).catch(() => {}).then(() => document.fonts.ready) : Promise.resolve()).then(armar);
+</script>
+</body>
+</html>

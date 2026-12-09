@@ -6,6 +6,16 @@ Cada clase parte de una pregunta concreta y termina con mediciones reales en el 
 
 **Simuladores en línea:** https://silvinacprieto.github.io/CNQ/
 
+## Unidades 2027
+
+Cada unidad sigue un bloque de la planificación y tiene cuatro partes: teoría (lo que se explica en clase), actividades para resolver en clase con corrección inmediata, trabajos prácticos para entregar (con comprensión lectora y motricidad fina) y la evaluación.
+
+| Bloque | Unidad | Contenido |
+| --- | --- | --- |
+| A | [Laboratorio, materia y método científico](unidades/a-laboratorio-materia-metodo/) | Normas de seguridad, material de laboratorio, concepto de materia, método científico, hipótesis, datos, conclusiones e informe. Cinco TP y Evaluación 1. |
+
+La motricidad fina usa [`recursos/caligrafia.html`](recursos/caligrafia.html): arma una hoja A4 para imprimir con el texto de cada TP en imprenta y en cursiva sobre doble pauta caligráfica.
+
 ## Clases
 
 | N.º | Clase | Encuentros | Contenido |
@@ -38,7 +48,9 @@ CNQ/
 ├── index.html                       Portada de los simuladores (GitHub Pages)
 ├── README.md
 ├── planificacion-2027/              Planificación de clases 2027
-├── recursos/                        Estilos y scripts compartidos de las páginas de práctica
+├── unidades/
+│   └── a-laboratorio-materia-metodo/    Unidad A: teoría, actividades, TP y evaluación
+├── recursos/                        Estilos y scripts compartidos, y la hoja de caligrafía
 ├── evaluaciones/
 │   ├── 01-metodo-cientifico-practica/   Guía de estudio y práctica del método científico
 │   ├── 06-sustancias-puras-y-mezclas/   Autoevaluación de la Evaluación N° 6
