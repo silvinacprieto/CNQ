@@ -118,13 +118,50 @@
     <div class="dibujo" aria-hidden="true"><svg id="svgProp" viewBox="0 0 360 300"></svg></div>
   </div>
 
+  <h3>Tres maneras de clasificar una propiedad</h3>
+  <div class="grid2 igual">
+    <div class="idea"><strong>¿Depende de la cantidad?</strong><br><em>Extensiva</em>: depende de la cantidad de materia (masa, volumen, longitud de un alambre). <em>Intensiva</em>: no depende de la cantidad (densidad, color, temperatura de ebullición). Las intensivas sirven para reconocer una sustancia.</div>
+    <div class="idea"><strong>¿Se mide con un número y una unidad?</strong><br><em>Cuantitativa</em> (magnitud): se expresa con un número y una unidad. <em>Cualitativa</em>: se describe con palabras o con los sentidos (color, olor, brillo).</div>
+  </div>
+  <div class="idea"><strong>¿Cambia la sustancia?</strong><br><em>Física</em>: se observa sin que cambie la composición de la sustancia (color, densidad, temperatura de fusión). <em>Química</em>: se manifiesta cuando la sustancia cambia de composición, es decir, cuando reacciona y se forman sustancias nuevas (arde, se oxida, reacciona con el agua). Todas las propiedades químicas son intensivas.</div>
+  <div class="tabla-wrap"><table>
+    <thead><tr><th></th><th>Cuantitativa</th><th>Cualitativa</th></tr></thead>
+    <tbody>
+      <tr><th>Extensiva</th><td>masa, volumen, longitud de un alambre</td><td>no hay: para saber «cuánto» hay que medir</td></tr>
+      <tr><th>Intensiva</th><td>densidad, temperatura de fusión, temperatura de ebullición, solubilidad</td><td>color, olor, brillo, estado a temperatura ambiente, combustibilidad</td></tr>
+    </tbody>
+  </table></div>
+
   <h3>Clasifica estas propiedades</h3>
-  <p class="pregunta">Cada propiedad se clasifica de dos maneras: si depende o no de la cantidad (extensiva o intensiva), y si se puede medir con un número y una unidad (cuantitativa) o no (cualitativa).</p>
+  <p class="pregunta">Cada propiedad se clasifica de tres maneras: si depende o no de la cantidad (extensiva o intensiva), si se puede medir con un número y una unidad (cuantitativa) o no (cualitativa), y si se manifiesta sin cambiar la sustancia (física) o cuando reacciona (química).</p>
   <div class="tarjetas" id="tarjetasProp"></div>
   <div class="fila-botones">
     <button type="button" class="boton" id="corregirProp">Comprobar</button>
     <button type="button" class="boton sec" id="reiniciarProp">Empezar de nuevo</button>
     <span id="puntajeProp" class="nota" aria-live="polite"></span>
+  </div>
+  <h3>Las propiedades intensivas identifican sustancias</h3>
+  <p class="pregunta">Dos muestras de la misma sustancia, grandes o chicas, tienen las mismas propiedades intensivas. Por eso sirven para reconocer qué es una sustancia. La masa de la muestra, en cambio, no ayuda. Valores a 1 atm de presión.</p>
+  <div class="tabla-wrap"><table id="tablaSust"></table></div>
+  <div class="idea">
+    <strong>Muestra misteriosa</strong>
+    <p id="misTxt"></p>
+    <div class="fila-botones">
+      <label for="misSel" style="font-weight:600">¿Qué sustancia es?</label>
+      <select id="misSel"></select>
+      <button type="button" class="boton" id="misComp">Comprobar</button>
+      <button type="button" class="boton sec" id="misOtra">Otra muestra</button>
+    </div>
+    <p class="nota" id="misRes" aria-live="polite"></p>
+  </div>
+
+  <h3>Cambios físicos y cambios químicos</h3>
+  <p class="pregunta">En un cambio físico la sustancia sigue siendo la misma. En un cambio químico se forman sustancias nuevas. Las propiedades químicas se manifiestan justamente en los cambios químicos.</p>
+  <div class="tarjetas" id="tarjetasCamb"></div>
+  <div class="fila-botones">
+    <button type="button" class="boton" id="corregirCamb">Comprobar</button>
+    <button type="button" class="boton sec" id="reiniciarCamb">Empezar de nuevo</button>
+    <span id="puntajeCamb" class="nota" aria-live="polite"></span>
   </div>
   <p class="nota">Las propiedades cuantitativas se llaman <strong>magnitudes</strong>: necesitan una unidad de medida. En el laboratorio nunca se prueba el sabor de una sustancia.</p>
 </section>
@@ -365,24 +402,74 @@ function dibujarProp() {
 dibujarProp();
 
 const ITEMS_PROP = [
-  { n: "Masa", r: ["ext", "cuant"], p: "Más material, más masa. Se mide con la balanza, en g o kg." },
-  { n: "Volumen", r: ["ext", "cuant"], p: "Más material, más lugar ocupado. Se mide en cm³ o mL." },
-  { n: "Longitud de un alambre", r: ["ext", "cuant"], p: "Más alambre, más largo. Se mide en m o cm." },
-  { n: "Densidad", r: ["int", "cuant"], p: "Un clavo y una viga de hierro tienen la misma densidad: 7,87 g/cm³." },
-  { n: "Temperatura de ebullición", r: ["int", "cuant"], p: "El agua pura hierve a unos 100 °C, sea una taza o una olla." },
-  { n: "Color", r: ["int", "cual"], p: "Una gota y un litro de aceite tienen el mismo color. Se describe, no se mide con una unidad." },
-  { n: "Olor", r: ["int", "cual"], p: "Es una característica de la sustancia, no de la cantidad." },
-  { n: "Brillo", r: ["int", "cual"], p: "Un trozo chico o grande de aluminio brilla igual." },
-  { n: "Suavidad", r: ["int", "cual"], p: "Se describe al tacto; no tiene unidad de medida." },
-  { n: "Sabor", r: ["int", "cual"], p: "Es cualitativa. En el laboratorio nunca se prueba una sustancia." }
+  { n: "Masa", r: ["ext", "cuant", "fis"], p: "Más material, más masa. Se mide con la balanza, en g o kg." },
+  { n: "Volumen", r: ["ext", "cuant", "fis"], p: "Más material, más lugar ocupado. Se mide en cm³ o mL." },
+  { n: "Longitud de un alambre", r: ["ext", "cuant", "fis"], p: "Más alambre, más largo. Se mide en m o cm." },
+  { n: "Densidad", r: ["int", "cuant", "fis"], p: "Un clavo y una viga de hierro tienen la misma densidad: 7,87 g/cm³." },
+  { n: "Temperatura de fusión", r: ["int", "cuant", "fis"], p: "El hielo se funde a 0 °C, sea un cubito o un bloque." },
+  { n: "Temperatura de ebullición", r: ["int", "cuant", "fis"], p: "El agua pura hierve a unos 100 °C, sea una taza o una olla." },
+  { n: "Solubilidad en agua", r: ["int", "cuant", "fis"], p: "Se mide en gramos de sustancia por 100 g de agua: a 25 °C se disuelven 36,5 g de sal de mesa, sea cual sea la cantidad de agua." },
+  { n: "Color", r: ["int", "cual", "fis"], p: "Una gota y un litro de aceite tienen el mismo color. Se describe, no se mide con una unidad." },
+  { n: "Olor", r: ["int", "cual", "fis"], p: "Es una característica de la sustancia, no de la cantidad." },
+  { n: "Brillo", r: ["int", "cual", "fis"], p: "Un trozo chico o grande de aluminio brilla igual." },
+  { n: "Suavidad", r: ["int", "cual", "fis"], p: "Se describe al tacto; no tiene unidad de medida." },
+  { n: "Sabor", r: ["int", "cual", "fis"], p: "Es cualitativa. En el laboratorio nunca se prueba una sustancia." },
+  { n: "Estado a temperatura ambiente", r: ["int", "cual", "fis"], p: "El mercurio es líquido a temperatura ambiente, sea una gota o un frasco. Se describe con palabras: sólido, líquido o gas." },
+  { n: "Combustibilidad (arde en presencia de oxígeno)", r: ["int", "cual", "quim"], p: "La madera arde, sea una astilla o un tronco. Al arder se forman sustancias nuevas: es una propiedad química." },
+  { n: "Oxidación del hierro", r: ["int", "cual", "quim"], p: "El hierro se combina con el oxígeno del aire húmedo y forma óxido de hierro. Es una propiedad química del hierro, no de su cantidad." },
+  { n: "Reacción del sodio con el agua", r: ["int", "cual", "quim"], p: "El sodio metálico reacciona con violencia con el agua y forma hidrógeno gaseoso e hidróxido de sodio: se forman sustancias nuevas." }
 ];
 const PREG_PROP = [
   { titulo: "¿Depende de la cantidad?", opciones: [{ texto: "Sí: extensiva", valor: "ext" }, { texto: "No: intensiva", valor: "int" }] },
-  { titulo: "¿Se mide con número y unidad?", opciones: [{ texto: "Sí: cuantitativa", valor: "cuant" }, { texto: "No: cualitativa", valor: "cual" }] }
+  { titulo: "¿Se mide con número y unidad?", opciones: [{ texto: "Sí: cuantitativa", valor: "cuant" }, { texto: "No: cualitativa", valor: "cual" }] },
+  { titulo: "¿La sustancia cambia al manifestarla?", opciones: [{ texto: "No: física", valor: "fis" }, { texto: "Sí: química", valor: "quim" }] }
 ];
 armarTarjetas($("#tarjetasProp"), ITEMS_PROP, PREG_PROP);
 $("#corregirProp").addEventListener("click", () => corregir($("#tarjetasProp"), $("#puntajeProp")));
 $("#reiniciarProp").addEventListener("click", () => { armarTarjetas($("#tarjetasProp"), ITEMS_PROP, PREG_PROP); $("#puntajeProp").textContent = ""; });
+
+/* Propiedades intensivas e identificación de sustancias (Whitten, tabla 1.2) */
+const SUST = [
+  { n: "Ácido acético", pf: 16.6, pe: 118.1, d: "1,05" }, { n: "Benceno", pf: 5.5, pe: 80.1, d: "0,879" },
+  { n: "Hierro", pf: 1530, pe: 3000, d: "7,86" }, { n: "Cloruro de sodio", pf: 801, pe: 1473, d: "2,16" },
+  { n: "Agua", pf: 0, pe: 100, d: "1,00" }, { n: "Metano", pf: -182.5, pe: -161.5, d: "0,000667" },
+  { n: "Oxígeno", pf: -218.8, pe: -183.0, d: "0,00133" }
+];
+const num = x => String(x).replace(".", ",").replace("-", "−");
+$("#tablaSust").innerHTML = "<thead><tr><th>Sustancia</th><th>T. de fusión (°C)</th><th>T. de ebullición (°C)</th><th>Densidad (g/cm³)</th></tr></thead><tbody>" +
+  SUST.map(x => `<tr><td>${x.n}</td><td>${num(x.pf)}</td><td>${num(x.pe)}</td><td>${x.d}</td></tr>`).join("") + "</tbody>";
+let mis = 0;
+$("#misSel").innerHTML = '<option value="">Elige una sustancia</option>' + SUST.map((x, i) => `<option value="${i}">${x.n}</option>`).join("");
+function nuevaMuestra() {
+  mis = Math.floor(Math.random() * SUST.length);
+  const masa = Math.round(20 + Math.random() * 480);
+  $("#misTxt").innerHTML = `Masa de la muestra: <strong>${masa} g</strong> · Temperatura de fusión: <strong>${num(SUST[mis].pf)} °C</strong> · Temperatura de ebullición: <strong>${num(SUST[mis].pe)} °C</strong>`;
+  $("#misSel").value = ""; $("#misRes").textContent = "";
+}
+$("#misComp").addEventListener("click", () => {
+  if ($("#misSel").value === "") { $("#misRes").textContent = "Elige una sustancia primero."; return; }
+  const ok = Number($("#misSel").value) === mis;
+  $("#misRes").innerHTML = (ok ? "<strong>Correcto.</strong> " : `<strong>No.</strong> Es ${SUST[mis].n.toLowerCase()}. `) +
+    "Se reconoce por sus temperaturas de fusión y de ebullición: son propiedades intensivas y valen lo mismo para 1 g que para 1 kg. La masa de la muestra es extensiva y no sirve para identificarla.";
+});
+$("#misOtra").addEventListener("click", nuevaMuestra);
+nuevaMuestra();
+
+/* Cambios físicos y químicos (Whitten, sección 1.5) */
+const ITEMS_CAMB = [
+  { n: "Fundir un cubito de hielo", r: ["fis"], p: "El agua sigue siendo agua: solo cambia de estado." },
+  { n: "Quemar una hoja de papel", r: ["quim"], p: "Se forman sustancias nuevas (ceniza y gases): el papel ya no está." },
+  { n: "Oxidarse un clavo de hierro", r: ["quim"], p: "El hierro se combina con el oxígeno y forma óxido de hierro." },
+  { n: "Disolver sal en agua", r: ["fis"], p: "Si se evapora el agua se recupera la sal: no se formó una sustancia nueva." },
+  { n: "Hervir agua", r: ["fis"], p: "El vapor sigue siendo agua (H₂O)." },
+  { n: "Cocinar un huevo", r: ["quim"], p: "Las proteínas del huevo cambian y no vuelven a ser como antes." },
+  { n: "Romper un vidrio", r: ["fis"], p: "Los trozos siguen siendo el mismo vidrio." },
+  { n: "Arder una cinta de magnesio", r: ["quim"], p: "El magnesio se combina con el oxígeno y forma óxido de magnesio, un polvo blanco, y libera luz y calor." }
+];
+const PREG_CAMB = [{ titulo: "¿Cambio físico o químico?", opciones: [{ texto: "Físico", valor: "fis" }, { texto: "Químico: se forman sustancias nuevas", valor: "quim" }] }];
+armarTarjetas($("#tarjetasCamb"), ITEMS_CAMB, PREG_CAMB);
+$("#corregirCamb").addEventListener("click", () => corregir($("#tarjetasCamb"), $("#puntajeCamb")));
+$("#reiniciarCamb").addEventListener("click", () => { armarTarjetas($("#tarjetasCamb"), ITEMS_CAMB, PREG_CAMB); $("#puntajeCamb").textContent = ""; });
 
 /* ---------- 4 · Figuras (notación de la hoja de Herramientas didácticas) ---------- */
 const FIGURAS = {

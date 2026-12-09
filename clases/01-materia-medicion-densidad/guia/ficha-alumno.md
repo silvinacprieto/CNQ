@@ -50,16 +50,65 @@ Lee el texto *El misterio de la corona: Arquímedes*. ¿Qué necesitaba medir Ar
 
 ### Propiedades de la materia
 
-Completa la tabla. Una propiedad es **extensiva** si depende de la cantidad de materia e **intensiva** si no depende. Es **cuantitativa** si se mide con un número y una unidad (es una magnitud) y **cualitativa** si no.
+Una propiedad se puede clasificar de tres maneras:
 
-| Propiedad | ¿Extensiva o intensiva? | ¿Cuantitativa o cualitativa? |
+- **Extensiva** si depende de la cantidad de materia; **intensiva** si no depende. Las intensivas sirven para reconocer una sustancia.
+- **Cuantitativa** si se mide con un número y una unidad (es una magnitud); **cualitativa** si se describe con palabras o con los sentidos.
+- **Física** si se observa sin que cambie la sustancia; **química** si se manifiesta cuando la sustancia reacciona y se forman sustancias nuevas. Todas las propiedades químicas son intensivas.
+
+Completa la tabla.
+
+| Propiedad | ¿Extensiva o intensiva? | ¿Cuantitativa o cualitativa? | ¿Física o química? |
+| --- | --- | --- | --- |
+| Masa |  |  |  |
+| Volumen |  |  |  |
+| Longitud de un alambre |  |  |  |
+| Densidad |  |  |  |
+| Temperatura de fusión |  |  |  |
+| Temperatura de ebullición |  |  |  |
+| Solubilidad en agua |  |  |  |
+| Color |  |  |  |
+| Olor |  |  |  |
+| Brillo |  |  |  |
+| Estado a temperatura ambiente |  |  |  |
+| Combustibilidad |  |  |  |
+| Oxidación del hierro |  |  |  |
+
+Escribe un ejemplo en cada casillero del cuadro. Si alguno no se puede completar, explica por qué.
+
+| | Cuantitativa | Cualitativa |
 | --- | --- | --- |
-| Masa |  |  |
-| Volumen |  |  |
-| Densidad |  |  |
-| Color |  |  |
-| Olor |  |  |
-| Temperatura de ebullición |  |  |
+| **Extensiva** |  |  |
+| **Intensiva** |  |  |
+
+.........................................................................................................
+
+### Las propiedades intensivas identifican sustancias
+
+Con la tabla del simulador (temperaturas de fusión y de ebullición a 1 atm), identifica cada muestra misteriosa.
+
+| Muestra | Masa | Temperatura de fusión | Temperatura de ebullición | Sustancia |
+| --- | --- | --- | --- | --- |
+| 1 |  |  |  |  |
+| 2 |  |  |  |  |
+| 3 |  |  |  |  |
+
+¿Por qué la masa de la muestra no sirve para identificar la sustancia?
+
+.........................................................................................................
+
+### Cambios físicos y cambios químicos
+
+En un cambio físico la sustancia sigue siendo la misma; en un cambio químico se forman sustancias nuevas.
+
+| Cambio | ¿Físico o químico? | ¿Cómo lo sabes? |
+| --- | --- | --- |
+| Fundir un cubito de hielo |  |  |
+| Quemar una hoja de papel |  |  |
+| Oxidarse un clavo de hierro |  |  |
+| Disolver sal en agua |  |  |
+| Hervir agua |  |  |
+| Cocinar un huevo |  |  |
 
 ### Medir y calcular
 

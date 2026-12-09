@@ -22,7 +22,7 @@ Cada actividad de laboratorio sigue el **método científico** que se trabaja en
 
 | Encuentro | Aprendizaje | Pregunta de apertura | Contenidos | Matemática en juego |
 | --- | --- | --- | --- | --- |
-| 1 | 03-a, 03-b | ¿El aire es materia? ¿Cómo se mide el volumen de una corona? | Materia, magnitudes, propiedades extensivas e intensivas, cuantitativas y cualitativas, perímetro, área, volumen, volumen por desplazamiento | Fórmulas de la hoja de Herramientas, V = A<sub>b</sub> · h, π ≈ 3,14, apreciación del instrumento |
+| 1 | 03-a, 03-b | ¿El aire es materia? ¿Cómo se mide el volumen de una corona? | Materia, magnitudes, propiedades extensivas e intensivas, cuantitativas y cualitativas, físicas y químicas, identificación de sustancias, cambios físicos y químicos, perímetro, área, volumen, volumen por desplazamiento | Fórmulas de la hoja de Herramientas, V = A<sub>b</sub> · h, π ≈ 3,14, apreciación del instrumento |
 | 2 | 03-a, 03-b | ¿Qué masa tiene el agua del tanque de una pulverizadora? | Tabla de saltos, equivalencias capacidad–volumen, despeje de variables, factores de conversión para unidades compuestas | Correr la coma, potencias de 10, despeje con «lo que multiplica pasa dividiendo», fracciones que valen 1 |
 | 3 | 03-c | ¿La corona es de oro puro? | Densidad (d = m / V), gráfico masa–volumen, modelo cinético-corpuscular, flotación, densidad aparente del suelo, resolución de problemas | Cociente, proporcionalidad directa, dato intermedio, despeje, porcentajes |
 
@@ -71,10 +71,10 @@ Simulador: [e1.html](../simuladores/e1.html)
 1. **El problema de la corona (0–10 min).** Lectura del texto *El misterio de la corona: Arquímedes* del documento del Eje 1, hasta el momento en que Arquímedes necesita medir el volumen de la corona. Pregunta: *¿cómo se mide el volumen de algo que no tiene forma de cubo?* Queda abierta hasta el final del encuentro 1 (cómo medir el volumen) y el encuentro 3 (si la corona es de oro).
 2. **TP N° 1: ¿El aire es materia? (10–35 min).** Cada grupo escribe su hipótesis en la ficha. Se pesa la pelota desinflada en la balanza de precisión, se infla de a cinco bombeos y se registra la masa cada vez. La masa aumenta unos 0,24 g por bombeo: el aire tiene masa. Mientras se infla, la pelota crece: el aire ocupa lugar. Cuando la pelota ya no crece, la masa sigue aumentando: entra más aire en el mismo lugar. Esa observación se retoma con el modelo de partículas en el encuentro 3. El simulador 1 reproduce la experiencia para proyectar.
 3. **¿Es materia? (35–45 min).** Simulador 2. Se aplica la regla de oro (tener masa y ocupar un lugar) a casos dudosos: luz, sonido, calor, humo, perfume.
-4. **Propiedades (45–60 min).** Con el simulador 3 se mueve el deslizador de cantidad: la masa y el volumen cambian, el cociente m ÷ V no cambia. Después cada grupo clasifica las tarjetas de dos maneras, como en el cuadro conceptual del Eje 1: extensiva o intensiva, y cuantitativa (magnitud, se mide con número y unidad) o cualitativa.
-5. **Medir y calcular (60–90 min).** Cada grupo mide la caja, el dado, la lata y el cilindro con regla y calibre, y completa la tabla de la ficha. Usa las fórmulas de la hoja de Herramientas: primero el área de la base (A<sub>b</sub>), después el volumen (V = A<sub>b</sub> · h). Calcula a mano y después compara con el simulador 4.
-6. **El experimento preliminar de Arquímedes (90–110 min).** Antes de medir la piedra, el grupo comprueba el método con el dado y el cilindro: compara el volumen calculado con la fórmula y el volumen desplazado en la probeta de 100 mL. Así se ve que 1 cm³ = 1 mL. Después mide la piedra y el bulón, que no tienen fórmula. Se proyecta el simulador 5.
-7. **Conclusión (110–120 min).** ¿Se aceptó o se rechazó la hipótesis sobre el aire? ¿Cómo mediría Arquímedes el volumen de la corona? Pregunta final: la lata dice 354 mL, pero el volumen calculado da más. ¿Por qué?
+4. **Propiedades (45–70 min).** Con el simulador 3 se mueve el deslizador de cantidad: la masa y el volumen cambian, el cociente m ÷ V no cambia. Se leen las tres preguntas para clasificar una propiedad (¿depende de la cantidad?, ¿se mide con número y unidad?, ¿cambia la sustancia?) y el cuadro de dos por dos. Después cada grupo clasifica las 16 tarjetas de tres maneras: extensiva o intensiva, cuantitativa (magnitud, se mide con número y unidad) o cualitativa, y física o química. Cierra con la muestra misteriosa: se identifica la sustancia con las temperaturas de fusión y de ebullición, y se discute por qué la masa no sirve. Los cambios físicos y químicos pueden quedar para completar en casa o al comienzo del encuentro 2.
+5. **Medir y calcular (70–95 min).** Cada grupo mide la caja, el dado, la lata y el cilindro con regla y calibre, y completa la tabla de la ficha. Usa las fórmulas de la hoja de Herramientas: primero el área de la base (A<sub>b</sub>), después el volumen (V = A<sub>b</sub> · h). Calcula a mano y después compara con el simulador 4.
+6. **El experimento preliminar de Arquímedes (95–112 min).** Antes de medir la piedra, el grupo comprueba el método con el dado y el cilindro: compara el volumen calculado con la fórmula y el volumen desplazado en la probeta de 100 mL. Así se ve que 1 cm³ = 1 mL. Después mide la piedra y el bulón, que no tienen fórmula. Se proyecta el simulador 5.
+7. **Conclusión (112–120 min).** ¿Se aceptó o se rechazó la hipótesis sobre el aire? ¿Cómo mediría Arquímedes el volumen de la corona? Pregunta final: la lata dice 354 mL, pero el volumen calculado da más. ¿Por qué?
 
 ### TP N° 1 con la pelota
 
@@ -127,7 +127,18 @@ En el simulador 5, la bolita de vidrio (2,1 cm³) en la probeta de 1 L sube el a
 
 - **Lata:** el volumen calculado (unos 417 cm³) es mayor que los 354 mL de la etiqueta porque la lata no es un cilindro perfecto (se angosta arriba y abajo), tiene paredes y la bebida no la llena hasta el borde.
 - **Experimento preliminar:** dado de 3 cm, 27 cm³ calculados y 27 mL leídos. Cilindro, 28,26 cm³ calculados y 28 mL leídos (la probeta tiene apreciación de 1 mL).
-- **Propiedades:** masa, volumen y longitud son extensivas y cuantitativas. Densidad y temperatura de ebullición son intensivas y cuantitativas. Color, olor, brillo, suavidad y sabor son intensivas y cualitativas. Recordar que en el laboratorio nunca se prueba el sabor de una sustancia.
+- **Propiedades (16 tarjetas del simulador 3):**
+
+| Propiedad | Extensiva o intensiva | Cuantitativa o cualitativa | Física o química |
+| --- | --- | --- | --- |
+| Masa, volumen, longitud de un alambre | Extensiva | Cuantitativa | Física |
+| Densidad, temperatura de fusión, temperatura de ebullición, solubilidad en agua | Intensiva | Cuantitativa | Física |
+| Color, olor, brillo, suavidad, sabor, estado a temperatura ambiente | Intensiva | Cualitativa | Física |
+| Combustibilidad, oxidación del hierro, reacción del sodio con el agua | Intensiva | Cualitativa | Química |
+
+  Cuadro de dos por dos: no hay propiedades extensivas cualitativas, porque para saber «cuánto» hay que medir. Todas las propiedades químicas son intensivas. Recordar que en el laboratorio nunca se prueba el sabor de una sustancia.
+- **Muestra misteriosa:** las temperaturas de fusión y de ebullición identifican la sustancia (tabla del simulador, a 1 atm). La masa de la muestra se muestra a propósito: es extensiva y no sirve para identificar.
+- **Cambios:** físicos, fundir hielo, disolver sal en agua, hervir agua y romper un vidrio. Químicos, quemar papel, oxidarse un clavo de hierro, cocinar un huevo y arder el magnesio. Criterio: ¿se formaron sustancias nuevas?
 
 ---
 
@@ -326,6 +337,10 @@ En el problema de la piedra todos los grupos llegan a 2,70 g/mL con números dis
 | Escribir más decimales de los que da el instrumento | 6,63429 cm medido con regla | Repasar la apreciación del instrumento |
 | No tarar la balanza con el recipiente | La masa del aceite incluye la probeta | Tarar, o restar la masa de la probeta vacía |
 | Decir «pesa» cuando se mide la masa | «La pelota pesa 430 g» | La balanza mide masa, en g o kg; el peso es una fuerza |
+| Creer que cuantitativa es lo mismo que extensiva | «La densidad es extensiva porque tiene número» | Preguntar siempre «¿cambia si tomo más o menos cantidad?» |
+| Pensar que las intensivas no se pueden medir | «El color y la temperatura de ebullición son iguales de intensivas» | Hay intensivas cuantitativas (se miden) y cualitativas (se describen) |
+| Confundir un cambio de estado con un cambio químico | «Hervir agua es un cambio químico» | El vapor sigue siendo agua: no se formó una sustancia nueva |
+| Identificar una sustancia por su masa o su volumen | «Pesa 80 g, entonces es hierro» | Usar propiedades intensivas: temperaturas de fusión y de ebullición, densidad |
 
 ## Bibliografía
 

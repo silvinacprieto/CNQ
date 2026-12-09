@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temperatura y calor – Clase 1, encuentro complementario</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<style>
+/* Tabla de saltos, igual a la hoja plastificada */
+.saltos-wrap { overflow-x: auto; }
+table.saltos { table-layout: fixed; min-width: 640px; border: 1px solid var(--line); }
+table.saltos td { border: 1px solid var(--line); text-align: center; padding: 0; height: 52px; }
+table.saltos .flechas td { height: 40px; font-family: var(--font-mono); font-size: 14px; color: var(--warn); }
+table.saltos button.unidad {
+  font: inherit; font-family: var(--font-mono); font-size: 20px; font-weight: 600; width: 100%; height: 100%;
+  min-height: 52px; border: none; cursor: pointer; background: transparent; color: var(--uc, var(--ink));
+}
+table.saltos button.unidad.desde { background: var(--accent); color: var(--accent-ink); }
+table.saltos button.unidad.hasta { outline: 3px solid var(--warn); outline-offset: -3px; }
+table.saltos .valores td { font-family: var(--font-mono); font-size: 17px; font-variant-numeric: tabular-nums; }
+table.saltos .valores td.lleno { background: var(--bg); }
+table.saltos .valores td.extremo { font-weight: 600; color: var(--accent); }
+table.saltos small { display: block; font-size: 11px; color: var(--muted); font-family: var(--font-body); font-weight: 400; }
+
+/* Despeje */
+.ecuacion { font-family: var(--font-mono); font-size: 30px; padding: 14px 18px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; text-align: center; }
+.circulo { display: inline-block; border: 3px solid var(--bad); border-radius: 50%; padding: 0 8px; line-height: 1.2; }
+.pasos { display: grid; gap: 10px; }
+.paso { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.paso .n { font-family: var(--font-mono); font-size: 22px; color: var(--accent); text-align: center; }
+.paso .tipo { font-weight: 600; }
+.paso .eq { font-family: var(--font-mono); font-size: 22px; margin-top: 6px; }
+.reglas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 18px; font-family: var(--font-mono); font-size: 15px; max-width: 460px; }
+
+/* Análisis dimensional */
+.cadena { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-family: var(--font-mono); font-size: 22px; padding: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; min-height: 110px; }
+.frac { display: inline-grid; grid-template-rows: auto auto; text-align: center; min-width: 90px; }
+.frac .arriba { padding: 2px 8px; border-bottom: 2px solid var(--ink); }
+.frac .abajo { padding: 2px 8px; }
+button.frac { font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 6px 4px; cursor: pointer; }
+button.frac:hover, button.frac:focus-visible { border-color: var(--accent); }
+.u { color: var(--accent); }
+.u.cancela { color: var(--tachado); text-decoration: line-through; text-decoration-thickness: 2px; }
+.signo { color: var(--muted); }
+.resultado-cadena { font-weight: 600; }
+.veredicto { font-weight: 600; }
+.veredicto.ok { color: var(--ok); }
+.veredicto.mal { color: var(--bad); }
+.equiv td:first-child { font-family: var(--font-mono); }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="kicker">QUÍMICA · 1.ER AÑO · CLASE 1 · ENCUENTRO COMPLEMENTARIO</div>
+  <h1>Temperatura y calor</h1>
+  <p class="lead">El calor no es materia: es energía que pasa de un cuerpo caliente a uno frío. En este encuentro distinguimos calor de temperatura, convertimos escalas, calculamos cuánto calor se necesita para cambiar la temperatura de una muestra y vemos cuánta energía cuesta cambiar de estado. Los valores salen de Whitten, capítulo 1.</p>
+</header>
+
+<nav class="secciones" aria-label="Secciones">
+  <div class="fila">
+    <a class="volver" href="index.html">← Clase 1</a>
+    <a href="#calorTemp">1 · Calor y temperatura</a>
+    <a href="#escalas">2 · Escalas</a>
+    <a href="#especifico">3 · Calor específico</a>
+    <a href="#equilibrio">4 · Equilibrio térmico</a>
+    <a href="#estados">5 · Cambios de estado</a>
+    <button type="button" id="tema">Tema oscuro</button>
+  </div>
+</nav>
+
+<main>
+
+<section class="bloque" id="calorTemp">
+  <div class="titulo"><span class="num">1</span><h2>Calor y temperatura: no son lo mismo</h2></div>
+  <p class="pregunta">Un trozo de metal a 100 °C se siente caliente y un cubo de hielo a 0 °C se siente frío. ¿Por qué? Porque el metal está a mayor temperatura que nuestro cuerpo y el hielo, a menor.</p>
+  <div class="grid2 igual">
+    <div class="idea"><strong>Temperatura</strong><br>Mide la intensidad del calor: qué tan caliente o frío está un cuerpo. Se mide con un termómetro, en °C, K o °F.</div>
+    <div class="idea"><strong>Calor</strong><br>Es una forma de energía que fluye sola del cuerpo más caliente al más frío, nunca al revés. Se mide en joules (J) o calorías: <strong>1 cal = 4,184 J</strong>. La «caloría» de los alimentos es en realidad 1 kcal = 1.000 cal.</div>
+  </div>
+  <div class="grid2 igual">
+    <div class="idea"><strong>Proceso exotérmico</strong><br>Libera energía (calor) al ambiente. Ejemplos: una combustión, el vapor que se condensa, el agua que se congela.</div>
+    <div class="idea"><strong>Proceso endotérmico</strong><br>Absorbe energía del ambiente. Ejemplos: fundir hielo, hervir agua.</div>
+  </div>
+</section>
+
+<section class="bloque" id="escalas">
+  <div class="titulo"><span class="num">2</span><h2>Escalas de temperatura</h2></div>
+  <p class="pregunta">Entre el punto de congelación y el de ebullición del agua hay 100 grados Celsius, 100 kelvin y 180 grados Fahrenheit. Un grado Fahrenheit es más chico que un grado Celsius. Mueve el deslizador y mira cómo cambian las tres escalas.</p>
+  <div class="controles">
+    <div class="control">
+      <label for="grados">Temperatura en °C <output id="gradosOut"></output></label>
+      <input type="range" id="grados" min="-50" max="150" step="1" value="25">
+    </div>
+    <div class="chips" id="chipsRef" role="group" aria-label="Temperaturas de referencia"></div>
+  </div>
+  <div class="formula" id="escFormula" aria-live="polite"></div>
+  <p class="idea">Un <strong>cambio</strong> de temperatura vale lo mismo en °C que en K: pasar de 25 °C a 59 °C es un cambio de 34 °C y también de 34 K. Para °F, cada grado Celsius equivale a 1,8 °F.</p>
+  <h3 style="margin-top:8px">Practica la conversión</h3>
+  <p class="pregunta" id="probTxt"></p>
+  <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+    <label for="probResp" style="font-weight:600">Tu respuesta</label>
+    <input type="number" id="probResp" step="any">
+    <button type="button" class="boton" id="probComp">Comprobar</button>
+    <button type="button" class="boton" id="probNuevo">Otro problema</button>
+  </div>
+  <div class="formula oculto" id="probSol" aria-live="polite"></div>
+</section>
+
+<section class="bloque" id="especifico">
+  <div class="titulo"><span class="num">3</span><h2>Calor específico: q = m · c · ΔT</h2></div>
+  <p class="pregunta">El calor específico (c) es el calor que necesita 1 g de una sustancia para subir 1 °C su temperatura. El del agua es muy grande: por eso el agua tarda en calentarse y en enfriarse.</p>
+  <div class="grid2 igual">
+    <div class="controles">
+      <h3>¿Cuánto calor se necesita?</h3>
+      <div class="chips" id="chipsSus" role="group" aria-label="Sustancia"></div>
+      <div class="control"><label for="mCal">Masa <output id="mCalOut"></output></label><input type="range" id="mCal" min="10" max="600" step="5" value="205"></div>
+      <div class="control"><label for="tiCal">Temperatura inicial <output id="tiCalOut"></output></label><input type="range" id="tiCal" min="0" max="100" step="0.1" value="21.2"></div>
+      <div class="control"><label for="tfCal">Temperatura final <output id="tfCalOut"></output></label><input type="range" id="tfCal" min="0" max="100" step="0.1" value="91.4"></div>
+      <div class="formula" id="calFormula" aria-live="polite"></div>
+    </div>
+    <div class="controles">
+      <h3>La misma energía, distintas sustancias</h3>
+      <div class="control"><label for="mCmp">Masa de cada muestra <output id="mCmpOut"></output></label><input type="range" id="mCmp" min="50" max="500" step="10" value="100"></div>
+      <div class="control"><label for="qCmp">Energía entregada <output id="qCmpOut"></output></label><input type="range" id="qCmp" min="100" max="2000" step="50" value="1000"></div>
+      <div id="barras"></div>
+      <p class="nota">Se supone que ninguna sustancia cambia de estado. Cuanto menor es el calor específico, más sube la temperatura.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bloque" id="equilibrio">
+  <div class="titulo"><span class="num">4</span><h2>Equilibrio térmico: un metal caliente en agua fría</h2></div>
+  <p class="pregunta">Cuando dos objetos a distinta temperatura se ponen en contacto, el calor pasa del caliente al frío hasta que los dos quedan a la misma temperatura. Si no se pierde calor hacia afuera, el calor que gana el agua es igual al que pierde el metal.</p>
+  <div class="chips" id="chipsMet" role="group" aria-label="Metal"></div>
+  <div class="grid2 igual">
+    <div class="controles">
+      <div class="control"><label for="mMet">Masa del metal <output id="mMetOut"></output></label><input type="range" id="mMet" min="50" max="600" step="1" value="300"></div>
+      <div class="control"><label for="tMet">Temperatura del metal <output id="tMetOut"></output></label><input type="range" id="tMet" min="50" max="100" step="0.1" value="95"></div>
+    </div>
+    <div class="controles">
+      <div class="control"><label for="mAgua">Masa de agua <output id="mAguaOut"></output></label><input type="range" id="mAgua" min="50" max="500" step="1" value="250"></div>
+      <div class="control"><label for="tAgua">Temperatura del agua <output id="tAguaOut"></output></label><input type="range" id="tAgua" min="5" max="40" step="0.1" value="20"></div>
+    </div>
+  </div>
+  <div class="fila-botones"><button type="button" class="boton" id="ejLibro">Cargar el ejemplo de Whitten</button></div>
+  <div class="formula" id="mezFormula" aria-live="polite"></div>
+  <p class="idea">El agua tiene un calor específico mucho mayor que el de los metales: la temperatura final queda mucho más cerca de la inicial del agua que de la del metal.</p>
+</section>
+
+<section class="bloque" id="estados">
+  <div class="titulo"><span class="num">5</span><h2>Cambios de estado: cuánta energía cuestan</h2></div>
+  <p class="pregunta">Mientras el hielo se funde o el agua hierve, la temperatura no cambia, pero se absorbe mucha energía. Calcula la energía para llevar una masa de agua desde hielo a −20 °C hasta vapor a 120 °C.</p>
+  <div class="control"><label for="mEst">Masa de agua <output id="mEstOut"></output></label><input type="range" id="mEst" min="1" max="500" step="1" value="100"></div>
+  <div class="tabla-wrap"><table id="tablaEst"></table></div>
+  <p class="idea" id="estIdea"></p>
+  <p class="nota">Datos de Whitten: calor específico del hielo 2,09 J/(g·°C), del agua líquida 4,18 J/(g·°C) y del vapor 2,03 J/(g·°C); fusión del hielo 334 J/g; vaporización del agua 2.260 J/g.</p>
+</section>
+
+</main>
+
+<footer>Clase 1 · Encuentro 2 · Ciencias Naturales – Química · Ing. Agr. Silvina C. Prieto.</footer>
+
+<script src="comun.js"></script>
+<script>
+botonTema($("#tema"));
+const slider = (id, unidad, dec, cb) => {
+  const el = $("#" + id), o = $("#" + id + "Out");
+  const f = () => { o.textContent = fmtLibre(+el.value, dec) + " " + unidad; };
+  el.addEventListener("input", () => { f(); cb(); }); f();
+};
+const kJ = j => fmt(j / 1000, 1) + " kJ";
+
+/* 2 · Escalas */
+function escalas() {
+  const c = +$("#grados").value, k = c + 273.15, f = 1.8 * c + 32;
+  $("#escFormula").innerHTML = "K = °C + 273,15 = " + fmtLibre(c, 1) + " + 273,15 = <strong>" + fmt(k, 2) + " K</strong><br>" +
+    "°F = 1,8 · °C + 32 = 1,8 · " + fmtLibre(c, 1) + " + 32 = <strong>" + fmt(f, 1) + " °F</strong>";
+}
+slider("grados", "°C", 0, escalas);
+grupoChips($("#chipsRef"), [
+  { texto: "El agua se congela", valor: 0 }, { texto: "Ambiente (20 °C)", valor: 20 },
+  { texto: "Cuerpo humano (37 °C)", valor: 37 }, { texto: "El agua hierve", valor: 100 }
+], null, v => { $("#grados").value = v; $("#grados").dispatchEvent(new Event("input")); });
+escalas();
+
+const TIPOS = [
+  { a: "°C", b: "K", gen: () => Math.round(Math.random() * 140 - 20), f: v => v + 273.15, p: (v, r) => "K = °C + 273,15 = " + v + " + 273,15 = " + fmt(r, 2) },
+  { a: "K", b: "°C", gen: () => Math.round(Math.random() * 200 + 250), f: v => v - 273.15, p: (v, r) => "°C = K − 273,15 = " + v + " − 273,15 = " + fmt(r, 2) },
+  { a: "°C", b: "°F", gen: () => Math.round(Math.random() * 140 - 20), f: v => 1.8 * v + 32, p: (v, r) => "°F = 1,8 · °C + 32 = 1,8 · " + v + " + 32 = " + fmt(r, 1) },
+  { a: "°F", b: "°C", gen: () => Math.round(Math.random() * 200 - 10), f: v => (v - 32) / 1.8, p: (v, r) => "°C = (°F − 32) / 1,8 = (" + v + " − 32) / 1,8 = " + fmt(r, 1) }
+];
+let prob = null;
+function nuevoProb() {
+  const t = TIPOS[Math.floor(Math.random() * TIPOS.length)], v = t.gen();
+  prob = { t, v, r: t.f(v) };
+  $("#probTxt").textContent = "Convierte " + v + " " + t.a + " a " + t.b + ". Redondea a un decimal.";
+  $("#probResp").value = ""; $("#probSol").classList.add("oculto");
+}
+$("#probComp").addEventListener("click", () => {
+  const x = parseFloat($("#probResp").value.replace(",", ".")), bien = Math.abs(x - prob.r) <= 0.2;
+  $("#probSol").classList.remove("oculto");
+  $("#probSol").innerHTML = (bien ? "<strong>Correcto.</strong><br>" : "<strong>Revisa la cuenta.</strong><br>") + prob.t.p(prob.v, prob.r) + " " + prob.t.b;
+});
+$("#probNuevo").addEventListener("click", nuevoProb);
+nuevoProb();
+
+/* 3 · Calor específico */
+const CE = {
+  agua: { n: "Agua", c: 4.18, col: "#6fb7e0" }, aluminio: { n: "Aluminio", c: 0.900, col: "#b8c0c6" },
+  hierro: { n: "Hierro", c: 0.444, col: "#6f7478" }, mercurio: { n: "Mercurio", c: 0.138, col: "#9aa0a5" }
+};
+let sus = "agua";
+function calor() {
+  const m = +$("#mCal").value, ti = +$("#tiCal").value, tf = +$("#tfCal").value, s = CE[sus], dT = tf - ti, q = m * s.c * dT;
+  $("#calFormula").innerHTML = "ΔT = Tf − Ti = " + fmtLibre(tf, 1) + " − " + fmtLibre(ti, 1) + " = " + fmtLibre(dT, 1) + " °C<br>" +
+    "q = m · c · ΔT<br>q = " + m + " g · " + fmt(s.c, 3) + " J/(g·°C) · " + fmtLibre(dT, 1) + " °C<br>" +
+    "q = <strong>" + fmt(q, 0) + " J = " + kJ(q) + "</strong><br>" +
+    (dT > 0 ? "El calor es positivo: la muestra absorbe calor (endotérmico)." : dT < 0 ? "El calor es negativo: la muestra libera calor (exotérmico)." : "No hay cambio de temperatura: no hay calor.");
+}
+slider("mCal", "g", 0, calor); slider("tiCal", "°C", 1, calor); slider("tfCal", "°C", 1, calor);
+grupoChips($("#chipsSus"), Object.keys(CE).map(k => ({ texto: CE[k].n, valor: k })), sus, v => { sus = v; calor(); });
+calor();
+function barras() {
+  const m = +$("#mCmp").value, q = +$("#qCmp").value, ks = Object.keys(CE), dTs = ks.map(k => q / (m * CE[k].c)), mx = Math.max(...dTs);
+  $("#barras").innerHTML = ks.map((k, i) => '<div style="display:grid;grid-template-columns:90px 1fr 90px;gap:8px;align-items:center;margin:6px 0"><span>' + CE[k].n +
+    '</span><span style="background:var(--line);border-radius:6px;height:22px;display:block"><i style="display:block;height:100%;width:' + (dTs[i] / mx * 100) +
+    '%;background:' + CE[k].col + ';border-radius:6px"></i></span><span style="font-family:var(--font-mono)">+' + fmt(dTs[i], 1) + ' °C</span></div>').join("");
+}
+slider("mCmp", "g", 0, barras); slider("qCmp", "J", 0, barras); barras();
+
+/* 4 · Equilibrio térmico */
+const MET = { hierro: 0.444, aluminio: 0.900 };
+let met = "hierro";
+function mezcla() {
+  const m1 = +$("#mMet").value, t1 = +$("#tMet").value, m2 = +$("#mAgua").value, t2 = +$("#tAgua").value, c1 = MET[met], c2 = 4.18;
+  const tf = (m1 * c1 * t1 + m2 * c2 * t2) / (m1 * c1 + m2 * c2), qa = m2 * c2 * (tf - t2), qm = m1 * c1 * (t1 - tf);
+  $("#mezFormula").innerHTML = "Calor que gana el agua = calor que pierde el metal<br>" +
+    "m₂ · c₂ · (Tf − T₂) = m₁ · c₁ · (T₁ − Tf)<br>Tf = (m₁c₁T₁ + m₂c₂T₂) / (m₁c₁ + m₂c₂) = <strong>" + fmt(tf, 1) + " °C</strong><br>" +
+    "Agua: " + m2 + " g · 4,180 J/(g·°C) · (" + fmt(tf, 1) + " − " + fmtLibre(t2, 1) + ") °C = " + fmt(qa, 0) + " J<br>" +
+    "Metal: " + m1 + " g · " + fmt(c1, 3) + " J/(g·°C) · (" + fmtLibre(t1, 1) + " − " + fmt(tf, 1) + ") °C = " + fmt(qm, 0) + " J";
+}
+function chipsMet() { grupoChips($("#chipsMet"), [{ texto: "Hierro", valor: "hierro" }, { texto: "Aluminio", valor: "aluminio" }], met, v => { met = v; mezcla(); }); }
+slider("mMet", "g", 0, mezcla); slider("tMet", "°C", 1, mezcla); slider("mAgua", "g", 0, mezcla); slider("tAgua", "°C", 1, mezcla);
+$("#ejLibro").addEventListener("click", () => {
+  met = "hierro"; chipsMet();
+  [["mMet", 588], ["tMet", 97.5], ["mAgua", 247], ["tAgua", 20.7]].forEach(([id, v]) => { $("#" + id).value = v; $("#" + id).dispatchEvent(new Event("input")); });
+});
+chipsMet(); mezcla();
+
+/* 5 · Cambios de estado */
+function estados() {
+  const m = +$("#mEst").value;
+  const et = [
+    ["Calentar el hielo de −20 °C a 0 °C", m + " g · 2,09 J/(g·°C) · 20 °C", m * 2.09 * 20],
+    ["Fundir el hielo a 0 °C", m + " g · 334 J/g", m * 334],
+    ["Calentar el agua de 0 °C a 100 °C", m + " g · 4,18 J/(g·°C) · 100 °C", m * 4.18 * 100],
+    ["Hervir el agua a 100 °C", m + " g · 2.260 J/g", m * 2260],
+    ["Calentar el vapor de 100 °C a 120 °C", m + " g · 2,03 J/(g·°C) · 20 °C", m * 2.03 * 20]
+  ];
+  const mx = Math.max(...et.map(e => e[2])), tot = et.reduce((a, e) => a + e[2], 0);
+  $("#tablaEst").innerHTML = "<thead><tr><th>Etapa</th><th>Cuenta</th><th>Energía</th><th></th></tr></thead><tbody>" +
+    et.map(e => "<tr><td>" + e[0] + "</td><td style=\"font-family:var(--font-mono)\">" + e[1] + "</td><td>" + kJ(e[2]) +
+      "</td><td style=\"min-width:120px\"><span style=\"display:block;height:16px;border-radius:4px;background:var(--accent);width:" + (e[2] / mx * 100) + "%\"></span></td></tr>").join("") +
+    "</tbody><tfoot><tr><td colspan=\"2\"><strong>Total</strong></td><td><strong>" + kJ(tot) + "</strong></td><td></td></tr></tfoot>";
+  $("#estIdea").innerHTML = "Hervir 1 g de agua necesita 2.260 J, unas <strong>5,4 veces</strong> la energía que cuesta calentarlo de 0 °C a 100 °C (418 J). Fundir 1 g de hielo necesita 334 J, casi lo mismo que calentar 1 g de agua 80 °C.";
+}
+slider("mEst", "g", 0, estados); estados();
+</script>
+</body>
+</html>
