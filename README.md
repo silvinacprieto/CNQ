@@ -31,12 +31,6 @@ La motricidad fina usa [`recursos/caligrafia.html`](recursos/caligrafia.html): a
 | 6 (recuperatorio) | [Preparación para el recuperatorio](evaluaciones/06-recuperatorio-preparacion/) | Repaso de las ideas centrales, 10 preguntas rápidas y 10 consignas con esquemas de partículas (identificar y dibujar elementos, compuestos y mezclas) y 8 consignas de comprensión lectora sobre el capítulo 2 del libro. La página no guarda datos. |
 | 1 (práctica) | [El método científico: guía de estudio y práctica](evaluaciones/01-metodo-cientifico-practica/) | Repaso de materia, método científico e informe de laboratorio, con 14 consignas (clasificar, identificar pasos, informe y caso de Arquímedes). La página no guarda datos. |
 
-## Planificación
-
-| Año | Página | Contenido |
-| --- | --- | --- |
-| 2027 | [Planificación de clases 2027](planificacion-2027/) | Todas las clases desde el inicio (teórica con TP, evaluaciones, recuperatorios 1 y 2 y dos clases finales de recuperación), distribuidas por bloques, y cobertura de los 24 aprendizajes de la planificación. Fechas a confirmar con el calendario institucional. |
-
 ## Laboratorio
 
 Balanza analítica y de precisión, probetas de 100 mL a 1 L, vasos de precipitado de 50 a 500 mL, reglas, calibres y cinta métrica, netbooks y proyector con pantalla táctil.
@@ -47,7 +41,7 @@ Balanza analítica y de precisión, probetas de 100 mL a 1 L, vasos de precipita
 CNQ/
 ├── index.html                       Portada de los simuladores (GitHub Pages)
 ├── README.md
-├── planificacion-2027/              Planificación de clases 2027
+├── planificacion-2027/
 ├── unidades/
 │   └── a-laboratorio-materia-metodo/    Unidad A: teoría, actividades, TP y evaluación
 ├── recursos/                        Estilos y scripts compartidos, y la hoja de caligrafía
