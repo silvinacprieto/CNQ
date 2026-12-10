@@ -21,6 +21,10 @@ p,li{color:var(--mut)}
 .blk{background:var(--card);border:1px solid var(--bd);border-radius:10px;margin:14px 0;overflow:hidden}
 .blk>header{padding:10px 14px;border-bottom:1px solid var(--bd)}
 .blk h3{margin:0;font-size:1.05rem}
+.aps{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 6px;font:.82rem system-ui,sans-serif}
+.aps li{border:1px solid var(--bd);border-radius:6px;padding:1px 7px;color:var(--fg);background:var(--bg)}
+.aps b{color:var(--T)}
+.mat{margin:6px 0 0;font:.82rem system-ui,sans-serif;color:var(--mut)}
 .blk header span{font:.85rem system-ui,sans-serif;color:var(--mut)}
 .row{display:grid;grid-template-columns:62px 52px 1fr;gap:6px 10px;padding:9px 14px;border-top:1px solid var(--bd);align-items:start}
 .row:first-of-type{border-top:0}
@@ -61,20 +65,12 @@ a{color:var(--T)}
 <li>Posibles feriados o puentes en lunes (por ejemplo 21 de junio, 16 de agosto y 11 de octubre) y el Día del Estudiante (martes 21 de septiembre): verificarlos con el calendario institucional.</li>
 <li>Actos, jornadas institucionales o paros pueden mover una clase: la secuencia se corre en bloque.</li>
 </ul>
-<h2>Materiales ya publicados en este sitio</h2>
-<ul class="note">
-<li><a href="../clases/01-materia-medicion-densidad/">Clase 01: materia, medición y densidad</a></li>
-<li><a href="../clases/02-tabla-periodica/">Clase 02: tabla periódica, primera aproximación</a></li>
-<li><a href="../evaluaciones/01-metodo-cientifico-practica/">El método científico: guía de estudio y práctica</a></li>
-<li><a href="../evaluaciones/06-sustancias-puras-y-mezclas/">Autoevaluación N° 6: sustancias puras y mezclas</a></li>
-<li><a href="../evaluaciones/06-recuperatorio-preparacion/">Preparación para el recuperatorio de sustancias puras y mezclas</a></li>
-</ul>
-<p class="note">La numeración de las autoevaluaciones es la de 2026 y puede no coincidir con la de esta planificación (por ejemplo, sustancias puras y mezclas es la Evaluación 4).</p>
+<p class="note">El material ya publicado en el sitio figura debajo del título de cada bloque. La numeración de las autoevaluaciones es la de 2026 y puede no coincidir con la de esta planificación (por ejemplo, sustancias puras y mezclas es la Evaluación 4).</p>
 </main>
 <script>
 const AP={1:"Concepto de materia",2:"Discontinuidad de la materia",3:"Propiedades de la materia y unidades",4:"Estados de agregación y sus cambios",5:"Sustancias puras y mezclas",6:"Métodos de separación",7:"Procedimientos de separación (laboratorio)",8:"Tipos de soluciones",9:"Disolución y agua como disolvente",11:"Tabla periódica",12:"Símbolos y fórmulas",13:"Componentes submicroscópicos",14:"Modelo atómico: núcleo y nube electrónica",15:"Configuración electrónica (*)",16:"Normas de seguridad",17:"Material e instrumentos de laboratorio",18:"Datos e informes de laboratorio",19:"Exploraciones",20:"Hipótesis",21:"Conclusiones",22:"Ciclos de materiales y energía solar",23:"Recursos naturales",24:"Contaminantes",25:"Familias de materiales"};
 const B=[
-["A","Laboratorio, materia y método científico",[
+["A","Materia y método científico",[
 ["2 mar","T","Presentación del año y normas de seguridad en el laboratorio",[16]],
 ["9 mar","T","Material e instrumentos básicos de laboratorio: probetas, embudos y filtros",[17]],
 ["16 mar","T","Concepto de materia y ejemplos del entorno; TP: ¿el aire es materia?",[1]],
@@ -114,7 +110,7 @@ const B=[
 ["26 oct","T","Configuración electrónica (si se dicta) y práctica del modelo atómico",[14,15]],
 ["2 nov","T","TP integrador del bloque: tabla periódica, átomo y fórmulas",[11,12,13,14]],
 ["9 nov","E","Evaluación 6: átomo, tabla periódica y fórmulas (carpeta abierta)",[11,12,13,14,15],"Tutoría de repaso el lunes 8/11."]]],
-["G","Comprensión lectora: materiales y ambiente",[
+["G","Materiales y ambiente",[
 ["16 nov","R1","R1 Evaluación 6 · Nuevo: TP de comprensión lectora sobre ciclos de materiales y energía solar",[22]],
 ["23 nov","R2","R2 Evaluación 6 · Nuevo: TP de comprensión lectora sobre recursos naturales y contaminantes",[23,24]],
 ["30 nov","T","TP de comprensión lectora sobre familias de materiales; práctica integradora del año",[25]]]],
@@ -122,11 +118,23 @@ const B=[
 ["7 dic","C","Primera clase final de recuperación: todos los estudiantes (cada uno recupera lo pendiente de las Evaluaciones 1 a 6)",[],"Quienes no tienen pendientes repasan y practican."],
 ["14 dic","C","Última clase: recuperación solo para estudiantes con aprendizajes pendientes; balance Logrado / En proceso / Pendiente",[]]]]
 ];
+// Material ya publicado en el sitio, por bloque
+const MAT={
+ A:[["../unidades/a-laboratorio-materia-metodo/","Unidad A: teoría, actividades, TP y evaluación"],["../evaluaciones/01-metodo-cientifico-practica/","El método científico: guía de estudio y práctica"]],
+ B:[["../clases/01-materia-medicion-densidad/","Materia, medición y densidad (simuladores, guía y ficha)"]],
+ D:[["../evaluaciones/06-sustancias-puras-y-mezclas/","Autoevaluación de sustancias puras y mezclas"],["../evaluaciones/06-recuperatorio-preparacion/","Preparación para el recuperatorio"]],
+ F:[["../clases/02-tabla-periodica/","Tabla periódica: primera aproximación"]]
+};
 const L={T:"Teórica + TP",E:"Evaluación",R1:"R1",R2:"R2",C:"Recup. final"};
 const plan=document.getElementById("plan");let n=0,cnt={};const cov={};
 B.forEach(([id,t,rows])=>{
  const s=document.createElement("section");s.className="blk";
- s.innerHTML=`<header><h3>${id.length==1?"Bloque "+id+" · ":""}${t}</h3></header>`;
+ // Aprendizajes del bloque: todos los que aparecen en sus clases, ordenados por número
+ const aps=[...new Set(rows.flatMap(r=>r[3]))].sort((a,b)=>a-b);
+ const mat=MAT[id]||[];
+ s.innerHTML=`<header><h3>${id.length==1?"Bloque "+id+" · ":""}${t}</h3>`+
+  (aps.length?`<ul class="aps" aria-label="Aprendizajes del bloque">${aps.map(a=>`<li><b>${a}</b> ${AP[a]}</li>`).join("")}</ul>`:"")+
+  (mat.length?`<p class="mat">Material publicado: ${mat.map(([h,x])=>`<a href="${h}">${x}</a>`).join(" · ")}</p>`:"")+`</header>`;
  rows.forEach(r=>{n++;cnt[r[1]]=(cnt[r[1]]||0)+1;
   const d=document.createElement("div");d.className="row "+r[1];
   d.innerHTML=`<span class="d">${r[0]}</span><span><span class="b ${r[1]}">${L[r[1]]}</span></span><span>${r[2]}<br>${r[3].map(a=>`<span class="ch">${a}</span>`).join("")}</span>`+(r[4]?`<span class="n">${r[4]}</span>`:"");
