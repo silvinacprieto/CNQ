@@ -69,7 +69,7 @@ svg.renglon { display: block; width: 180mm; height: 16.5mm; overflow: visible; }
 </div>
 
 <script>
-// Parámetros en la dirección: #titulo=...&texto=...  (los arma la página de cada unidad)
+// Parámetros en la dirección: #titulo=...&texto=...  (los arma la página de cada tema)
 const p = new URLSearchParams(location.hash.slice(1) || location.search.slice(1));
 const TEXTO = (p.get("texto") || "La materia es todo aquello que tiene masa y ocupa un lugar en el espacio.").trim();
 const TITULO = p.get("titulo") || "Motricidad fina";
