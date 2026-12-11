@@ -20,6 +20,12 @@ a.clase:hover, a.clase:focus-visible { border-color: var(--accent); outline: non
 .clase .d { font-size: 16px; color: var(--muted); }
 .seccion { display: grid; gap: 4px; margin-top: 12px; }
 .seccion p { margin: 0; color: var(--muted); }
+.bloque-tema { display: grid; gap: 10px; margin: 18px 0 6px; }
+.bloque-tema h3 { margin: 0; font-family: var(--font-display); font-size: 21px; border-bottom: 2px solid var(--line); padding-bottom: 6px; }
+.bloque-tema .letra { color: var(--accent); }
+.bloque-tema .mas { margin: 0; font-size: 15px; color: var(--muted); }
+.bloque-tema .mas a { color: var(--accent); }
+.bloque-tema .vacio { margin: 0; padding: 12px 18px; border: 1px dashed var(--line); border-radius: 14px; color: var(--muted); font-size: 15px; }
 </style>
 </head>
 <body>
@@ -31,21 +37,74 @@ a.clase:hover, a.clase:focus-visible { border-color: var(--accent); outline: non
   <div class="seccion">
     <h2>Temas</h2>
   </div>
+  <section class="bloque-tema" id="bloque-a">
+    <h3><span class="letra">Bloque A</span> · Materia y método científico</h3>
+    <p class="mas">Actividades, trabajos prácticos y evaluación del bloque: <a href="unidades/a-laboratorio-materia-metodo/#actividades">Actividades</a> · <a href="unidades/a-laboratorio-materia-metodo/#tp">Trabajos prácticos</a> · <a href="unidades/a-laboratorio-materia-metodo/#evaluacion">Evaluación</a></p>
   <div class="clases">
-    <a class="clase" href="unidades/a-laboratorio-materia-metodo/">
-      <span class="n">A</span>
-      <span><span class="t">Laboratorio, materia y método científico</span><span class="d">Marzo y abril: normas de seguridad, material de laboratorio, concepto de materia (¿el aire es materia?), método científico, hipótesis, datos, conclusiones e informe. Evaluación 1.</span></span>
+    <a class="clase" href="unidades/a-laboratorio-materia-metodo/#teoria-t1">
+      <span class="n">A1</span>
+      <span><span class="t">Normas de seguridad en el laboratorio</span><span class="d">Presentación del año, normas que siempre se cumplen y pictogramas de peligro.</span></span>
     </a>
-
-    <a class="clase" href="clases/01-materia-medicion-densidad/simuladores/">
-      <span class="n">01</span>
-      <span><span class="t">Materia, medición y densidad</span><span class="d">Tres encuentros: el problema de la corona y el TP N° 1 (¿el aire es materia?); propiedades físicas y químicas, perímetro, área y volumen; tabla de saltos y despeje; densidad, modelo de partículas, flotación y suelo.</span></span>
+    <a class="clase" href="unidades/a-laboratorio-materia-metodo/#teoria-t2">
+      <span class="n">A2</span>
+      <span><span class="t">Material e instrumentos de laboratorio</span><span class="d">Vaso de precipitado, probeta, embudo, balanza y cómo medir volúmenes.</span></span>
     </a>
-    <a class="clase" href="clases/02-tabla-periodica/">
-      <span class="n">02</span>
-      <span><span class="t">Tabla periódica: primera aproximación</span><span class="d">Para quienes aprobaron la Evaluación N° 6. Guía de apuntes, tabla de los 118 elementos, entrenador de símbolos y nombres, partículas del átomo, isótopos y comprensión lectora del capítulo 3 del libro.</span></span>
+    <a class="clase" href="unidades/a-laboratorio-materia-metodo/#teoria-t3">
+      <span class="n">A3</span>
+      <span><span class="t">¿Qué es la materia?</span><span class="d">Masa y volumen; masa y peso no son lo mismo. TP N° 3: ¿el aire es materia?</span></span>
+    </a>
+    <a class="clase" href="unidades/a-laboratorio-materia-metodo/#teoria-t4">
+      <span class="n">A4</span>
+      <span><span class="t">El método científico: exploración, observación e hipótesis</span><span class="d">Observar no es lo mismo que suponer; cómo es una buena hipótesis.</span></span>
+    </a>
+    <a class="clase" href="unidades/a-laboratorio-materia-metodo/#teoria-t5">
+      <span class="n">A5</span>
+      <span><span class="t">Datos, conclusiones e informe de laboratorio</span><span class="d">Registrar datos, sacar una conclusión y escribir el informe. Evaluación 1.</span></span>
     </a>
   </div>
+  </section>
+  <section class="bloque-tema" id="bloque-b">
+    <h3><span class="letra">Bloque B</span> · Propiedades de la materia y medición</h3>
+  <div class="clases">
+    <a class="clase" href="clases/01-materia-medicion-densidad/simuladores/">
+      <span class="n">B1</span>
+      <span><span class="t">Materia, medición y densidad</span><span class="d">Tres encuentros: el problema de la corona; propiedades físicas y químicas, perímetro, área y volumen; tabla de saltos y despeje; densidad, modelo de partículas, flotación y suelo.</span></span>
+    </a>
+  </div>
+  </section>
+  <section class="bloque-tema" id="bloque-c">
+    <h3><span class="letra">Bloque C</span> · Modelo cinético-corpuscular y estados de agregación</h3>
+  <div class="clases">
+    <p class="vacio">Las clases de este bloque se publicarán durante el año.</p>
+  </div>
+  </section>
+  <section class="bloque-tema" id="bloque-d">
+    <h3><span class="letra">Bloque D</span> · Sustancias puras y mezclas</h3>
+  <div class="clases">
+    <p class="vacio">Las clases de este bloque se publicarán durante el año.</p>
+  </div>
+  </section>
+  <section class="bloque-tema" id="bloque-e">
+    <h3><span class="letra">Bloque E</span> · Soluciones y disolución</h3>
+  <div class="clases">
+    <p class="vacio">Las clases de este bloque se publicarán durante el año.</p>
+  </div>
+  </section>
+  <section class="bloque-tema" id="bloque-f">
+    <h3><span class="letra">Bloque F</span> · Átomo, tabla periódica y símbolos</h3>
+  <div class="clases">
+    <a class="clase" href="clases/02-tabla-periodica/">
+      <span class="n">F1</span>
+      <span><span class="t">Tabla periódica: primera aproximación</span><span class="d">Guía de apuntes, tabla de los 118 elementos, entrenador de símbolos y nombres, partículas del átomo, isótopos y comprensión lectora del capítulo 3 del libro.</span></span>
+    </a>
+  </div>
+  </section>
+  <section class="bloque-tema" id="bloque-g">
+    <h3><span class="letra">Bloque G</span> · Materiales y ambiente</h3>
+  <div class="clases">
+    <p class="vacio">Las clases de este bloque se publicarán durante el año.</p>
+  </div>
+  </section>
 
   <div class="seccion">
     <h2>Práctica y autoevaluaciones</h2>

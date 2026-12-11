@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Laboratorio, materia y método científico</title>
+<title>Bloque A · Materia y método científico</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -72,8 +72,8 @@ ol.consignas > li { margin-bottom: 8px; }
 </head>
 <body>
 <header class="top">
-  <div class="kicker">CIENCIAS NATURALES – QUÍMICA · 1.ER AÑO · TEMA · MARZO Y ABRIL</div>
-  <h1>Laboratorio, materia y método científico</h1>
+  <div class="kicker">CIENCIAS NATURALES – QUÍMICA · 1.ER AÑO · BLOQUE A · MARZO Y ABRIL</div>
+  <h1>Materia y método científico</h1>
   <p class="lead">Cinco clases y una evaluación. Cada clase tiene su <strong>teoría</strong>, que se explica en clase; <strong>actividades</strong> para comprobar en el momento si se entendió; un <strong>trabajo práctico</strong> para resolver y entregar, con comprensión lectora y motricidad fina; y al final, la <strong>evaluación</strong>.</p>
 </header>
 
@@ -406,6 +406,10 @@ function mostrarPanel() {
   const valido = ["teoria", "actividades", "tp", "evaluacion"].includes(id) ? id : "teoria";
   $$(".panel").forEach(p => p.hidden = p.id !== "panel-" + valido);
   $$(".pestanas a").forEach(a => a.setAttribute("aria-current", a.dataset.panel === valido ? "page" : "false"));
+  // Enlace a una clase concreta (por ejemplo #teoria-t3): se abre y se muestra
+  const clase = (location.hash.slice(1).split("-")[1] || "");
+  const det = clase && document.getElementById(clase);
+  if (det && det.tagName === "DETAILS") { det.open = true; setTimeout(() => det.scrollIntoView({ block: "start" }), 0); }
 }
 addEventListener("hashchange", mostrarPanel); mostrarPanel();
 

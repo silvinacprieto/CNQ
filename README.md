@@ -12,7 +12,7 @@ Cada tema sigue un bloque de la planificación y tiene cuatro partes: teoría (l
 
 | Bloque | Tema | Contenido |
 | --- | --- | --- |
-| A | [Laboratorio, materia y método científico](unidades/a-laboratorio-materia-metodo/) | Normas de seguridad, material de laboratorio, concepto de materia, método científico, hipótesis, datos, conclusiones e informe. Cinco TP y Evaluación 1. |
+| A | [Materia y método científico](unidades/a-laboratorio-materia-metodo/) | Normas de seguridad, material de laboratorio, concepto de materia, método científico, hipótesis, datos, conclusiones e informe. Cinco TP y Evaluación 1. |
 
 La motricidad fina usa [`recursos/caligrafia.html`](recursos/caligrafia.html): arma una hoja A4 para imprimir con el texto de cada TP en imprenta y en cursiva sobre doble pauta caligráfica.
 
