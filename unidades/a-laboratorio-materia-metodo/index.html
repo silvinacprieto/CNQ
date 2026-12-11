@@ -57,6 +57,13 @@ ol.consignas > li { margin-bottom: 8px; }
 .picto .rombo span { transform: rotate(-45deg); font-size: 30px; line-height: 1; }
 .tabla-datos { border-collapse: collapse; }
 .tabla-datos th, .tabla-datos td { border: 1px solid var(--line); padding: 6px 12px; text-align: center; }
+.tabla-datos td:first-child { text-align: left; }
+.tabla-casos td, .tabla-casos th { text-align: left; vertical-align: top; font-size: 16px; }
+.esquema { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px; max-width: 420px; }
+.esquema svg { width: 100%; height: auto; display: block; }
+details.despues { border: 1px dashed var(--line); border-radius: 12px; padding: 10px 14px; }
+details.despues > summary { cursor: pointer; font-weight: 600; }
+details.despues[open] { display: grid; gap: 10px; }
 .chequeo { display: grid; gap: 6px; }
 .panel { display: grid; gap: 14px; }
 .panel[hidden] { display: none; }
@@ -97,11 +104,63 @@ ol.consignas > li { margin-bottom: 8px; }
 <section class="panel" id="panel-teoria" role="tabpanel" aria-label="Teoría">
 
 <details class="clase" open id="t1">
-  <summary><span class="n">C1</span><span><span class="t">Normas de seguridad en el laboratorio</span><span class="f">Martes 2 de marzo · Presentación del año</span></span></summary>
+  <summary><span class="n">C1</span><span><span class="t">¿Qué es la materia? ¿El aire es materia?</span><span class="f">Martes 2 de marzo · Presentación del año · Concepto de materia y método científico</span></span></summary>
   <div class="contenido">
-    <div class="ap">Aprendizaje 16 · Normas de seguridad</div>
-    <p>El laboratorio es el lugar donde ponemos a prueba nuestras ideas. Allí hay vidrio, fuego, electricidad y sustancias que pueden ser peligrosas. Las normas de seguridad no están para complicarnos: están para que <strong>nadie se lastime</strong> y para que los resultados sean confiables.</p>
-    <h3>Las normas que siempre se cumplen</h3>
+    <div class="ap">Aprendizajes 1 y 20 · Concepto de materia · Hipótesis</div>
+    <p class="definicion">En ciencias, materia es todo aquello que tiene masa y ocupa un lugar en el espacio (volumen).</p>
+    <p>Esta definición permite distinguir lo que es material de lo que no lo es. Para que algo sea materia, tiene que cumplir <strong>dos requisitos</strong>, los dos a la vez:</p>
+    <ul>
+      <li><strong>Tener masa:</strong> la cantidad de materia que posee un cuerpo. Se mide con la balanza, en gramos (g) o kilogramos (kg). Por ejemplo, un celular tiene más masa que una pluma.</li>
+      <li><strong>Tener volumen:</strong> el espacio que ocupa un cuerpo. Se mide en litros (L), mililitros (mL) o centímetros cúbicos (cm³). Por ejemplo, una botella de agua de 1 L ocupa más lugar que una de medio litro.</li>
+    </ul>
+    <h3>¿Es materia o no?</h3>
+    <p>Reconocemos fácilmente la materia sólida (un escritorio, una computadora) o líquida (el agua, el aceite): sabemos que pesan y vemos el lugar que ocupan. Copia esta tabla en tu carpeta y complétala con lo que se responde en clase.</p>
+    <table class="tabla-datos">
+      <thead><tr><th>¿Qué es?</th><th>¿Tiene masa?</th><th>¿Ocupa lugar?</th><th>¿Es materia?</th></tr></thead>
+      <tbody>
+        <tr><td>El escritorio</td><td></td><td></td><td></td></tr>
+        <tr><td>El agua de una botella</td><td></td><td></td><td></td></tr>
+        <tr><td>El celular</td><td></td><td></td><td></td></tr>
+        <tr><td>La luz de la lámpara</td><td></td><td></td><td></td></tr>
+        <tr><td>El sonido del timbre</td><td></td><td></td><td></td></tr>
+        <tr><td>El humo</td><td></td><td></td><td></td></tr>
+        <tr><td><strong>El aire que respiramos</strong></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+    <p>La luz, el sonido y el calor <strong>no</strong> son materia: son formas de energía. ¿Y el aire? Lo respiramos todo el tiempo, pero no lo vemos ni lo podemos sostener con las manos. Cuando se pregunta en clase si el aire tiene masa, las respuestas siempre se dividen.</p>
+    <div class="recuadro"><strong>Cuando no hay una respuesta evidente, tenemos un problema para investigar:</strong> ¿el aire es materia? Es decir, ¿tiene masa y ocupa un volumen? Lo vamos a averiguar con un experimento, en el TP N° 1, siguiendo el método científico.</div>
+    <h3>El método científico</h3>
+    <p>La ciencia busca explicar los fenómenos de la naturaleza con un proceso organizado llamado <strong>método científico</strong>. No es una receta rígida: es una forma de trabajo que permite hacer preguntas, proponer explicaciones y comprobarlas con evidencias. En general, una investigación tiene estos pasos:</p>
+    <ol>
+      <li><strong>El problema o pregunta:</strong> una situación que genera duda, no tiene una respuesta evidente y necesita una explicación. Se escribe como una pregunta clara que se pueda investigar. <em>¿El aire es materia?</em></li>
+      <li><strong>Hipótesis:</strong> una posible respuesta a la pregunta, basada en lo que ya sabemos.</li>
+      <li><strong>Experimentación:</strong> las experiencias que diseñamos para poner a prueba la hipótesis.</li>
+      <li><strong>Registro y análisis de resultados:</strong> se observan y se anotan los datos obtenidos.</li>
+      <li><strong>Conclusión:</strong> se decide si los resultados apoyan o no la hipótesis.</li>
+    </ol>
+    <p>La ciencia es un conocimiento <strong>acumulativo</strong>: antes de experimentar, los científicos consultan lo que ya se investigó sobre el tema. Muchas veces un experimento no busca descubrir algo completamente nuevo, sino comprobar, mostrar o entender mejor algo que ya se sabe. Es lo que vamos a hacer con el aire.</p>
+    <h3>¿Cómo es una buena hipótesis?</h3>
+    <ul>
+      <li>Responde a la pregunta del problema.</li>
+      <li>Se escribe como una afirmación, muchas veces con la forma <em>«Si…, entonces…»</em>.</li>
+      <li>Se puede <strong>poner a prueba</strong> con un experimento: puede aceptarse o rechazarse.</li>
+      <li>Se escribe <strong>antes</strong> de experimentar. Si resulta incorrecta, no se borra: una hipótesis rechazada también nos enseña algo.</li>
+    </ul>
+    <p>Ejemplo: <em>Si el aire es materia, entonces la pelota inflada tendrá más masa que la misma pelota desinflada.</em> En cambio, «las pelotas son lindas» no es una hipótesis: no responde a la pregunta ni se puede comprobar.</p>
+    <h3>Masa y peso no son lo mismo</h3>
+    <p>La masa es la cantidad de materia y no cambia de un lugar a otro. El peso es la fuerza con la que la Tierra atrae a un cuerpo. En la Luna, un astronauta tiene la misma masa, pero pesa unas seis veces menos. En química trabajamos con la masa.</p>
+    <div class="recuadro atencion"><strong>Para la próxima clase, cada grupo trae:</strong> una pelota (de fútbol, vóley o básquet), un inflador de mano con su aguja y un rollo de cinta adhesiva. La balanza y la cinta métrica las pone el laboratorio.</div>
+    <div class="recuadro">Simulador para proyectar: <a href="../../clases/01-materia-medicion-densidad/simuladores/e1.html#materia">¿es materia o no?</a></div>
+    <p class="libro" data-libro="c1"></p>
+  </div>
+</details>
+
+<details class="clase" id="t2">
+  <summary><span class="n">C2</span><span><span class="t">Normas de seguridad y experimento: la pelota en la balanza</span><span class="f">Martes 9 de marzo · TP N° 1, parte B</span></span></summary>
+  <div class="contenido">
+    <div class="ap">Aprendizajes 16, 19 y 18 · Normas de seguridad · Exploraciones · Registro de datos</div>
+    <h3>Antes de experimentar: las normas de seguridad</h3>
+    <p>El laboratorio es el lugar donde ponemos a prueba nuestras ideas. Allí hay vidrio, fuego, electricidad y sustancias que pueden ser peligrosas. Las normas de seguridad están para que <strong>nadie se lastime</strong> y para que los resultados sean confiables.</p>
     <ul>
       <li><strong>Escuchar y leer antes de hacer.</strong> Se trabaja solo con la indicación de la docente y siguiendo los pasos del protocolo.</li>
       <li><strong>Ropa y pelo.</strong> Guardapolvo abrochado, pelo atado y calzado cerrado. Anteojos de seguridad cuando se indique.</li>
@@ -109,6 +168,7 @@ ol.consignas > li { margin-bottom: 8px; }
       <li><strong>No oler de cerca.</strong> Si hay que reconocer un olor, se acerca el aire con la mano (se «abanica») hacia la nariz, sin acercar la cara al recipiente.</li>
       <li><strong>Leer la etiqueta.</strong> Antes de usar una sustancia se lee su nombre y sus pictogramas de peligro.</li>
       <li><strong>Calma y orden.</strong> No se corre, no se juega y la mesada queda libre de mochilas y camperas.</li>
+      <li><strong>Cuidar los instrumentos.</strong> La balanza se usa sobre una mesada firme, sin golpes y sin apoyarse en ella; la aguja del inflador se guarda después de usarla.</li>
       <li><strong>Al calentar,</strong> la boca del tubo de ensayo apunta hacia donde no hay nadie.</li>
       <li><strong>Avisar siempre.</strong> Si algo se rompe, se derrama o alguien se lastima, se avisa enseguida a la docente, aunque parezca poco.</li>
       <li><strong>Al terminar,</strong> se ordena el material, los residuos van donde indica la docente y se lavan las manos.</li>
@@ -124,12 +184,118 @@ ol.consignas > li { margin-bottom: 8px; }
     </div>
     <p class="nota">Los dibujos son una representación simplificada: en las etiquetas reales los símbolos son negros sobre fondo blanco.</p>
     <div class="recuadro atencion"><strong>Antes de empezar cada clase:</strong> saber dónde están la salida, el matafuego, el botiquín y la pileta para lavarse.</div>
-    <p class="libro" data-libro="c1"></p>
+
+    <h3>Protocolo del experimento: la pelota en la balanza</h3>
+    <p><strong>Objetivo:</strong> comprobar experimentalmente que el aire es materia, es decir, que tiene masa y ocupa un lugar en el espacio (volumen).</p>
+    <p><strong>Materiales:</strong> una pelota (de fútbol, vóley o básquet), un inflador de mano con su aguja, la balanza de precisión del laboratorio, un rollo de cinta adhesiva (como apoyo, para que la pelota no ruede) y una cinta métrica.</p>
+    <div class="esquema"><svg viewBox="0 0 260 175" role="img" aria-label="Esquema: balanza con un rollo de cinta como apoyo y la pelota desinflada encima; la pantalla muestra la masa inicial m1">
+      <path d="M20 160 h220" stroke="#1d2320" stroke-width="2"/>
+      <rect x="50" y="118" width="160" height="40" rx="6" fill="#e6e9e7" stroke="#1d2320" stroke-width="2"/>
+      <rect x="92" y="128" width="76" height="20" rx="3" fill="#b9c4a6" stroke="#1d2320"/>
+      <text x="130" y="143" text-anchor="middle" font-family="monospace" font-size="13" fill="#1d2320">m₁ = ? g</text>
+      <rect x="70" y="108" width="120" height="9" rx="2" fill="#cfd5d2" stroke="#1d2320" stroke-width="1.5"/>
+      <ellipse cx="130" cy="103" rx="16" ry="5" fill="none" stroke="#8a8170" stroke-width="4"/>
+      <path d="M96 98 q-4 -26 34 -30 q38 4 34 30 q-34 -8 -68 0z" fill="#f2f2f2" stroke="#1d2320" stroke-width="2"/>
+      <path d="M112 82 l10 -6 l16 2 l8 8" fill="none" stroke="#1d2320" stroke-width="1.2"/>
+      <text x="130" y="40" text-anchor="middle" font-size="12" fill="#1d2320">Pelota desinflada sobre el apoyo</text>
+      <text x="222" y="112" font-size="9" fill="#4a5558" text-anchor="end">plato</text>
+      <text x="20" y="100" font-size="9" fill="#4a5558">rollo de cinta</text><path d="M60 102 l52 1" stroke="#4a5558" stroke-width=".8"/>
+    </svg></div>
+    <p><strong>Procedimiento</strong></p>
+    <p><em>Preparación y control de variables</em></p>
+    <ol>
+      <li>Desinflar por completo la pelota: colocar la aguja del inflador en la válvula y apretar la pelota hasta que no salga más aire. Sacar la aguja.</li>
+      <li>Apoyar la balanza sobre una mesada firme y horizontal, y encenderla.</li>
+      <li>Colocar el rollo de cinta en el centro del plato y llevar la balanza a cero (tarar). Así la balanza mide solo la masa de la pelota.</li>
+    </ol>
+    <p><em>Medición inicial</em></p>
+    <ol start="4">
+      <li>Apoyar la pelota desinflada sobre el rollo de cinta, esperar a que el número se quede quieto y registrar la <strong>masa inicial</strong>, con su unidad.</li>
+      <li>Observar y anotar cómo es la pelota: su forma y su tamaño.</li>
+    </ol>
+    <p><em>Introducción de la variable</em></p>
+    <ol start="6">
+      <li>Sacar la pelota de la balanza e inflarla con 10 bombeos completos. Sacar la aguja.</li>
+      <li>Volver a pesarla y registrar la masa. Medir la vuelta de la pelota (circunferencia) con la cinta métrica.</li>
+      <li>Repetir de a 10 bombeos, pesando y midiendo cada vez, hasta que la pelota quede firme. No pasarse: una pelota demasiado inflada se puede dañar.</li>
+    </ol>
+    <p><em>Comprobación final</em></p>
+    <ol start="9">
+      <li>Desinflar otra vez la pelota, como en el paso 1, y volver a pesarla.</li>
+    </ol>
+    <p><em>Registro</em></p>
+    <ol start="10">
+      <li>Anotar todos los datos en la tabla en el momento, con sus unidades.</li>
+      <li>Hacer un esquema de la pelota en la balanza, desinflada e inflada.</li>
+    </ol>
+    <div class="recuadro"><strong>¿Por qué tanto cuidado?</strong> Se usa siempre la misma pelota, la misma balanza y el mismo apoyo, y se tara antes de empezar. Así, lo <strong>único que cambia</strong> entre una medición y otra es la cantidad de aire que tiene adentro. Si la masa cambia, sabemos que fue por el aire. Eso es <strong>controlar las variables</strong>. La comprobación final sirve para ver que la pelota no ganó masa por otro motivo.</div>
+    <div class="recuadro atencion"><strong>La diferencia es pequeña:</strong> por eso se usa la balanza de precisión y se anotan todos los decimales que muestra. Con una balanza de cocina, la diferencia puede no notarse.</div>
+    <h3>Observar no es lo mismo que suponer</h3>
+    <p>Una <strong>observación</strong> es lo que registramos con los sentidos o con un instrumento: «después de 10 bombeos, la balanza marcó más gramos». Una <strong>interpretación</strong> es lo que pensamos que eso significa. Durante el experimento, primero se observa y se registra; la interpretación se escribe después, en la conclusión.</p>
+    <div class="recuadro">Simulador para proyectar: <a href="../../clases/01-materia-medicion-densidad/simuladores/e1.html#aire">la pelota en la balanza</a>.</div>
+    <details class="despues">
+      <summary>Después de hacer el experimento: ¿qué tenía que pasar?</summary>
+      <div class="esquema"><svg viewBox="0 0 260 175" role="img" aria-label="Esquema: la pelota inflada sobre la balanza; la pantalla muestra una masa m2 mayor que m1">
+        <path d="M20 160 h220" stroke="#1d2320" stroke-width="2"/>
+        <rect x="50" y="118" width="160" height="40" rx="6" fill="#e6e9e7" stroke="#1d2320" stroke-width="2"/>
+        <rect x="88" y="128" width="84" height="20" rx="3" fill="#b9c4a6" stroke="#1d2320"/>
+        <text x="130" y="143" text-anchor="middle" font-family="monospace" font-size="13" fill="#1d2320">m₂ &gt; m₁</text>
+        <rect x="70" y="108" width="120" height="9" rx="2" fill="#cfd5d2" stroke="#1d2320" stroke-width="1.5"/>
+        <ellipse cx="130" cy="103" rx="16" ry="5" fill="none" stroke="#8a8170" stroke-width="4"/>
+        <circle cx="130" cy="62" r="40" fill="#f2f2f2" stroke="#1d2320" stroke-width="2"/>
+        <path d="M118 46 l12 -8 l12 8 l-4 14 h-16z" fill="#1d2320"/><path d="M98 66 l12 -4 M162 66 l-12 -4 M120 92 l4 -12 M140 92 l-4 -12" stroke="#1d2320" stroke-width="1.5"/>
+      </svg></div>
+      <p>Con cada bombeo la balanza marca <strong>un poco más de masa</strong>: es la masa del aire que entró. En una pelota de fútbol, la diferencia entre desinflada e inflada es de unos pocos gramos. Además, la pelota se agranda: el aire que entró <strong>ocupa lugar</strong>. Al desinflarla, la masa vuelve a ser la del principio. El aire tiene masa y ocupa lugar: es materia.</p>
+    </details>
+    <p class="libro" data-libro="c2"></p>
   </div>
 </details>
 
-<details class="clase" id="t2">
-  <summary><span class="n">C2</span><span><span class="t">Material e instrumentos de laboratorio</span><span class="f">Martes 9 de marzo · Probetas, embudos y filtros</span></span></summary>
+<details class="clase" id="t3">
+  <summary><span class="n">C3</span><span><span class="t">Datos, conclusiones e informe de laboratorio</span><span class="f">Martes 16 de marzo · TP N° 1, parte C: el informe</span></span></summary>
+  <div class="contenido">
+    <div class="ap">Aprendizajes 18 y 21 · Datos e informes de laboratorio · Conclusiones</div>
+    <h3>Registrar datos</h3>
+    <p>Los datos se anotan <strong>en el momento</strong>, ordenados en una tabla, con su <strong>unidad</strong> y con la cantidad de decimales que permite el instrumento. Un dato sin unidad no sirve: «45» puede ser 45 g, 45 mL o 45 cm.</p>
+    <h3>Sacar una conclusión</h3>
+    <p>La conclusión <strong>responde la pregunta</strong> del problema usando los resultados como evidencia, y dice si la hipótesis inicial era <strong>correcta o incorrecta</strong>. No se inventan datos ni se concluye algo que los datos no muestran.</p>
+    <h3>El informe de laboratorio</h3>
+    <p>El informe tiene que permitir que cualquier persona que lo lea sepa con exactitud en qué condiciones se hizo la actividad y a qué conclusiones se llegó. Además de un lenguaje claro y propio del tema, tiene secciones bien diferenciadas:</p>
+    <ol>
+      <li><strong>Encabezado:</strong> nombre de la institución, nombre de la asignatura, curso y fecha, nombre de los autores y título del trabajo práctico. Si el trabajo es grupal, el primer autor es quien entrega el TP, seguido de sus compañeros.</li>
+      <li><strong>Introducción:</strong>
+        <ul>
+          <li><strong>Marco teórico:</strong> un párrafo breve que explique qué es la materia y cuáles son las dos condiciones que tiene que cumplir algo para ser materia.</li>
+          <li><strong>El problema:</strong> el problema sobre el aire, escrito como pregunta.</li>
+          <li><strong>Objetivo:</strong> qué se busca descubrir o comprobar con el experimento.</li>
+          <li><strong>Hipótesis:</strong> qué creías que iba a pasar <em>antes</em> de hacer el experimento. Es una afirmación que puede aceptarse o rechazarse con un experimento.</li>
+        </ul>
+      </li>
+      <li><strong>Materiales y métodos:</strong> con tus propias palabras y en <strong>tiempo pasado</strong>, qué elementos se usaron y qué pasos se siguieron para pesar la pelota desinflada e inflada.</li>
+      <li><strong>Resultados:</strong> solo lo que se observó y se midió, <strong>sin explicaciones todavía</strong>.
+        <ul>
+          <li><strong>Observaciones:</strong> qué pasó con la masa y con el tamaño de la pelota al inflarla y al desinflarla.</li>
+          <li><strong>Datos:</strong> los datos numéricos y las mediciones en una tabla: los gramos iniciales y finales en la balanza y la vuelta de la pelota.</li>
+        </ul>
+      </li>
+      <li><strong>Conclusión:</strong> la respuesta a la pregunta inicial basada en los resultados: ¿el aire es materia? ¿Por qué? ¿La hipótesis inicial era correcta o incorrecta?</li>
+      <li><strong>Bibliografía:</strong> las fuentes de información consultadas.</li>
+    </ol>
+    <h3>Errores frecuentes</h3>
+    <ul>
+      <li>Escribir la hipótesis después del experimento, para que «dé bien».</li>
+      <li>Contar los materiales y métodos en presente o en futuro («pongo», «vamos a poner») en lugar de pasado («pusimos»).</li>
+      <li>Explicar en los resultados («aumentó porque el aire tiene masa»): eso va en la conclusión.</li>
+      <li>Concluir algo que los datos no muestran.</li>
+      <li>Dejar en el informe el texto de ayuda en azul del modelo.</li>
+    </ul>
+    <div class="recuadro">Las instrucciones de entrega del informe están en la pestaña <a href="#tp-tp1">Trabajos prácticos, TP N° 1</a>.</div>
+    <p class="libro" data-libro="c3"></p>
+  </div>
+</details>
+
+<details class="clase" id="t4">
+  <summary><span class="n">C4</span><span><span class="t">Material e instrumentos de laboratorio</span><span class="f">Martes 23 de marzo · Probetas, embudos y filtros</span></span></summary>
   <div class="contenido">
     <div class="ap">Aprendizaje 17 · Material e instrumentos de laboratorio</div>
     <p>Cada material tiene una función. Algunos sirven para <strong>contener</strong> o mezclar, otros para <strong>medir</strong> y otros para <strong>separar</strong>. Elegir el correcto es parte de trabajar bien.</p>
@@ -143,73 +309,30 @@ ol.consignas > li { margin-bottom: 8px; }
     </ul>
     <p>La <strong>apreciación</strong> de un instrumento es el valor de su división más chica. En una probeta de 100 mL con divisiones de 1 mL no se puede leer con más detalle que 1 mL.</p>
     <div class="recuadro">Para practicar la lectura de la probeta: <a href="../../clases/01-materia-medicion-densidad/simuladores/e1.html#probeta">simulador de la probeta</a>.</div>
-    <p class="libro" data-libro="c2"></p>
-  </div>
-</details>
-
-<details class="clase" id="t3">
-  <summary><span class="n">C3</span><span><span class="t">¿Qué es la materia?</span><span class="f">Martes 16 de marzo · TP N° 3: ¿el aire es materia?</span></span></summary>
-  <div class="contenido">
-    <div class="ap">Aprendizaje 1 · Concepto de materia</div>
-    <p class="definicion">Materia es todo aquello que tiene masa y ocupa un lugar en el espacio.</p>
-    <p>Es la <strong>regla de oro</strong>: para que algo sea materia tiene que cumplir las dos condiciones.</p>
-    <ul>
-      <li><strong>Masa:</strong> la cantidad de materia de un cuerpo. Se mide con la balanza, en gramos (g) o kilogramos (kg). Un celular tiene más masa que una pluma.</li>
-      <li><strong>Volumen:</strong> el lugar que ocupa un cuerpo. Se mide en litros (L), mililitros (mL) o centímetros cúbicos (cm³). Una botella de 1 L ocupa más lugar que una de 0,5 L.</li>
-    </ul>
-    <p>La mesa, el agua y la netbook son materia: los vemos, tienen masa y ocupan lugar. La luz, el sonido y el calor <strong>no</strong> son materia: son formas de energía, no tienen masa ni ocupan lugar.</p>
-    <div class="recuadro"><strong>El gran desafío: lo invisible.</strong> El aire nos rodea todo el tiempo, pero no lo vemos. ¿Cumple con la regla de oro? Eso es lo que vamos a averiguar en el TP N° 3, siguiendo el método científico.</div>
-    <h3>Masa y peso no son lo mismo</h3>
-    <p>La masa es la cantidad de materia y no cambia de un lugar a otro. El peso es la fuerza con la que la Tierra atrae a un cuerpo. En la Luna, un astronauta tiene la misma masa, pero pesa unas seis veces menos. En química trabajamos con la masa.</p>
-    <div class="recuadro">Simulador para proyectar: <a href="../../clases/01-materia-medicion-densidad/simuladores/e1.html#aire">la pelota en la balanza</a> y <a href="../../clases/01-materia-medicion-densidad/simuladores/e1.html#materia">¿es materia o no?</a></div>
-    <p class="libro" data-libro="c3"></p>
-  </div>
-</details>
-
-<details class="clase" id="t4">
-  <summary><span class="n">C4</span><span><span class="t">El método científico: exploración, observación e hipótesis</span><span class="f">Martes 23 de marzo</span></span></summary>
-  <div class="contenido">
-    <div class="ap">Aprendizajes 19 y 20 · Exploraciones · Hipótesis</div>
-    <p>La ciencia no es una receta rígida: es una forma organizada de buscar respuestas y de comprobarlas con evidencias. La organizamos en cinco pasos.</p>
-    <ol>
-      <li><strong>Pregunta:</strong> el problema que genera la duda. <em>¿El aire es materia?</em></li>
-      <li><strong>Hipótesis:</strong> una posible respuesta, basada en lo que ya sabemos, que se puede poner a prueba. <em>Si el aire es materia, entonces un globo inflado tendrá más masa que uno desinflado.</em></li>
-      <li><strong>Experimentación:</strong> la prueba que diseñamos para comprobar la hipótesis.</li>
-      <li><strong>Registro:</strong> la anotación ordenada de los datos y de lo que observamos.</li>
-      <li><strong>Conclusión:</strong> la respuesta a la pregunta. ¿Los datos apoyan o rechazan la hipótesis?</li>
-    </ol>
-    <h3>Observar no es lo mismo que suponer</h3>
-    <p>Una <strong>observación</strong> es lo que registramos con los sentidos o con un instrumento: «la regla se inclinó hacia el globo inflado». Una <strong>interpretación</strong> es lo que pensamos que eso significa: «el globo inflado tiene más masa». Primero se observa y se registra; después se interpreta.</p>
-    <h3>¿Cómo es una buena hipótesis?</h3>
-    <ul>
-      <li>Responde a la pregunta del problema.</li>
-      <li>Se puede <strong>poner a prueba</strong> con un experimento o una observación.</li>
-      <li>Se escribe como una afirmación, muchas veces con la forma <em>«Si…, entonces…»</em>.</li>
-      <li>Puede resultar correcta o incorrecta: una hipótesis rechazada también nos enseña algo.</li>
-    </ul>
-    <p>«Los globos son lindos» no es una hipótesis: no responde a ninguna pregunta ni se puede comprobar.</p>
     <p class="libro" data-libro="c4"></p>
   </div>
 </details>
 
 <details class="clase" id="t5">
-  <summary><span class="n">C5</span><span><span class="t">Datos, conclusiones e informe de laboratorio</span><span class="f">Martes 30 de marzo</span></span></summary>
+  <summary><span class="n">C5</span><span><span class="t">El método científico en otros casos</span><span class="f">Martes 30 de marzo · Repaso para la Evaluación 1</span></span></summary>
   <div class="contenido">
-    <div class="ap">Aprendizajes 18 y 21 · Datos e informes de laboratorio · Conclusiones</div>
-    <h3>Registrar datos</h3>
-    <p>Los datos se anotan <strong>en el momento</strong>, ordenados en una tabla, con su <strong>unidad</strong> y con la cantidad de decimales que permite el instrumento. Un dato sin unidad no sirve: «45» puede ser 45 g, 45 mL o 45 cm.</p>
-    <h3>Sacar una conclusión</h3>
-    <p>La conclusión <strong>responde la pregunta</strong> del problema usando los datos como evidencia, y dice si la hipótesis se <strong>acepta</strong> o se <strong>rechaza</strong>. No se inventan datos ni se concluye algo que los datos no muestran.</p>
-    <h3>El informe de laboratorio</h3>
-    <p>La ciencia necesita comunicarse. El informe tiene que permitir que cualquier persona repita la actividad y llegue a las mismas conclusiones. Tiene seis partes:</p>
-    <ol>
-      <li><strong>Encabezado:</strong> institución, asignatura, año y división, autores y título del TP.</li>
-      <li><strong>Introducción:</strong> marco teórico (un párrafo breve), el problema, el objetivo y la hipótesis (lo que creías antes de experimentar).</li>
-      <li><strong>Materiales y métodos:</strong> los elementos usados y los pasos seguidos, siempre en <strong>tiempo pasado</strong> y con tus propias palabras.</li>
-      <li><strong>Resultados:</strong> las observaciones y los datos. <strong>Solo los datos</strong>: todavía no se explica nada.</li>
-      <li><strong>Conclusión:</strong> la respuesta a la pregunta, basada en los resultados, y si la hipótesis era correcta o incorrecta.</li>
-      <li><strong>Bibliografía:</strong> las fuentes consultadas para el marco teórico.</li>
-    </ol>
+    <div class="ap">Aprendizajes 19, 20 y 21 · Exploraciones · Hipótesis · Conclusiones</div>
+    <p>Los pasos que seguimos con el aire sirven para investigar cualquier problema. Compara nuestro experimento con un caso famoso: el de Arquímedes, en la antigua Grecia, a quien el rey le pidió averiguar si su corona era de oro puro sin romperla.</p>
+    <div style="overflow-x:auto"><table class="tabla-datos tabla-casos">
+      <thead><tr><th>Paso</th><th>El aire (TP N° 1)</th><th>La corona de Arquímedes</th></tr></thead>
+      <tbody>
+        <tr><th>Pregunta</th><td>¿El aire es materia?</td><td>¿La corona del rey es de oro puro?</td></tr>
+        <tr><th>Hipótesis</th><td>Si el aire es materia, entonces la pelota inflada tendrá más masa que la misma pelota desinflada.</td><td>Si la corona tiene plata mezclada, entonces desplazará más agua que una barra de oro puro de la misma masa.</td></tr>
+        <tr><th>Experimentación</th><td>Se pesa la pelota desinflada y después inflada, en la misma balanza.</td><td>Se sumergen en agua la corona y una barra de oro de la misma masa.</td></tr>
+        <tr><th>Registro</th><td>La masa y la vuelta de la pelota cada 10 bombeos.</td><td>Cuánto sube el agua en cada caso.</td></tr>
+        <tr><th>Conclusión</th><td>El aire tiene masa y ocupa lugar: es materia.</td><td>La corona desplazó más agua: no era de oro puro.</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Una hipótesis rechazada también enseña</h3>
+    <p>Si los resultados no coinciden con la hipótesis, la hipótesis se rechaza y eso también es conocimiento. Lo que nunca se hace es cambiar los datos para que coincidan. Muchas veces una hipótesis rechazada lleva a una pregunta nueva y a otro experimento.</p>
+    <h3>La ciencia se discute</h3>
+    <p>Los resultados se comunican para que otros puedan repetir el experimento, comprobarlo o discutirlo. A veces una idea correcta tarda años en ser aceptada, como le pasó al médico Ignaz Semmelweis (lo vas a leer en el TP N° 5).</p>
+    <div class="recuadro">Para repasar: <a href="../../evaluaciones/01-metodo-cientifico-practica/">El método científico: guía de estudio y práctica</a>, con el caso de Arquímedes.</div>
     <p class="libro" data-libro="c5"></p>
   </div>
 </details>
@@ -218,11 +341,11 @@ ol.consignas > li { margin-bottom: 8px; }
 <!-- ======================================================== ACTIVIDADES -->
 <section class="panel" id="panel-actividades" role="tabpanel" aria-label="Actividades en clase" hidden>
   <p class="pregunta">Se resuelven en clase, enseguida después de la explicación. Cada respuesta se corrige en el momento. La página no guarda tus respuestas.</p>
-  <details class="clase" open><summary><span class="n">C1</span><span><span class="t">¿Seguro o peligroso?</span><span class="f">Normas de seguridad y pictogramas</span></span></summary><div class="contenido"><div id="act1"></div></div></details>
-  <details class="clase"><summary><span class="n">C2</span><span><span class="t">¿Qué material uso?</span><span class="f">Material e instrumentos de laboratorio</span></span></summary><div class="contenido"><div id="act2"></div></div></details>
-  <details class="clase"><summary><span class="n">C3</span><span><span class="t">¿Es materia?</span><span class="f">La regla de oro: masa y volumen</span></span></summary><div class="contenido"><div id="act3"></div></div></details>
-  <details class="clase"><summary><span class="n">C4</span><span><span class="t">Pasos, observaciones e hipótesis</span><span class="f">El método científico</span></span></summary><div class="contenido"><div id="act4"></div></div></details>
-  <details class="clase"><summary><span class="n">C5</span><span><span class="t">¿En qué parte del informe va?</span><span class="f">Datos, conclusiones e informe</span></span></summary><div class="contenido"><div id="act5"></div></div></details>
+  <details class="clase" open id="a1"><summary><span class="n">C1</span><span><span class="t">¿Es materia? ¿Es una hipótesis?</span><span class="f">Concepto de materia y método científico</span></span></summary><div class="contenido"><div id="act1"></div></div></details>
+  <details class="clase" id="a2"><summary><span class="n">C2</span><span><span class="t">Seguridad y la pelota en la balanza</span><span class="f">Normas de seguridad, control de variables y observaciones</span></span></summary><div class="contenido"><div id="act2"></div></div></details>
+  <details class="clase" id="a3"><summary><span class="n">C3</span><span><span class="t">¿En qué parte del informe va?</span><span class="f">Datos, conclusiones e informe</span></span></summary><div class="contenido"><div id="act3"></div></div></details>
+  <details class="clase" id="a4"><summary><span class="n">C4</span><span><span class="t">¿Qué material uso?</span><span class="f">Material e instrumentos de laboratorio</span></span></summary><div class="contenido"><div id="act4"></div></div></details>
+  <details class="clase" id="a5"><summary><span class="n">C5</span><span><span class="t">El método científico en otros casos</span><span class="f">Arquímedes, hipótesis y conclusiones</span></span></summary><div class="contenido"><div id="act5"></div></div></details>
 </section>
 
 <!-- ======================================================== TRABAJOS PRÁCTICOS -->
@@ -234,7 +357,66 @@ ol.consignas > li { margin-bottom: 8px; }
   </div>
 
 <details class="clase" open id="tp1">
-  <summary><span class="n">TP 1</span><span><span class="t">Seguridad en el laboratorio</span><span class="f">Clase 1 · Entrega: martes 9 de marzo</span></span></summary>
+  <summary><span class="n">TP 1</span><span><span class="t">¿El aire es materia? Informe de laboratorio</span><span class="f">Clases 1, 2 y 3 · Entrega: martes 23 de marzo</span></span></summary>
+  <div class="contenido">
+    <div class="ap">Aprendizajes 1, 18, 19, 20 y 21</div>
+    <div class="recuadro"><strong>Objetivo:</strong> comprobar experimentalmente que el aire es materia, es decir, que tiene masa y ocupa un lugar en el espacio (volumen).</div>
+    <h3>Parte A · Antes del experimento (Clase 1)</h3>
+    <ol class="consignas">
+      <li>Escribe en tu carpeta qué es la materia y cuáles son las dos condiciones que tiene que cumplir algo para ser materia.</li>
+      <li>Escribe el problema como pregunta.</li>
+      <li>Escribe tu <strong>hipótesis</strong>, con la forma «Si…, entonces…». Hazlo ahora, <strong>antes</strong> de experimentar, y no la cambies después.</li>
+    </ol>
+    <h3>Parte B · La experiencia (Clase 2)</h3>
+    <p>Sigue el protocolo de la pelota en la balanza que está en <a href="#teoria-t2">Teoría, Clase 2</a>.</p>
+    <ol class="consignas" start="4">
+      <li>Dibuja el esquema de la pelota desinflada en la balanza, con los nombres de cada parte.</li>
+      <li>Completa la tabla en el momento, con las unidades.</li>
+      <li>Dibuja el esquema de la pelota inflada en la balanza.</li>
+      <li>Calcula cuántos gramos de aire entraron en la pelota: masa inflada − masa desinflada. Escribe la cuenta.</li>
+    </ol>
+    <table class="tabla-datos"><thead><tr><th>Bombeos</th><th>Masa de la pelota (g)</th><th>Vuelta de la pelota (cm)</th><th>Observaciones</th></tr></thead><tbody><tr><td>0 (desinflada)</td><td></td><td></td><td></td></tr><tr><td>10</td><td></td><td></td><td></td></tr><tr><td>20</td><td></td><td></td><td></td></tr><tr><td>30</td><td></td><td></td><td></td></tr><tr><td>40</td><td></td><td></td><td></td></tr><tr><td>Desinflada otra vez</td><td></td><td></td><td></td></tr></tbody></table>
+    <h3>Parte C · El informe (Clase 3)</h3>
+    <p>Escribe el informe con sus seis partes, como se explica en <a href="#teoria-t3">Teoría, Clase 3</a>. Hay <strong>dos entregas obligatorias</strong>:</p>
+    <div class="entrega">
+      <div><b>Paso 1 · Versión digital</b>
+        <ol>
+          <li>Abre el archivo «Modelo de INFORME» con el enlace de Classroom.</li>
+          <li>En el menú «Archivo», elige «Hacer una copia».</li>
+          <li>Guarda la copia con este nombre: <em>TPN°1_ApellidoInicial_INFORME</em> (por ejemplo, <em>TPN°1_RuízM_INFORME</em>).</li>
+          <li>Completa todo el informe con el teclado, cuidando la ortografía y el formato.</li>
+          <li><strong>Muy importante:</strong> el texto resaltado en azul (o entre paréntesis) del modelo es solo una guía. Cuando escribas tu texto, borra todas esas instrucciones.</li>
+          <li>Sube el archivo terminado a la tarea de Classroom.</li>
+        </ol>
+      </div>
+      <div><b>Paso 2 · Versión en papel</b>
+        <ol>
+          <li>Con el informe terminado en la computadora, transcríbelo a la carpeta.</li>
+          <li>Esa versión es 100 % manuscrita y copia exactamente la estructura del documento digital.</li>
+          <li>Tiene que estar completa, prolija y legible. Se entrega en clase.</li>
+        </ol>
+      </div>
+    </div>
+    <h3>Parte D · Comprensión lectora</h3>
+    <div class="lectura-texto">
+      <h4>El aire que no vemos</h4>
+      <p>El aire es una mezcla de gases. Casi 78 de cada 100 partes son nitrógeno y unas 21 son oxígeno, el gas que respiramos. El resto es argón, un poco de dióxido de carbono y vapor de agua.</p>
+      <p>Aunque parezca que no tiene masa, un litro de aire tiene una masa de aproximadamente 1,2 gramos. Parece muy poco, pero un aula de 7 m de largo, 6 m de ancho y 3 m de alto contiene unos 126 000 litros de aire: ¡cerca de 150 kilogramos! Es como si en el aula hubiera, sin que lo notemos, dos personas adultas más.</p>
+      <p>El aire también ocupa lugar. Si se empuja un vaso boca abajo dentro de una pileta con agua, el agua no llega hasta el fondo del vaso: el aire que quedó adentro ocupa ese espacio y no la deja entrar.</p>
+    </div>
+    <ol class="consignas" start="8">
+      <li>¿Qué gases forman el aire? ¿Cuál es el más abundante?</li>
+      <li>¿Qué masa tienen 10 litros de aire? Escribe la cuenta.</li>
+      <li>¿Qué experiencia del texto muestra que el aire ocupa lugar? Explícala con tus palabras y haz un esquema.</li>
+      <li>En tu experimento, ¿qué dato muestra que el aire tiene masa y qué observación muestra que ocupa lugar? Con eso y con la información del texto, ¿el aire es materia? Justifica.</li>
+    </ol>
+    <h3>Parte E · Motricidad fina</h3>
+    <p class="modelo" data-cal="TP N° 1 · ¿El aire es materia?">La materia es todo aquello que tiene masa y ocupa un lugar en el espacio. El aire tiene masa y ocupa lugar: el aire es materia.</p>
+  </div>
+</details>
+
+<details class="clase" id="tp2">
+  <summary><span class="n">TP 2</span><span><span class="t">Seguridad en el laboratorio</span><span class="f">Clase 2 · Entrega: martes 16 de marzo</span></span></summary>
   <div class="contenido">
     <h3>Parte A · Comprensión lectora</h3>
     <div class="lectura-texto">
@@ -255,12 +437,36 @@ ol.consignas > li { margin-bottom: 8px; }
       <li>Dibuja tres pictogramas de peligro y escribe qué significa cada uno y un ejemplo de producto que lo lleve.</li>
     </ol>
     <h3>Parte C · Motricidad fina</h3>
-    <p class="modelo" data-cal="TP N° 1 · Seguridad en el laboratorio">En el laboratorio trabajo con calma, sigo las indicaciones de la docente y nunca pruebo ni huelo directamente una sustancia.</p>
+    <p class="modelo" data-cal="TP N° 2 · Seguridad en el laboratorio">En el laboratorio trabajo con calma, sigo las indicaciones de la docente y nunca pruebo ni huelo directamente una sustancia.</p>
   </div>
 </details>
 
-<details class="clase" id="tp2">
-  <summary><span class="n">TP 2</span><span><span class="t">Material de laboratorio</span><span class="f">Clase 2 · Entrega: martes 16 de marzo</span></span></summary>
+<details class="clase" id="tp3">
+  <summary><span class="n">TP 3</span><span><span class="t">El informe de Bruno</span><span class="f">Clase 3 · Entrega: martes 30 de marzo</span></span></summary>
+  <div class="contenido">
+    <h3>Parte A · Comprensión lectora: el informe de Bruno</h3>
+    <p>Bruno quería saber si las semillas de poroto necesitan agua para germinar. Lee su informe y busca los errores.</p>
+    <div class="lectura-texto">
+      <h4>Informe: ¿las semillas necesitan agua para germinar?</h4>
+      <p><strong>Hipótesis:</strong> las semillas son muy lindas.</p>
+      <p><strong>Materiales y métodos:</strong> pongo diez semillas en un frasco con algodón mojado y otras diez en un frasco con algodón seco. Los dejo cinco días en la ventana.</p>
+      <p><strong>Resultados:</strong> en el frasco con algodón mojado germinaron 9 semillas, porque el agua las ablanda y las despierta. En el frasco seco germinaron 0.</p>
+      <p><strong>Conclusión:</strong> las semillas necesitan luz para germinar.</p>
+    </div>
+    <ol class="consignas">
+      <li>¿Por qué la hipótesis de Bruno no es una hipótesis? Escribe una correcta.</li>
+      <li>¿En qué tiempo verbal tendría que estar escrita la parte de materiales y métodos? Reescríbela.</li>
+      <li>En los resultados hay una explicación que no corresponde a esa parte. ¿Cuál es? ¿Dónde tendría que ir?</li>
+      <li>¿La conclusión responde a la pregunta del problema? ¿Los datos permiten hablar de la luz? Escribe una conclusión correcta.</li>
+      <li>Arma una tabla con los resultados de Bruno, con títulos y unidades.</li>
+    </ol>
+    <h3>Parte B · Motricidad fina</h3>
+    <p class="modelo" data-cal="TP N° 3 · El informe de laboratorio">En los resultados escribo solo los datos. Las explicaciones van en la conclusión, donde respondo la pregunta y digo si la hipótesis se acepta o se rechaza.</p>
+  </div>
+</details>
+
+<details class="clase" id="tp4">
+  <summary><span class="n">TP 4</span><span><span class="t">Material de laboratorio</span><span class="f">Clase 4 · Entrega: martes 30 de marzo</span></span></summary>
   <div class="contenido">
     <h3>Parte A · Comprensión lectora</h3>
     <div class="lectura-texto">
@@ -281,44 +487,12 @@ ol.consignas > li { margin-bottom: 8px; }
       <li>Dibuja en tu carpeta seis materiales de laboratorio, escribe su nombre y para qué sirve cada uno. Clasifícalos en: para contener, para medir, para separar.</li>
     </ol>
     <h3>Parte C · Motricidad fina</h3>
-    <p class="modelo" data-cal="TP N° 2 · Material de laboratorio">La probeta sirve para medir volúmenes de líquidos. Se lee con los ojos a la altura del líquido, en la parte de abajo del menisco.</p>
+    <p class="modelo" data-cal="TP N° 4 · Material de laboratorio">La probeta sirve para medir volúmenes de líquidos. Se lee con los ojos a la altura del líquido, en la parte de abajo del menisco.</p>
   </div>
 </details>
 
-<details class="clase" id="tp3">
-  <summary><span class="n">TP 3</span><span><span class="t">¿El aire es materia? Informe de laboratorio</span><span class="f">Clase 3 · Informe de laboratorio · Entrega: martes 23 de marzo</span></span></summary>
-  <div class="contenido">
-    <div class="recuadro"><strong>Objetivo:</strong> comprobar experimentalmente que el aire tiene masa y volumen.</div>
-    <h3>Parte A · La experiencia</h3>
-    <p><strong>Materiales:</strong> una pelota desinflada, un inflador de mano y la balanza de precisión. Si la balanza no está disponible, se arma la balanza de globos: dos globos iguales, una regla de madera, hilo, cinta adhesiva, tijera y un alfiler.</p>
-    <ol class="consignas">
-      <li>Antes de empezar, escribe tu <strong>hipótesis</strong>: ¿qué va a pasar con la masa de la pelota al inflarla?</li>
-      <li>Mide la masa de la pelota desinflada. Inflala de a cinco bombeos y registra la masa cada vez, en una tabla con su unidad.</li>
-      <li>Anota también qué pasa con el tamaño de la pelota.</li>
-    </ol>
-    <table class="tabla-datos"><thead><tr><th>Bombeos</th><th>Masa de la pelota (g)</th><th>¿La pelota crece?</th></tr></thead><tbody><tr><td>0</td><td></td><td></td></tr><tr><td>5</td><td></td><td></td></tr><tr><td>10</td><td></td><td></td></tr><tr><td>20</td><td></td><td></td></tr><tr><td>30</td><td></td><td></td></tr></tbody></table>
-    <h3>Parte B · El informe</h3>
-    <p>Escribe el informe con sus seis partes: encabezado, introducción (marco teórico, problema, objetivo e hipótesis), materiales y métodos (en tiempo pasado), resultados (solo los datos), conclusión (¿el aire es materia? ¿tu hipótesis era correcta?) y bibliografía. Usa el modelo de informe que está en Classroom y <strong>borra el texto de ayuda en azul</strong> antes de entregar.</p>
-    <h3>Parte C · Comprensión lectora</h3>
-    <div class="lectura-texto">
-      <h4>El aire que no vemos</h4>
-      <p>El aire es una mezcla de gases. Casi 78 de cada 100 partes son nitrógeno y unas 21 son oxígeno, el gas que respiramos. El resto es argón, un poco de dióxido de carbono y vapor de agua.</p>
-      <p>Aunque parezca que no tiene masa, un litro de aire tiene una masa de aproximadamente 1,2 gramos. Parece muy poco, pero un aula de 7 m de largo, 6 m de ancho y 3 m de alto contiene unos 126 000 litros de aire: ¡cerca de 150 kilogramos! Es como si en el aula hubiera, sin que lo notemos, dos personas adultas más.</p>
-      <p>El aire también ocupa lugar. Si se empuja un vaso boca abajo dentro de una pileta con agua, el agua no llega hasta el fondo del vaso: el aire que quedó adentro ocupa ese espacio y no la deja entrar.</p>
-    </div>
-    <ol class="consignas" start="4">
-      <li>¿Qué gases forman el aire? ¿Cuál es el más abundante?</li>
-      <li>¿Qué masa tienen 10 litros de aire? Escribe la cuenta.</li>
-      <li>¿Qué experiencia del texto muestra que el aire ocupa lugar? Explícala con tus palabras.</li>
-      <li>Con la información del texto, ¿el aire cumple la regla de oro? Justifica.</li>
-    </ol>
-    <h3>Parte D · Motricidad fina</h3>
-    <p class="modelo" data-cal="TP N° 3 · ¿El aire es materia?">La materia es todo aquello que tiene masa y ocupa un lugar en el espacio. El aire tiene masa y ocupa lugar: el aire es materia.</p>
-  </div>
-</details>
-
-<details class="clase" id="tp4">
-  <summary><span class="n">TP 4</span><span><span class="t">El método científico en la historia</span><span class="f">Clase 4 · Entrega: martes 30 de marzo</span></span></summary>
+<details class="clase" id="tp5">
+  <summary><span class="n">TP 5</span><span><span class="t">El método científico en la historia</span><span class="f">Clase 5 · Entrega: lunes 5 de abril, en la tutoría de repaso</span></span></summary>
   <div class="contenido">
     <h3>Parte A · Comprensión lectora</h3>
     <div class="lectura-texto">
@@ -341,31 +515,7 @@ ol.consignas > li { margin-bottom: 8px; }
       <li>Observa algo de tu casa que te genere una pregunta (por ejemplo: ¿por qué el pan se pone duro?). Escribe la pregunta, una observación y una hipótesis que se pueda poner a prueba.</li>
     </ol>
     <h3>Parte C · Motricidad fina</h3>
-    <p class="modelo" data-cal="TP N° 4 · El método científico">Una hipótesis es una posible respuesta al problema, que se puede poner a prueba con un experimento.</p>
-  </div>
-</details>
-
-<details class="clase" id="tp5">
-  <summary><span class="n">TP 5</span><span><span class="t">Datos, conclusiones e informe</span><span class="f">Clase 5 · Entrega: lunes 5 de abril, en la tutoría de repaso</span></span></summary>
-  <div class="contenido">
-    <h3>Parte A · Comprensión lectora: el informe de Bruno</h3>
-    <p>Bruno quería saber si las semillas de poroto necesitan agua para germinar. Lee su informe y busca los errores.</p>
-    <div class="lectura-texto">
-      <h4>Informe: ¿las semillas necesitan agua para germinar?</h4>
-      <p><strong>Hipótesis:</strong> las semillas son muy lindas.</p>
-      <p><strong>Materiales y métodos:</strong> pongo diez semillas en un frasco con algodón mojado y otras diez en un frasco con algodón seco. Los dejo cinco días en la ventana.</p>
-      <p><strong>Resultados:</strong> en el frasco con algodón mojado germinaron 9 semillas, porque el agua las ablanda y las despierta. En el frasco seco germinaron 0.</p>
-      <p><strong>Conclusión:</strong> las semillas necesitan luz para germinar.</p>
-    </div>
-    <ol class="consignas">
-      <li>¿Por qué la hipótesis de Bruno no es una hipótesis? Escribe una correcta.</li>
-      <li>¿En qué tiempo verbal tendría que estar escrita la parte de materiales y métodos? Reescríbela.</li>
-      <li>En los resultados hay una explicación que no corresponde a esa parte. ¿Cuál es? ¿Dónde tendría que ir?</li>
-      <li>¿La conclusión responde a la pregunta del problema? ¿Los datos permiten hablar de la luz? Escribe una conclusión correcta.</li>
-      <li>Arma una tabla con los resultados de Bruno, con títulos y unidades.</li>
-    </ol>
-    <h3>Parte B · Motricidad fina</h3>
-    <p class="modelo" data-cal="TP N° 5 · El informe de laboratorio">En los resultados escribo solo los datos. Las explicaciones van en la conclusión, donde respondo la pregunta y digo si la hipótesis se acepta o se rechaza.</p>
+    <p class="modelo" data-cal="TP N° 5 · El método científico">Una hipótesis es una posible respuesta al problema, que se puede poner a prueba con un experimento.</p>
   </div>
 </details>
 </section>
@@ -374,7 +524,7 @@ ol.consignas > li { margin-bottom: 8px; }
 <section class="panel" id="panel-evaluacion" role="tabpanel" aria-label="Evaluación" hidden>
   <div class="clase">
    <div class="contenido" style="padding-top:20px">
-    <h2>Evaluación 1: laboratorio, materia y método científico</h2>
+    <h2>Evaluación 1: materia y método científico</h2>
     <p class="pregunta"><strong>Martes 6 de abril.</strong> Tutoría de repaso: lunes 5 de abril. Recuperatorios: R1 el martes 13 de abril y R2 el martes 20 de abril.</p>
     <h3>¿Qué tengo que saber?</h3>
     <div class="chequeo" id="chequeo"></div>
@@ -447,14 +597,39 @@ $$("[data-cal]").forEach(p => {
 
 /* ---------- Actividades en clase (corrección inmediata, con el motor de recursos/practica.js) ---------- */
 quiz($("#act1"), [
+  { q: "¿Qué dos condiciones debe cumplir algo para ser materia?", o: ["Verse y tocarse", "Tener masa y ocupar un lugar en el espacio", "Tener color y olor", "Ser sólido y pesado"], ok: 1, e: "Tener masa y ocupar un lugar en el espacio (volumen), las dos a la vez." },
+  { q: "¿La luz de la lámpara es materia?", o: ["Sí, porque se ve", "No, porque es energía: no tiene masa ni ocupa lugar", "Sí, porque viaja", "Depende del color"], ok: 1, e: "La luz, el sonido y el calor son formas de energía, no materia." },
+  { q: "¿El humo es materia?", o: ["No, porque se va con el viento", "Sí: son gases y partículas que tienen masa y ocupan lugar", "No, porque no se puede agarrar", "Solo si es negro"], ok: 1, e: "Aunque no se pueda agarrar, tiene masa y ocupa lugar." },
+  { q: "¿En qué unidad se mide la masa?", o: ["Litros", "Centímetros", "Gramos", "Grados"], ok: 2, e: "La masa se mide en gramos (g) o kilogramos (kg)." },
+  { q: "¿En qué unidad se mide el volumen?", o: ["Mililitros o centímetros cúbicos", "Kilogramos", "Metros por segundo", "Gramos"], ok: 0, e: "El volumen se mide en L, mL o cm³." },
+  { q: "¿Cuál es el orden correcto de los pasos del método científico?", o: ["Hipótesis, pregunta, registro, experimentación, conclusión", "Pregunta, hipótesis, experimentación, registro, conclusión", "Experimentación, pregunta, hipótesis, conclusión, registro", "Pregunta, experimentación, hipótesis, conclusión, registro"], ok: 1, e: "Pregunta, hipótesis, experimentación, registro y análisis de resultados, conclusión." },
+  { q: "«Si el aire es materia, entonces la pelota inflada tendrá más masa que la misma pelota desinflada.» Esto es…", o: ["Una observación", "Un dato", "Una hipótesis", "Una conclusión"], ok: 2, e: "Es una posible respuesta a la pregunta, que se puede poner a prueba." },
+  { q: "¿Cuándo se escribe la hipótesis?", o: ["Después del experimento, para que coincida", "Antes de experimentar", "En la bibliografía", "Nunca, la escribe la docente"], ok: 1, e: "Antes de experimentar. Si resulta incorrecta, no se cambia: se rechaza." },
+  { q: "En la Luna, un astronauta…", o: ["Tiene menos masa", "Tiene la misma masa, pero pesa menos", "Pesa lo mismo", "No tiene masa"], ok: 1, e: "La masa no cambia; el peso depende de la atracción, que en la Luna es unas seis veces menor." }
+]);
+quiz($("#act2"), [
   { q: "Lucía quiere saber qué contiene un frasco. ¿Qué hace?", o: ["Lo huele acercando la nariz", "Prueba una gota", "Lee la etiqueta y pregunta a la docente", "Lo mezcla con agua para ver qué pasa"], ok: 2, e: "Primero se lee la etiqueta. Nunca se prueba una sustancia y, si hay que olerla, se abanica el aire hacia la nariz." },
   { q: "Se rompe un tubo de ensayo sobre la mesada. ¿Qué es lo correcto?", o: ["Juntar los vidrios con la mano", "Avisar enseguida a la docente", "Seguir trabajando y limpiarlo al final", "Tirarlo a la basura común"], ok: 1, e: "Siempre se avisa: la docente indica cómo juntar el vidrio sin cortarse y dónde descartarlo." },
   { q: "¿Qué indica un rombo con una llama?", o: ["Que el producto es tóxico", "Que se prende fuego con facilidad", "Que hay que calentarlo", "Que es corrosivo"], ok: 1, e: "La llama indica que el producto es inflamable, como el alcohol." },
-  { q: "Al calentar agua en un tubo de ensayo, la boca del tubo debe apuntar…", o: ["Hacia la cara, para ver mejor", "Hacia un compañero", "Hacia donde no hay nadie", "Hacia la ventana, sin importar quién esté"], ok: 2, e: "Si el líquido salta, no tiene que alcanzar a nadie." },
   { q: "¿Cuál de estas acciones está permitida en el laboratorio?", o: ["Tomar mate sobre la mesada", "Trabajar con el pelo atado y el guardapolvo abrochado", "Dejar la mochila sobre la mesada", "Correr para buscar un material"], ok: 1, e: "Pelo atado y guardapolvo abrochado. En el laboratorio no se come ni se bebe, y no se corre." },
-  { q: "Un pictograma con un pez y un árbol indica…", o: ["Peligro para el ambiente", "Que el producto es natural", "Que es comestible", "Que es inflamable"], ok: 0, e: "Ese producto daña a los seres vivos: no se tira por la pileta." }
+  { q: "¿Para qué se lleva la balanza a cero (se tara) con el rollo de cinta encima?", o: ["Para que la balanza mida solo la masa de la pelota", "Para que la pelota pese menos", "Para que no se rompa", "No sirve para nada"], ok: 0, e: "Así el apoyo no se suma a la medición: la balanza muestra solo la masa de la pelota." },
+  { q: "¿Por qué se usa siempre la misma pelota, la misma balanza y el mismo apoyo?", o: ["Porque no hay otras", "Para que lo único que cambie sea la cantidad de aire", "Para terminar más rápido", "Para que la pelota se infle mejor"], ok: 1, e: "Es control de variables: si la masa cambia, tiene que ser solo por el aire." },
+  { q: "«Después de 10 bombeos, la balanza marcó más gramos.» Esto es…", o: ["Una observación", "Una hipótesis", "Una conclusión", "Un objetivo"], ok: 0, e: "Es lo que se midió: una observación." },
+  { q: "«La pelota tiene más masa porque entró aire.» Esto es…", o: ["Una observación", "Una interpretación", "Un material", "Una pregunta"], ok: 1, e: "Explica lo observado: es una interpretación, que va en la conclusión." },
+  { q: "La pelota se agranda al inflarla. ¿Qué muestra eso?", o: ["Que el aire ocupa lugar", "Que la pelota se derrite", "Que la balanza está mal", "Que el aire no tiene masa"], ok: 0, e: "El aire que entra ocupa un lugar: tiene volumen." },
+  { q: "¿Por qué hace falta la balanza de precisión?", o: ["Porque la diferencia de masa es de pocos gramos", "Porque la pelota es muy pesada", "Porque es más linda", "Porque mide el volumen"], ok: 0, e: "La masa del aire que entra es pequeña: una balanza común puede no mostrarla." }
 ]);
-quiz($("#act2"), [
+quiz($("#act3"), [
+  { q: "«Utilizamos una pelota, un inflador y una balanza de precisión.» ¿En qué parte del informe va?", o: ["Introducción", "Materiales y métodos", "Resultados", "Conclusión"], ok: 1, e: "Describe lo que se usó, en tiempo pasado: materiales y métodos." },
+  { q: "«Desinflada, la pelota tenía 418,6 g; con 30 bombeos, 423,1 g.» ¿Dónde va?", o: ["Resultados", "Bibliografía", "Encabezado", "Introducción"], ok: 0, e: "Son datos: van en los resultados, sin explicaciones." },
+  { q: "«El aire es materia, porque tiene masa y ocupa lugar. La hipótesis fue correcta.» ¿Dónde va?", o: ["Introducción", "Resultados", "Conclusión", "Materiales y métodos"], ok: 2, e: "Responde la pregunta y evalúa la hipótesis: es la conclusión." },
+  { q: "«¿El aire es materia?» ¿En qué parte del informe va?", o: ["En la introducción, como el problema", "En los resultados", "En la bibliografía", "En materiales y métodos"], ok: 0, e: "El problema, escrito como pregunta, va en la introducción, junto con el marco teórico, el objetivo y la hipótesis." },
+  { q: "¿Cuál de estos datos está bien registrado?", o: ["45", "45 g", "45 aproximadamente", "Bastante"], ok: 1, e: "Un dato necesita su número y su unidad." },
+  { q: "¿En qué tiempo verbal se escriben los materiales y métodos?", o: ["Presente", "Futuro", "Pasado", "Da lo mismo"], ok: 2, e: "En pasado: se cuenta lo que ya se hizo." },
+  { q: "Si los datos no coinciden con la hipótesis…", o: ["Se cambian los datos", "Se rechaza la hipótesis y eso también es un resultado", "Se repite hasta que coincidan", "No se anota nada"], ok: 1, e: "Una hipótesis rechazada también es conocimiento. Los datos nunca se cambian." },
+  { q: "¿Qué hay que hacer con el texto en azul del «Modelo de INFORME»?", o: ["Dejarlo, porque es parte del informe", "Borrarlo después de escribir el texto propio", "Copiarlo en la carpeta", "Pintarlo de negro"], ok: 1, e: "Es solo una guía de qué poner en cada parte: se borra antes de entregar." }
+]);
+quiz($("#act4"), [
   { q: "Necesito medir 40 mL de agua con la mayor exactitud posible. ¿Qué uso?", o: ["Vaso de precipitado", "Probeta", "Erlenmeyer", "Embudo"], ok: 1, e: "La probeta tiene marcas más precisas. Las del vaso de precipitado son aproximadas." },
   { q: "¿Para qué sirve el embudo con papel de filtro?", o: ["Para medir masa", "Para calentar", "Para separar un sólido de un líquido", "Para medir la temperatura"], ok: 2, e: "Es la filtración: el líquido pasa y el sólido queda en el papel." },
   { q: "¿Cómo se lee correctamente una probeta?", o: ["Desde arriba, mirando hacia abajo", "Con los ojos a la altura del líquido, en la parte de abajo del menisco", "En la parte de arriba de la curva", "Con la probeta en la mano, inclinada"], ok: 1, e: "Ojos a la altura del líquido y lectura en la parte de abajo del menisco, con la probeta apoyada." },
@@ -462,56 +637,40 @@ quiz($("#act2"), [
   { q: "Una probeta tiene divisiones de 2 mL. ¿Cuál es su apreciación?", o: ["1 mL", "2 mL", "10 mL", "100 mL"], ok: 1, e: "La apreciación es el valor de la división más chica: 2 mL." },
   { q: "¿Qué material sirve para hacer pruebas con muy poca cantidad de sustancia?", o: ["Tubo de ensayo", "Vaso de precipitado de 500 mL", "Balanza", "Mechero"], ok: 0, e: "El tubo de ensayo, que se apoya en la gradilla." }
 ]);
-quiz($("#act3"), [
-  { q: "¿Qué dos condiciones debe cumplir algo para ser materia?", o: ["Verse y tocarse", "Tener masa y ocupar un lugar", "Tener color y olor", "Ser sólido y pesado"], ok: 1, e: "La regla de oro: tener masa y ocupar un lugar en el espacio (volumen)." },
-  { q: "¿La luz es materia?", o: ["Sí, porque se ve", "No, porque es energía: no tiene masa ni ocupa lugar", "Sí, porque viaja", "Depende del color"], ok: 1, e: "La luz, el sonido y el calor son formas de energía, no materia." },
-  { q: "¿El humo es materia?", o: ["No, porque se va con el viento", "Sí: son gases y partículas que tienen masa y ocupan lugar", "No, porque no se puede agarrar", "Solo si es negro"], ok: 1, e: "Aunque no se pueda agarrar, tiene masa y ocupa lugar." },
-  { q: "¿En qué unidad se mide la masa?", o: ["Litros", "Centímetros", "Gramos", "Grados"], ok: 2, e: "La masa se mide en gramos (g) o kilogramos (kg)." },
-  { q: "¿En qué unidad se mide el volumen?", o: ["Mililitros o centímetros cúbicos", "Kilogramos", "Metros por segundo", "Gramos"], ok: 0, e: "El volumen se mide en L, mL o cm³." },
-  { q: "Una pelota inflada tiene más masa que la misma pelota desinflada. ¿Qué demuestra?", o: ["Que la pelota creció", "Que el aire tiene masa", "Que la balanza está mal", "Que el aire no ocupa lugar"], ok: 1, e: "La diferencia de masa es la del aire que entró: el aire tiene masa." },
-  { q: "En la Luna, un astronauta…", o: ["Tiene menos masa", "Tiene la misma masa, pero pesa menos", "Pesa lo mismo", "No tiene masa"], ok: 1, e: "La masa no cambia; el peso depende de la atracción, que en la Luna es unas seis veces menor." }
-]);
-quiz($("#act4"), [
-  { q: "¿Cuál es el orden correcto de los pasos del método científico?", o: ["Hipótesis, pregunta, registro, experimentación, conclusión", "Pregunta, hipótesis, experimentación, registro, conclusión", "Experimentación, pregunta, hipótesis, conclusión, registro", "Pregunta, experimentación, hipótesis, conclusión, registro"], ok: 1, e: "Pregunta, hipótesis, experimentación, registro y conclusión." },
-  { q: "«La regla se inclinó hacia el lado del globo inflado.» Esto es…", o: ["Una observación", "Una hipótesis", "Una conclusión", "Un objetivo"], ok: 0, e: "Es lo que se vio: una observación." },
-  { q: "«Si el aire es materia, entonces el globo inflado tendrá más masa.» Esto es…", o: ["Una observación", "Un dato", "Una hipótesis", "Una conclusión"], ok: 2, e: "Es una posible respuesta que se puede poner a prueba." },
-  { q: "¿Cuál de estas frases es una hipótesis que se puede poner a prueba?", o: ["Las plantas son hermosas", "Si una planta no recibe luz, entonces crecerá menos que una que sí la recibe", "Me gustan las plantas", "Las plantas existen desde hace mucho"], ok: 1, e: "Responde a una pregunta y se puede comprobar con un experimento." },
-  { q: "Si los datos no coinciden con la hipótesis…", o: ["Se cambian los datos", "Se rechaza la hipótesis y eso también es un resultado", "Se repite hasta que coincidan", "No se anota nada"], ok: 1, e: "Una hipótesis rechazada también es conocimiento. Los datos nunca se cambian." },
-  { q: "«El globo inflado tiene más masa porque contiene aire.» Esto es…", o: ["Una observación", "Una interpretación", "Un material", "Una pregunta"], ok: 1, e: "Explica lo observado: es una interpretación, que va en la conclusión." }
-]);
 quiz($("#act5"), [
-  { q: "«Utilizamos dos globos iguales, una regla y un hilo.» ¿En qué parte del informe va?", o: ["Introducción", "Materiales y métodos", "Resultados", "Conclusión"], ok: 1, e: "Describe lo que se usó, en tiempo pasado: materiales y métodos." },
-  { q: "«Al pinchar un globo, la regla se inclinó hacia el globo inflado.» ¿Dónde va?", o: ["Resultados", "Bibliografía", "Encabezado", "Introducción"], ok: 0, e: "Es una observación: va en los resultados, sin explicaciones." },
-  { q: "«El aire es materia, porque tiene masa. La hipótesis fue correcta.» ¿Dónde va?", o: ["Introducción", "Resultados", "Conclusión", "Materiales y métodos"], ok: 2, e: "Responde la pregunta y evalúa la hipótesis: es la conclusión." },
-  { q: "¿Cuál de estos datos está bien registrado?", o: ["45", "45 g", "45 aproximadamente", "Bastante"], ok: 1, e: "Un dato necesita su número y su unidad." },
-  { q: "¿En qué tiempo verbal se escriben los materiales y métodos?", o: ["Presente", "Futuro", "Pasado", "Da lo mismo"], ok: 2, e: "En pasado: se cuenta lo que ya se hizo." },
-  { q: "¿Para qué sirve un informe de laboratorio?", o: ["Para que otra persona pueda repetir la experiencia y llegar a las mismas conclusiones", "Para tener una nota", "Para copiar los datos de otro grupo", "Para escribir opiniones"], ok: 0, e: "La ciencia se comunica para que otros puedan repetirla y comprobarla." }
+  { q: "En el caso de Arquímedes, «¿La corona del rey es de oro puro?» es…", o: ["La pregunta o problema", "La hipótesis", "La conclusión", "Un material"], ok: 0, e: "Es la duda que hay que investigar: el problema." },
+  { q: "¿Por qué Arquímedes compara la corona con una barra de oro de la misma masa?", o: ["Porque le sobraba oro", "Para que la única diferencia sea el material y la comparación sea justa", "Para que el agua se enfríe", "No importa la masa"], ok: 1, e: "Igual que con la pelota: se controlan las variables para que solo cambie lo que se quiere estudiar." },
+  { q: "«La corona hizo subir el agua más que la barra de oro.» Esto es…", o: ["Una hipótesis", "Una observación (registro)", "Un problema", "Una bibliografía"], ok: 1, e: "Es lo que se observó y se registró." },
+  { q: "¿Cuál de estas frases es una hipótesis que se puede poner a prueba?", o: ["Las plantas son hermosas", "Si una planta no recibe luz, entonces crecerá menos que una que sí la recibe", "Me gustan las plantas", "Las plantas existen desde hace mucho"], ok: 1, e: "Responde a una pregunta y se puede comprobar con un experimento." },
+  { q: "Un experimento muestra que la hipótesis era incorrecta. ¿Qué se hace?", o: ["Se borra la hipótesis y se escribe otra que coincida", "Se rechaza la hipótesis y se informa; puede llevar a una pregunta nueva", "Se cambian los datos", "Se abandona la investigación"], ok: 1, e: "Una hipótesis rechazada también enseña. Los datos nunca se cambian." },
+  { q: "¿Para qué se comunican los resultados de una investigación?", o: ["Para que otros puedan repetirla, comprobarla o discutirla", "Para tener una nota", "Para que nadie la copie", "No hace falta comunicarlos"], ok: 0, e: "La ciencia es acumulativa y se discute: otros parten de lo que ya se investigó." }
 ]);
 
 /* ---------- Evaluación: lista de repaso y preguntas integradoras ---------- */
 const SABER = [
-  "Nombro y explico las normas de seguridad del laboratorio y reconozco los pictogramas de peligro.",
-  "Reconozco el material de laboratorio (probeta, vaso de precipitado, Erlenmeyer, embudo, tubo de ensayo, pipeta, balanza…) y sé para qué sirve cada uno.",
-  "Leo correctamente una probeta y sé qué es la apreciación de un instrumento.",
   "Defino materia con sus dos condiciones (masa y volumen) y doy ejemplos de lo que es y no es materia.",
-  "Explico el TP N° 3: cómo se comprobó que el aire es materia.",
-  "Nombro y ordeno los cinco pasos del método científico.",
-  "Distingo una observación de una interpretación y escribo una hipótesis que se pueda poner a prueba.",
+  "Nombro y ordeno los pasos del método científico.",
+  "Escribo una hipótesis que se pueda poner a prueba, con la forma «Si…, entonces…».",
+  "Explico el TP N° 1: cómo la pelota en la balanza mostró que el aire tiene masa y ocupa lugar, y por qué se controlan las variables.",
+  "Distingo una observación de una interpretación.",
+  "Nombro y explico las normas de seguridad del laboratorio y reconozco los pictogramas de peligro.",
   "Registro datos en una tabla con unidades y escribo una conclusión que acepta o rechaza la hipótesis.",
-  "Nombro las seis partes del informe de laboratorio y qué va en cada una."
+  "Nombro las seis partes del informe de laboratorio y qué va en cada una.",
+  "Reconozco el material de laboratorio (probeta, vaso de precipitado, Erlenmeyer, embudo, tubo de ensayo, pipeta, balanza…) y sé para qué sirve cada uno.",
+  "Leo correctamente una probeta y sé qué es la apreciación de un instrumento."
 ];
 $("#chequeo").innerHTML = SABER.map(s => `<label><input type="checkbox"> ${s}</label>`).join("");
 quiz($("#repaso"), [
-  { q: "¿Qué norma NO corresponde al laboratorio?", o: ["Pelo atado", "Leer la etiqueta antes de usar una sustancia", "Probar las sustancias para reconocerlas", "Avisar si algo se rompe"], ok: 2, e: "Nunca se prueba una sustancia." },
-  { q: "Para medir 25 mL de alcohol con exactitud uso…", o: ["Vaso de precipitado", "Probeta de 100 mL", "Erlenmeyer", "Embudo"], ok: 1, e: "La probeta tiene marcas precisas." },
   { q: "¿Cuál de estos NO es materia?", o: ["El aire", "El vapor de agua", "El sonido", "El polvo"], ok: 2, e: "El sonido es energía: no tiene masa ni ocupa lugar." },
-  { q: "En el TP N° 3, ¿qué indica que la pelota gane masa al inflarla?", o: ["Que el aire tiene masa", "Que la pelota se estira", "Que la balanza se calienta", "Que el aire no ocupa lugar"], ok: 0, e: "La masa que se agrega es la del aire." },
+  { q: "En el TP N° 1, la pelota inflada tiene más masa que desinflada. ¿Qué indica?", o: ["Que el aire tiene masa", "Que la balanza está rota", "Que la pelota se estiró", "Que el aire no ocupa lugar"], ok: 0, e: "La masa que se agrega es la del aire que entró." },
   { q: "La hipótesis es…", o: ["El resultado del experimento", "Una posible respuesta al problema, que se pone a prueba", "La lista de materiales", "La bibliografía"], ok: 1, e: "Es una posible respuesta, que el experimento acepta o rechaza." },
-  { q: "¿Qué paso del método científico viene después de la experimentación?", o: ["Pregunta", "Hipótesis", "Registro", "Encabezado"], ok: 2, e: "Pregunta, hipótesis, experimentación, registro y conclusión." },
+  { q: "¿Qué paso del método científico viene después de la experimentación?", o: ["Pregunta", "Hipótesis", "Registro y análisis de resultados", "Encabezado"], ok: 2, e: "Pregunta, hipótesis, experimentación, registro y conclusión." },
+  { q: "¿Qué norma NO corresponde al laboratorio?", o: ["Pelo atado", "Leer la etiqueta antes de usar una sustancia", "Probar las sustancias para reconocerlas", "Avisar si algo se rompe"], ok: 2, e: "Nunca se prueba una sustancia." },
   { q: "«Se usaron una pelota, un inflador y una balanza.» ¿En qué parte del informe va?", o: ["Resultados", "Materiales y métodos", "Conclusión", "Introducción"], ok: 1, e: "Materiales y métodos, en tiempo pasado." },
   { q: "En los resultados de un informe se escriben…", o: ["Solo los datos y las observaciones", "Las explicaciones", "Las opiniones", "La hipótesis"], ok: 0, e: "Solo datos; las explicaciones van en la conclusión." },
-  { q: "En la historia de Semmelweis, «lavarse las manos con cal clorada antes de atender a las pacientes» fue…", o: ["El problema", "La hipótesis", "El experimento para poner a prueba su hipótesis", "La bibliografía"], ok: 2, e: "Fue la prueba que diseñó para comprobar su idea." },
-  { q: "Un dato bien registrado es…", o: ["430", "430 g", "Más o menos 430", "Mucho"], ok: 1, e: "Número y unidad." }
+  { q: "Un dato bien registrado es…", o: ["430", "430 g", "Más o menos 430", "Mucho"], ok: 1, e: "Número y unidad." },
+  { q: "Para medir 25 mL de alcohol con exactitud uso…", o: ["Vaso de precipitado", "Probeta de 100 mL", "Erlenmeyer", "Embudo"], ok: 1, e: "La probeta tiene marcas precisas." },
+  { q: "En la historia de Semmelweis, «lavarse las manos con cal clorada antes de atender a las pacientes» fue…", o: ["El problema", "La hipótesis", "El experimento para poner a prueba su hipótesis", "La bibliografía"], ok: 2, e: "Fue la prueba que diseñó para comprobar su idea." }
 ]);
 </script>
 </body>
