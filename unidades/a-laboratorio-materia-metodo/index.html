@@ -110,9 +110,19 @@ details.despues[open] { display: grid; gap: 10px; }
     <p class="definicion">En ciencias, materia es todo aquello que tiene masa y ocupa un lugar en el espacio (volumen).</p>
     <p>Esta definición permite distinguir lo que es material de lo que no lo es. Para que algo sea materia, tiene que cumplir <strong>dos requisitos</strong>, los dos a la vez:</p>
     <ul>
-      <li><strong>Tener masa:</strong> la cantidad de materia que posee un cuerpo. Se mide con la balanza, en gramos (g) o kilogramos (kg). Por ejemplo, un celular tiene más masa que una pluma.</li>
-      <li><strong>Tener volumen:</strong> el espacio que ocupa un cuerpo. Se mide en litros (L), mililitros (mL) o centímetros cúbicos (cm³). Por ejemplo, una botella de agua de 1 L ocupa más lugar que una de medio litro.</li>
+      <li><strong>Tener masa:</strong> la cantidad de materia que posee un cuerpo. Se mide con la balanza. Su unidad en el SIMELA es el kilogramo (kg); también usamos el gramo (g). Por ejemplo, un celular tiene más masa que una pluma.</li>
+      <li><strong>Tener volumen:</strong> el lugar que ocupa un cuerpo en el espacio. Su unidad en el SIMELA es el metro cúbico (m³); también usamos el decímetro cúbico (dm³) y el centímetro cúbico (cm³). Por ejemplo, un ladrillo ocupa más lugar que un dado.</li>
     </ul>
+    <h3>Las unidades: SI y SIMELA</h3>
+    <p>Para que una medición se entienda en cualquier lugar, se usan unidades acordadas. El <strong>Sistema Internacional de Unidades (SI)</strong> es el que se usa en casi todo el mundo. En la Argentina, el sistema legal es el <strong>SIMELA</strong> (Sistema Métrico Legal Argentino), que toma las unidades del SI.</p>
+    <h3>Volumen y capacidad no son lo mismo</h3>
+    <ul>
+      <li><strong>Volumen:</strong> el lugar que <strong>ocupa</strong> un cuerpo. Se mide en m³, dm³ o cm³.</li>
+      <li><strong>Capacidad:</strong> lo que <strong>puede contener</strong> un recipiente. Se mide en litros (L) o mililitros (mL). Por ejemplo, una botella de 1 L puede contener más agua que una de medio litro.</li>
+    </ul>
+    <p>Las dos magnitudes se relacionan con equivalencias exactas:</p>
+    <p class="definicion">1 dm³ = 1 L &nbsp;&nbsp;·&nbsp;&nbsp; 1 cm³ = 1 mL</p>
+    <p>Aunque no son lo mismo, como sus unidades son equivalentes, en este curso vamos a usar volumen y capacidad <strong>como sinónimos</strong>: por ejemplo, vamos a decir «el volumen de agua es 250 mL».</p>
     <h3>¿Es materia o no?</h3>
     <p>Reconocemos fácilmente la materia sólida (un escritorio, una computadora) o líquida (el agua, el aceite): sabemos que pesan y vemos el lugar que ocupan. Copia esta tabla en tu carpeta y complétala con lo que se responde en clase.</p>
     <table class="tabla-datos">
@@ -601,7 +611,9 @@ quiz($("#act1"), [
   { q: "¿La luz de la lámpara es materia?", o: ["Sí, porque se ve", "No, porque es energía: no tiene masa ni ocupa lugar", "Sí, porque viaja", "Depende del color"], ok: 1, e: "La luz, el sonido y el calor son formas de energía, no materia." },
   { q: "¿El humo es materia?", o: ["No, porque se va con el viento", "Sí: son gases y partículas que tienen masa y ocupan lugar", "No, porque no se puede agarrar", "Solo si es negro"], ok: 1, e: "Aunque no se pueda agarrar, tiene masa y ocupa lugar." },
   { q: "¿En qué unidad se mide la masa?", o: ["Litros", "Centímetros", "Gramos", "Grados"], ok: 2, e: "La masa se mide en gramos (g) o kilogramos (kg)." },
-  { q: "¿En qué unidad se mide el volumen?", o: ["Mililitros o centímetros cúbicos", "Kilogramos", "Metros por segundo", "Gramos"], ok: 0, e: "El volumen se mide en L, mL o cm³." },
+  { q: "¿Cuál es la unidad de volumen en el SIMELA?", o: ["El metro cúbico (m³)", "El kilogramo (kg)", "El metro (m)", "El gramo (g)"], ok: 0, e: "El volumen se mide en m³; también se usan dm³ y cm³." },
+  { q: "¿Cuál es la diferencia entre volumen y capacidad?", o: ["Son exactamente lo mismo", "El volumen es el lugar que ocupa un cuerpo; la capacidad, lo que puede contener un recipiente", "La capacidad se mide en kilogramos", "El volumen solo existe en los líquidos"], ok: 1, e: "No son lo mismo, pero sus unidades son equivalentes (1 dm³ = 1 L; 1 cm³ = 1 mL). Por eso en el curso los usamos como sinónimos." },
+  { q: "¿A cuántos mililitros equivalen 250 cm³?", o: ["25 mL", "250 mL", "2 500 mL", "0,25 mL"], ok: 1, e: "1 cm³ = 1 mL, así que 250 cm³ = 250 mL." },
   { q: "¿Cuál es el orden correcto de los pasos del método científico?", o: ["Hipótesis, pregunta, registro, experimentación, conclusión", "Pregunta, hipótesis, experimentación, registro, conclusión", "Experimentación, pregunta, hipótesis, conclusión, registro", "Pregunta, experimentación, hipótesis, conclusión, registro"], ok: 1, e: "Pregunta, hipótesis, experimentación, registro y análisis de resultados, conclusión." },
   { q: "«Si el aire es materia, entonces la pelota inflada tendrá más masa que la misma pelota desinflada.» Esto es…", o: ["Una observación", "Un dato", "Una hipótesis", "Una conclusión"], ok: 2, e: "Es una posible respuesta a la pregunta, que se puede poner a prueba." },
   { q: "¿Cuándo se escribe la hipótesis?", o: ["Después del experimento, para que coincida", "Antes de experimentar", "En la bibliografía", "Nunca, la escribe la docente"], ok: 1, e: "Antes de experimentar. Si resulta incorrecta, no se cambia: se rechaza." },
@@ -649,6 +661,7 @@ quiz($("#act5"), [
 /* ---------- Evaluación: lista de repaso y preguntas integradoras ---------- */
 const SABER = [
   "Defino materia con sus dos condiciones (masa y volumen) y doy ejemplos de lo que es y no es materia.",
+  "Diferencio volumen y capacidad, conozco sus unidades en el SIMELA y sus equivalencias (1 dm³ = 1 L; 1 cm³ = 1 mL).",
   "Nombro y ordeno los pasos del método científico.",
   "Escribo una hipótesis que se pueda poner a prueba, con la forma «Si…, entonces…».",
   "Explico el TP N° 1: cómo la pelota en la balanza mostró que el aire tiene masa y ocupa lugar, y por qué se controlan las variables.",
