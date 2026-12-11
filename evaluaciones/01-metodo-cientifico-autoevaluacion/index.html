@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autoevaluación N° 1 – El método y la comunicación científica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../clases/01-materia-medicion-densidad/simuladores/estilo.css">
+<style>
+.aviso { border: 2px solid var(--warn); background: color-mix(in srgb, var(--warn) 10%, var(--surface)); border-radius: 12px; padding: 14px 18px; }
+.aviso strong { color: var(--warn); }
+.nombre-alumno { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.nombre-alumno input { font: inherit; font-size: 20px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); min-width: 280px; }
+
+.pregunta-bloque { border-top: 1px solid var(--line); padding-top: 18px; display: grid; gap: 12px; }
+.enunciado { display: flex; gap: 12px; align-items: baseline; }
+.enunciado .nro { font-family: var(--font-mono); font-size: 20px; color: var(--accent); min-width: 34px; }
+.enunciado .txt { font-size: 19px; font-weight: 600; }
+.enunciado .pts { font-family: var(--font-mono); font-size: 13px; color: var(--muted); white-space: nowrap; }
+.frase { margin: 0 0 0 46px; font-size: 18px; font-style: italic; border-left: 4px solid #5a6fb0; padding: 8px 14px; background: var(--bg); border-radius: 0 10px 10px 0; }
+.cuerpo { margin-left: 46px; display: grid; gap: 12px; }
+@media (max-width: 700px) { .cuerpo, .frase { margin-left: 0; } }
+
+.opciones-lista { display: grid; gap: 8px; }
+.opcion { display: flex; gap: 12px; align-items: center; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); cursor: pointer; min-height: 48px; font-size: 17px; }
+.opcion input { width: 22px; height: 22px; accent-color: var(--accent); flex: none; }
+.opcion.bien { border-color: var(--ok); box-shadow: inset 4px 0 0 var(--ok); }
+.opcion.mal { border-color: var(--bad); box-shadow: inset 4px 0 0 var(--bad); }
+.opcion .exp { display: block; font-size: 14px; color: var(--muted); margin-top: 4px; }
+
+.grilla { border-collapse: collapse; width: 100%; font-size: 16px; }
+.grilla th, .grilla td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: center; }
+.grilla th:first-child, .grilla td:first-child { text-align: left; }
+.grilla input { width: 24px; height: 24px; accent-color: var(--accent); cursor: pointer; }
+.grilla tr.bien td:first-child { box-shadow: inset 4px 0 0 var(--ok); }
+.grilla tr.mal td:first-child { box-shadow: inset 4px 0 0 var(--bad); }
+.grilla .def { display: block; font-size: 14px; color: var(--muted); }
+.grilla .exp { display: block; font-size: 13px; color: var(--ink); margin-top: 4px; }
+.grilla td.correcta { background: color-mix(in srgb, var(--ok) 18%, transparent); }
+
+.devolucion { border-radius: 10px; padding: 12px 16px; font-size: 16px; }
+.devolucion.ok { background: color-mix(in srgb, var(--ok) 14%, var(--surface)); border: 1px solid var(--ok); }
+.devolucion.mal { background: color-mix(in srgb, var(--bad) 10%, var(--surface)); border: 1px solid var(--bad); }
+.devolucion.info { background: var(--bg); border: 1px solid var(--line); }
+
+.lectura-texto { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; font-size: 17px; line-height: 1.65; }
+.lectura-texto h3 { margin-bottom: 8px; }
+.lectura-texto ul, .lectura-texto ol { padding-left: 22px; }
+details.texto > summary { cursor: pointer; font-weight: 600; font-size: 17px; padding: 6px 0; }
+
+.resumen { border: 2px solid var(--accent); border-radius: 14px; padding: 18px; display: grid; gap: 10px; background: var(--surface); }
+.resumen h3 { color: var(--accent); }
+.resumen .cab { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 15px; }
+.resumen table { border-collapse: collapse; width: 100%; }
+.resumen th, .resumen td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: center; font-size: 15px; }
+.resumen th:first-child, .resumen td:first-child { text-align: left; }
+.resumen .total { font-size: 20px; font-weight: 700; }
+.marca-ok { color: var(--ok); font-weight: 700; }
+.marca-mal { color: var(--bad); font-weight: 700; }
+.marca-pend { color: var(--muted); }
+
+/* Unir con flechas */
+.unir { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(40px, 120px) minmax(0, 1.6fr); gap: 0; align-items: start; }
+.unir .col { display: grid; gap: 10px; }
+.unir .col.der { grid-column: 3; }
+.unir svg.lineas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.punto { text-align: left; font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); cursor: pointer; min-height: 48px; }
+.col.izq .punto { font-weight: 600; }
+.punto[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 1px; }
+.punto.unido { border-color: var(--accent); }
+.punto.bien { border-color: var(--ok); box-shadow: inset 4px 0 0 var(--ok); }
+.punto.mal { border-color: var(--bad); box-shadow: inset 4px 0 0 var(--bad); }
+@media (max-width: 640px) { .unir { grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1.4fr); } .punto { font-size: 14px; padding: 8px; } }
+
+/* Completar */
+.banco { display: flex; flex-wrap: wrap; gap: 8px; }
+.banco span { border: 1px dashed var(--line); border-radius: 8px; padding: 4px 10px; font-size: 16px; background: var(--bg); }
+.completar { font-size: 18px; line-height: 2.2; }
+.completar input { font: inherit; font-size: 17px; width: 9.5em; padding: 2px 8px; border: none; border-bottom: 2px solid var(--muted); background: var(--bg); color: var(--ink); border-radius: 4px 4px 0 0; }
+.completar input.bien { border-bottom-color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, var(--bg)); }
+.completar input.mal { border-bottom-color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, var(--bg)); }
+.solucion { font-size: 14px; color: var(--ok); font-weight: 600; }
+
+/* Tabla de datos */
+.tabla-datos { border-collapse: collapse; }
+.tabla-datos th, .tabla-datos td { border: 1px solid var(--line); padding: 6px 10px; text-align: center; }
+.tabla-datos input { font: inherit; width: 5.5em; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); text-align: center; }
+.tabla-datos input.bien { border-color: var(--ok); box-shadow: 0 0 0 2px var(--ok); }
+.tabla-datos input.mal { border-color: var(--bad); box-shadow: 0 0 0 2px var(--bad); }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="kicker">CIENCIAS NATURALES – QUÍMICA · 1.ER AÑO · AUTOEVALUACIÓN</div>
+  <h1>Evaluación N° 1: El método y la comunicación científica</h1>
+  <p class="lead">Las mismas preguntas de la evaluación, con corrección y explicación inmediatas. Al final, tu resultado por aprendizaje y una práctica extra.</p>
+</header>
+
+<nav class="secciones" aria-label="Partes">
+  <div class="fila">
+    <a href="../../index.html">← Todas las páginas</a>
+    <a href="#texto">Texto</a>
+    <a href="#s1">1 · Comprensión</a>
+    <a href="#s2">2 · Definiciones</a>
+    <a href="#s3">3 · Identificación</a>
+    <a href="#s4">4 · Materia</a>
+    <a href="#resultado">Resultado</a>
+    <a href="#extra">Práctica extra</a>
+    <button type="button" id="tema">Tema oscuro</button>
+  </div>
+</nav>
+
+<main>
+
+<section class="bloque">
+  <div class="aviso" role="note">
+    <strong>Importante: esta página no guarda tus respuestas.</strong> Si la recargas o la cierras, se borra todo. Al terminar, haz una <strong>captura de pantalla del recuadro de resultados</strong>.
+  </div>
+  <div class="nombre-alumno">
+    <label for="nombre" style="font-weight:600">Apellido y nombre</label>
+    <input id="nombre" type="text" autocomplete="name" placeholder="Escribe tu apellido y nombre">
+    <span class="nota">Aparece en el recuadro de resultados, para que tu captura quede identificada.</span>
+  </div>
+  <div class="idea">
+    <strong>¿Cómo se aprueba?</strong> La evaluación se corrige <strong>por aprendizaje</strong>. Cada aprendizaje tiene sus preguntas y su nota, sin redondear. Para aprobar, necesitas <strong>7 o más en todos los aprendizajes</strong>.
+    <ul style="margin:8px 0 0">
+      <li><strong>01</strong> · Concepto de materia.</li>
+      <li><strong>18a</strong> · Recolección de datos e informes de laboratorio. Generalidades.</li>
+      <li><strong>19a</strong> · Planificación y realización de exploraciones. Generalidades.</li>
+      <li><strong>20a</strong> · Formulación y puesta a prueba de hipótesis. Generalidades.</li>
+      <li><strong>21a</strong> · Elaboración de conclusiones. Generalidades.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="bloque" id="texto">
+  <div class="titulo"><span class="num">TEXTO</span><h2>Lee el texto con atención</h2></div>
+  <details class="texto" open>
+    <summary>El método científico y la comunicación para colaborar con BioCare</summary>
+    <article class="lectura-texto">
+      <p>En nuestra escuela, el proyecto BioCare es una iniciativa de largo plazo que usa la biotecnología para producir plantines de tomate más saludables y venderlos como plantines biofertilizados. En BioCare, se multiplica un hongo llamado <em>Trichoderma harzianum</em>, que tiene dos efectos importantes: protege a los plantines de enfermedades como el damping-off (una enfermedad que hace que los plantines se marchiten y mueran) y mejora su crecimiento al ayudar a que las raíces crezcan más, absorban mejor los nutrientes y las plantas sean más fuertes. Para que BioCare sea un proyecto de calidad académica, técnica, científica y didáctica, se trabaja en tres ejes de investigación:</p>
+      <ol>
+        <li><strong>Producción y control de calidad del inóculo:</strong> asegurarse de que el <em>Trichoderma</em> que producimos sea puro (sin otros microorganismos), tenga la cantidad correcta de inóculo (por ejemplo, una cantidad suficiente en cada centímetro cúbico) y sea viable (que el hongo esté vivo y activo).</li>
+        <li><strong>Métodos de inoculación y evaluación de efectos:</strong> probar diferentes formas de aplicar el <em>Trichoderma</em> (por ejemplo, en la semilla o en la plántula, o por riego), y medir cómo protege a las plantas de enfermedades y cómo mejora su crecimiento, empezando con tomate y luego con otros cultivos.</li>
+        <li><strong>Persistencia del inóculo:</strong> comprobar si el <em>Trichoderma</em> sigue presente en la plántula a medida que crece, tomando muestras en diferentes momentos, y ver si es necesario aplicar más <em>Trichoderma</em> durante el cultivo.</li>
+      </ol>
+      <p>Como estudiantes de 1.er año, podemos colaborar con BioCare aprendiendo a usar el <strong>método científico</strong>, un proceso ordenado que nos ayuda a investigar y responder preguntas de manera sistemática. El método científico puede comenzar con una observación de algún fenómeno o directamente con un <strong>problema práctico</strong>. Por ejemplo, en una clase de BioCare, se observó que no se estaba produciendo una cantidad suficiente de esporas de <em>Trichoderma</em>. Al investigar, se notó que el medio de cultivo usado no era lo suficientemente rico en hidratos de carbono, y se descubrió que un productor local de cultivos hidropónicos producía <em>Trichoderma</em> usando arroz como medio de cultivo, que es rico en hidratos de carbono. La investigación bibliográfica confirmó que <em>Trichoderma</em> se multiplica mejor y produce más esporas en medios de cultivo ricos en hidratos de carbono, como el arroz. Esto nos lleva a plantear el <strong>problema</strong>, siempre formulado como una pregunta clara: «¿Un medio de cultivo rico en hidratos de carbono, como el arroz, aumenta la producción de esporas de <em>Trichoderma</em>?».</p>
+      <p>Frente a esta incógnita, formulamos una <strong>hipótesis</strong>, que es una afirmación firme y provisoria que intenta responder al problema. Por ejemplo: «El uso de arroz como medio de cultivo, al ser rico en hidratos de carbono, aumenta significativamente la producción de esporas de <em>Trichoderma</em>».</p>
+      <p>Para comprobar si esta afirmación es cierta, diseñamos un <strong>experimento</strong>. En este caso, consistió en preparar dos medios de cultivo bajo condiciones controladas (uno con arroz y otro con el método anterior), agregar el hongo a ambos y esperar una semana. Durante este proceso recolectamos <strong>datos</strong>, como contar exactamente la cantidad de esporas por centímetro cúbico que crecieron en cada recipiente. Después, procesamos esos datos crudos para obtener los <strong>resultados</strong> (por ejemplo, armando un gráfico comparativo que demostró visualmente que el recipiente con arroz tenía más esporas).</p>
+      <p>Finalmente, elaboramos la <strong>conclusión</strong>, donde interpretamos los resultados para confirmar si la hipótesis fue validada. Por ejemplo: «La hipótesis fue correcta: al comprobar que el recipiente con arroz generó un mayor crecimiento, confirmamos que los medios ricos en hidratos de carbono aumentan la producción de esporas».</p>
+      <p>Para compartir lo que descubrimos, elaboramos un <strong>informe</strong>, un documento oficial que debe respetar una estructura estricta compuesta por un encabezado y cuatro secciones:</p>
+      <ul>
+        <li><strong>Título:</strong> es la parte más importante para presentar el trabajo. Debe ser claro e indicar exactamente qué se investigó (por ejemplo: «Efecto del arroz como medio de cultivo en la producción de <em>Trichoderma</em>»).</li>
+        <li><strong>Introducción:</strong> es el punto de partida. Aquí construimos un «embudo» lógico: comenzamos explicando el <strong>marco teórico</strong> (qué es <em>Trichoderma</em>, por qué el hongo necesita hidratos); luego damos el <strong>contexto</strong> (en BioCare necesitamos producir más esporas de alta calidad, o la importancia de esta investigación); declaramos nuestro <strong>problema</strong> y nuestra <strong>hipótesis</strong>; y finalmente cerramos definiendo el <strong>objetivo</strong> (lo que queremos lograr con el trabajo).</li>
+        <li><strong>Materiales y métodos:</strong> se detallan todos los elementos que se utilizaron y el paso a paso exacto del experimento (y la calibración de los instrumentos) para que otro científico pueda repetirlo.</li>
+        <li><strong>Resultados:</strong> se exponen los datos y gráficos obtenidos, de forma totalmente objetiva y sin dar explicaciones.</li>
+        <li><strong>Conclusión:</strong> se interpretan los resultados del experimento y se fundamenta si la hipótesis fue validada o rechazada.</li>
+      </ul>
+      <p>También se incluye la <strong>bibliografía</strong> que se consultó para poder llevar adelante la investigación.</p>
+      <p>Además del informe, podemos comunicar nuestros resultados de otras formas. Por ejemplo, podemos crear <strong>gráficos</strong> para mostrar cuántas esporas de <em>Trichoderma</em> se produjeron en cada medio, lo que es fácil de entender. También podemos hacer <strong>presentaciones orales</strong> en clase para explicar nuestro trabajo a nuestros compañeros, o escribir un <strong>artículo corto</strong> para la revista PRoActividades. Comunicar los resultados es importante porque nos permite compartir lo que aprendimos y ayudar a proyectos como BioCare. Por ejemplo, si descubrimos que el arroz mejora la producción de esporas, podemos ayudar a BioCare a producir un mejor inóculo, lo que luego se puede usar para proteger y mejorar el crecimiento de los plantines de tomate, y más adelante de otros cultivos.</p>
+    </article>
+  </details>
+</section>
+
+<section class="bloque" id="s1">
+  <div class="titulo"><span class="num">SECCIÓN 1</span><h2>Comprensión lectora</h2></div>
+  <p class="nota">2 puntos cada una.</p>
+  <div id="preguntas1"></div>
+</section>
+
+<section class="bloque" id="s2">
+  <div class="titulo"><span class="num">SECCIÓN 2</span><h2>Preguntas sobre definiciones</h2></div>
+  <p class="nota">3 puntos cada una.</p>
+  <div id="preguntas2"></div>
+</section>
+
+<section class="bloque" id="s3">
+  <div class="titulo"><span class="num">SECCIÓN 3</span><h2>Ejercicios de identificación</h2></div>
+  <p class="pregunta">Lee cada frase o párrafo e indica de qué parte del método científico o del informe de laboratorio se trata, en el contexto del experimento sobre la producción de esporas de <em>Trichoderma</em>.</p>
+  <p class="nota">3 puntos cada uno.</p>
+  <div id="preguntas3"></div>
+</section>
+
+<section class="bloque" id="s4">
+  <div class="titulo"><span class="num">SECCIÓN 4</span><h2>Ampliación de vocabulario y concepto de materia</h2></div>
+  <p class="nota">4 puntos: 1 por fila.</p>
+  <div id="preguntas4"></div>
+</section>
+
+<section class="bloque" id="resultado">
+  <div class="titulo"><span class="num">RESULTADO</span><h2>Tu resultado por aprendizaje</h2></div>
+  <div class="resumen" id="resumen"></div>
+</section>
+
+<section class="bloque" id="extra">
+  <div class="titulo"><span class="num">PRÁCTICA EXTRA</span><h2>Para seguir practicando</h2></div>
+  <p class="pregunta">Estas consignas no forman parte de la nota. Sirven para repasar de otras maneras.</p>
+
+  <div class="pregunta-bloque">
+    <div class="enunciado"><span class="nro">A.</span><span class="txt">Une con flechas cada parte del informe con lo que se escribe en ella.</span></div>
+    <div class="cuerpo">
+      <p class="nota">Toca una parte de la izquierda y después lo que le corresponde a la derecha. Para cambiar una flecha, toca otra vez la parte de la izquierda.</p>
+      <div class="unir" id="unir"></div>
+    </div>
+  </div>
+
+  <div class="pregunta-bloque">
+    <div class="enunciado"><span class="nro">B.</span><span class="txt">Completa con la palabra que falta.</span></div>
+    <div class="cuerpo">
+      <p class="nota">Usa las palabras del recuadro. Cada una se usa una sola vez.</p>
+      <div class="banco" id="banco"></div>
+      <div class="completar" id="completar"></div>
+    </div>
+  </div>
+
+  <div class="pregunta-bloque">
+    <div class="enunciado"><span class="nro">C.</span><span class="txt">Ordena los datos en la tabla.</span></div>
+    <div class="cuerpo">
+      <div class="lectura-texto">Un grupo repitió el experimento de BioCare con tres frascos de cada medio de cultivo. Una semana después contó las esporas. En los frascos con arroz encontró 48, 52 y 50 millones de esporas por cm³. En los frascos con el medio anterior encontró 21, 19 y 20 millones de esporas por cm³. <em>(Los números son un ejemplo para practicar.)</em></div>
+      <div style="overflow-x:auto"><table class="tabla-datos" id="tablaDatos">
+        <thead><tr><th>Medio de cultivo</th><th>Frasco 1</th><th>Frasco 2</th><th>Frasco 3</th><th>Promedio</th></tr>
+        <tr><th></th><th colspan="4" style="font-weight:400;font-size:14px">millones de esporas por cm³</th></tr></thead>
+        <tbody>
+          <tr><th>Arroz</th><td><input inputmode="decimal" data-v="48"></td><td><input inputmode="decimal" data-v="52"></td><td><input inputmode="decimal" data-v="50"></td><td><input inputmode="decimal" data-v="50"></td></tr>
+          <tr><th>Medio anterior</th><td><input inputmode="decimal" data-v="21"></td><td><input inputmode="decimal" data-v="19"></td><td><input inputmode="decimal" data-v="20"></td><td><input inputmode="decimal" data-v="20"></td></tr>
+        </tbody>
+      </table></div>
+      <p class="nota">El promedio es la suma de los tres frascos dividida por 3.</p>
+      <div id="tablaPreguntas"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>Ciencias Naturales – Química · 1.er año · Ing. Agr. Silvina C. Prieto. Esta página no guarda datos: todo se borra al cerrarla.</footer>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+/* ---------- Tema claro/oscuro ---------- */
+(() => {
+  const b = $("#tema"), raiz = document.documentElement;
+  let t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const ap = () => { raiz.dataset.theme = t; b.textContent = t === "dark" ? "Tema claro" : "Tema oscuro"; };
+  ap(); b.addEventListener("click", () => { t = t === "dark" ? "light" : "dark"; ap(); });
+})();
+function mostrar(dev, tipo, html) { dev.className = `devolucion ${tipo}`; dev.innerHTML = html; }
+
+/* ---------- Preguntas de la evaluación ----------
+   sec: sección · pts: puntos · ap: aprendizajes en los que cuenta · ok: índice de la opción correcta */
+const NSNC = { t: "No sabe / No contesta", e: "No suma puntos. Lee otra vez la parte del texto que corresponde." };
+const PREGUNTAS = [
+  { n: 1, sec: 1, pts: 2, ap: ["19a"], txt: "¿Qué hace el <em>Trichoderma harzianum</em> en el proyecto BioCare, según la nota?", ok: 1, ops: [
+    { t: "Solo produce plantines de tomate sin protegerlos de enfermedades.", e: "El hongo no produce plantines: se aplica a los plantines para protegerlos y ayudarlos a crecer." },
+    { t: "Protege a los plantines de enfermedades como el damping-off y mejora su crecimiento.", e: "El texto nombra sus dos efectos: protege de enfermedades y mejora el crecimiento de las raíces y de la planta." },
+    { t: "Solo mejora el crecimiento de los plantines sin protegerlos de enfermedades.", e: "Le falta un efecto: también protege de enfermedades como el damping-off." },
+    { t: "Crea un nuevo tipo de tomate resistente a todas las enfermedades.", e: "El texto no habla de crear un tomate nuevo ni de todas las enfermedades." }, NSNC] },
+  { n: 2, sec: 1, pts: 2, ap: ["19a"], txt: "Según el texto, ¿cómo puede comenzar el método científico?", ok: 1, ops: [
+    { t: "Siempre con una hipótesis.", e: "La hipótesis viene después: es la respuesta provisoria a un problema que ya se planteó." },
+    { t: "Con una observación o directamente con un problema práctico.", e: "Así lo dice el texto: «puede comenzar con una observación de algún fenómeno o directamente con un problema práctico»." },
+    { t: "Con un experimento y sacando hipótesis.", e: "El experimento se diseña para poner a prueba una hipótesis que ya existe." },
+    { t: "Con una conclusión que me sirve para plantear un problema.", e: "La conclusión es el final de la investigación, no el comienzo." }, NSNC] },
+  { n: 3, sec: 1, pts: 2, ap: ["19a", "20a"], txt: "¿Cuál fue la necesidad o situación en BioCare que llevó a plantear el problema de esta investigación?", ok: 1, ops: [
+    { t: "Que el <em>Trichoderma</em> no crece en ningún medio de cultivo.", e: "Sí crecía, pero producía pocas esporas." },
+    { t: "Que el <em>Trichoderma</em> no producía suficiente cantidad de esporas.", e: "Esa fue la observación: no se estaban produciendo suficientes esporas." },
+    { t: "Que el <em>Trichoderma</em> produce más esporas sin hidratos de carbono.", e: "Es al revés: el texto dice que produce más esporas en medios ricos en hidratos de carbono." },
+    { t: "Que el arroz no se puede usar como medio de cultivo para <em>Trichoderma</em>.", e: "Un productor local ya lo usaba con arroz." }, NSNC] },
+  { n: 4, sec: 1, pts: 2, ap: ["18a"], txt: "¿Qué incluye un informe de laboratorio, según el texto?", ok: 1, ops: [
+    { t: "Datos y resultados, y a veces una conclusión. Los antecedentes no son necesarios.", e: "La conclusión siempre está, y los antecedentes forman el marco teórico de la introducción." },
+    { t: "Introducción, materiales y métodos, resultados y conclusión.", e: "Son las cuatro secciones que nombra el texto, después del título. Además se agrega la bibliografía." },
+    { t: "Una hipótesis y una conclusión. Los resultados solo se presentan cuando la hipótesis se acepta.", e: "Los resultados se presentan siempre, se acepte o se rechace la hipótesis." },
+    { t: "Una lista de gráficos, introducción, materiales y métodos.", e: "Faltan los resultados y la conclusión; los gráficos van dentro de los resultados." }, NSNC] },
+  { n: 5, sec: 1, pts: 2, ap: ["18a"], txt: "¿Cuál es una manera de comunicar resultados, además del informe, según el texto?", ok: 1, ops: [
+    { t: "Formular una nueva hipótesis.", e: "Formular una hipótesis es un paso de la investigación, no una forma de comunicarla." },
+    { t: "Hacer una presentación oral en clase.", e: "El texto nombra los gráficos, las presentaciones orales y un artículo corto para la revista PRoActividades." },
+    { t: "Realizar otro experimento sin registrarlo.", e: "Un experimento sin registro no comunica nada." },
+    { t: "Observar un fenómeno sin compartirlo.", e: "Si no se comparte, no se comunica." }, NSNC] },
+  { n: 6, sec: 1, pts: 2, ap: ["21a"], txt: "¿Cómo puede ayudar este experimento al proyecto BioCare, según el texto?", ok: 1, ops: [
+    { t: "Descubriendo que el <em>Trichoderma</em> es un hongo que produce esporas.", e: "Eso ya se sabía antes del experimento." },
+    { t: "Confirmando que el arroz mejora la producción de esporas, lo que permite producir un mejor inóculo para BioCare.", e: "Es lo que dice el último párrafo: un mejor inóculo para proteger y mejorar los plantines." },
+    { t: "Vendiendo más plantines de tomate sin hacer experimentos.", e: "El texto destaca justamente la importancia de investigar." },
+    { t: "Evitando el uso del método científico.", e: "Todo el texto explica cómo usar el método científico." }, NSNC] },
+
+  { n: 7, sec: 2, pts: 3, ap: ["19a"], txt: "¿Para qué sirve el método científico?", ok: 1, ops: [
+    { t: "Para escribir informes de laboratorio que permitan publicaciones exitosas.", e: "El informe sirve para comunicar; el método sirve para investigar." },
+    { t: "Para investigar y responder preguntas sobre el mundo de forma ordenada y verificable.", e: "Es un proceso ordenado que permite investigar y comprobar las respuestas con evidencias." },
+    { t: "Para medir la densidad de los líquidos y tomar medidas de propiedades de la materia.", e: "Medir puede ser parte de un experimento, pero el método sirve para cualquier pregunta." },
+    { t: "Para observar materiales cotidianos sin un plan definido para evitar errores.", e: "Es al revés: el método científico es un plan ordenado." }, NSNC] },
+  { n: 8, sec: 2, pts: 3, ap: ["18a"], txt: "¿Qué es el marco teórico en un informe?", ok: 1, ops: [
+    { t: "Una pregunta que se busca responder para resolver un problema.", e: "Eso es el problema." },
+    { t: "La información científica previa que explica los conceptos relacionados con el experimento.", e: "Es lo que ya se sabe del tema: por ejemplo, qué es el <em>Trichoderma</em> y por qué necesita hidratos de carbono." },
+    { t: "Los datos recolectados durante el experimento.", e: "Eso son los datos, que van en los resultados." },
+    { t: "La afirmación final que confirma o refuta la hipótesis.", e: "Eso es la conclusión." }, NSNC] },
+  { n: 9, sec: 2, pts: 3, ap: ["19a"], txt: "¿Qué es el objetivo en un informe?", ok: 1, ops: [
+    { t: "La lista de materiales usados en el experimento.", e: "Eso va en materiales y métodos." },
+    { t: "La explicación de lo que se quiere lograr o descubrir con el experimento.", e: "Cierra la introducción y dice qué se quiere lograr." },
+    { t: "Las observaciones iniciales sobre un fenómeno para hacer el experimento.", e: "Eso es la observación, que da origen al problema." },
+    { t: "La interpretación de los datos obtenidos.", e: "Interpretar los datos es la conclusión." }, NSNC] },
+  { n: 10, sec: 2, pts: 3, ap: ["20a"], txt: "Una afirmación positiva que responde al problema y se puede probar con un experimento es…", ok: 2, ops: [
+    { t: "Introducción", e: "La introducción es una parte del informe que contiene, entre otras cosas, la hipótesis." },
+    { t: "Problema", e: "El problema es una pregunta, no una afirmación." },
+    { t: "Hipótesis", e: "Es una afirmación firme y provisoria que intenta responder al problema y se pone a prueba." },
+    { t: "Conclusión", e: "La conclusión se escribe después del experimento: interpreta los resultados." }, NSNC] },
+  { n: 11, sec: 2, pts: 3, ap: ["18a"], txt: "Los registros y mediciones recolectados durante el experimento son…", ok: 0, ops: [
+    { t: "Datos", e: "Por ejemplo, contar las esporas por centímetro cúbico en cada recipiente." },
+    { t: "Resultados", e: "Los resultados se obtienen al procesar los datos crudos, por ejemplo, con un gráfico." },
+    { t: "Materiales y métodos", e: "Ahí se cuenta qué se usó y cómo se hizo, no lo que se midió." },
+    { t: "Marco teórico", e: "El marco teórico es la información previa al experimento." }, NSNC] },
+
+  { n: 12, sec: 3, pts: 3, ap: ["19a", "21a"], frase: "Noté que el <em>Trichoderma harzianum</em> no produce suficientes esporas en el medio de cultivo actual, que no es rico en hidratos de carbono, pero un agricultor produce <em>Trichoderma</em> usando arroz, que sí lo es.", txt: "¿Qué parte es?", ok: 0, ops: [
+    { t: "Observación", e: "Cuenta lo que se notó («noté que…»): es la observación que da origen al problema." },
+    { t: "Problema", e: "El problema se escribe como pregunta." },
+    { t: "Hipótesis", e: "No responde a una pregunta: describe lo que se notó." },
+    { t: "Experimento", e: "No describe ninguna prueba." }, NSNC] },
+  { n: 13, sec: 3, pts: 3, ap: ["19a", "20a"], frase: "¿Un medio rico en hidratos de carbono, como el arroz, aumenta la producción de esporas de <em>Trichoderma harzianum</em>?", txt: "¿Qué parte es?", ok: 1, ops: [
+    { t: "Observación", e: "Es una pregunta, no algo que se observó." },
+    { t: "Problema", e: "Está formulado como una pregunta clara que se puede investigar." },
+    { t: "Datos", e: "No tiene mediciones." },
+    { t: "Conclusión", e: "Es una pregunta: la conclusión es una respuesta basada en resultados." }, NSNC] },
+  { n: 14, sec: 3, pts: 3, ap: ["19a", "20a"], frase: "Se prepararon dos medios de cultivo bajo condiciones controladas, uno con arroz y otro con el método anterior, se sembró <em>Trichoderma</em> en ambos y se contaron las esporas producidas después de una semana.", txt: "¿Qué parte es?", ok: 2, ops: [
+    { t: "Problema", e: "No es una pregunta." },
+    { t: "Hipótesis", e: "No es una afirmación que responda al problema: cuenta lo que se hizo." },
+    { t: "Experimento", e: "Describe la prueba diseñada para poner a prueba la hipótesis." },
+    { t: "Conclusión", e: "No interpreta resultados." }, NSNC] },
+  { n: 15, sec: 3, pts: 3, ap: ["18a"], frase: "Diversas investigaciones sobre el crecimiento y la multiplicación de hongos del género <em>Trichoderma</em> destacan que los medios de cultivo ricos en hidratos de carbono favorecen su crecimiento y esporulación.", txt: "¿Qué parte es?", ok: 1, ops: [
+    { t: "Problema", e: "No es una pregunta." },
+    { t: "Marco teórico", e: "Es información de investigaciones anteriores: el conocimiento previo del tema." },
+    { t: "Datos", e: "No son mediciones de nuestro experimento." },
+    { t: "Resultados", e: "No son los resultados de nuestro experimento, sino lo que ya se sabía." }, NSNC] },
+  { n: 16, sec: 3, pts: 3, ap: ["19a"], frase: "Queremos determinar si un medio rico en hidratos de carbono, como el arroz, aumenta la producción de esporas de <em>Trichoderma harzianum</em> para mejorar la calidad del inóculo en el proyecto BioCare.", txt: "¿Qué parte es?", ok: 1, ops: [
+    { t: "Marco teórico", e: "No es información previa: dice lo que se quiere lograr." },
+    { t: "Objetivo", e: "«Queremos determinar…»: dice lo que se quiere lograr con el trabajo." },
+    { t: "Materiales y métodos", e: "No nombra materiales ni pasos." },
+    { t: "Conclusión", e: "No interpreta resultados." }, NSNC] },
+  { n: 17, sec: 3, pts: 3, ap: ["21a"], frase: "La hipótesis fue correcta: el arroz, al ser rico en hidratos de carbono, aumenta la producción de esporas de <em>Trichoderma harzianum</em>, lo que nos permite recomendar este medio de cultivo para BioCare.", txt: "¿Qué parte es?", ok: 1, ops: [
+    { t: "Resultados", e: "En los resultados no se dice si la hipótesis fue correcta: solo se muestran los datos." },
+    { t: "Conclusión", e: "Dice si la hipótesis fue correcta y explica qué significa: es la conclusión." },
+    { t: "Hipótesis", e: "Habla de la hipótesis, pero después de comprobarla." },
+    { t: "Marco teórico", e: "No es información previa al experimento." }, NSNC] },
+  { n: 18, sec: 3, pts: 3, ap: ["21a"], frase: "Basándonos en los resultados, concluimos que el arroz es un medio de cultivo más efectivo para aumentar la producción de esporas de <em>Trichoderma harzianum</em> en comparación con un medio sin hidratos de carbono.", txt: "¿Qué parte es?", ok: 1, ops: [
+    { t: "Datos", e: "No tiene mediciones: interpreta los resultados." },
+    { t: "Conclusión", e: "«Basándonos en los resultados, concluimos…»: interpreta los resultados." },
+    { t: "Experimento", e: "No describe ninguna prueba." },
+    { t: "Problema", e: "No es una pregunta." }, NSNC] },
+  { n: 19, sec: 3, pts: 3, ap: ["19a"], frase: "¿Un medio de cultivo rico en hidratos de carbono, como el arroz, aumenta la producción de esporas de <em>Trichoderma</em>?", txt: "¿Qué parte es?", ok: 1, ops: [
+    { t: "Datos", e: "No tiene mediciones." },
+    { t: "Problema", e: "Es una pregunta clara que se puede investigar." },
+    { t: "Experimento", e: "No describe ninguna prueba." },
+    { t: "Hipótesis", e: "La hipótesis es una afirmación; esto es una pregunta." }, NSNC] },
+
+  { n: 20, sec: 4, pts: 4, ap: ["01"], tipo: "grilla", txt: "Lee con mucha atención la definición de cada término. Luego marca si ese concepto «es materia» o «no es materia».",
+    columnas: ["Es materia", "No es materia", "Ns/Nc"],
+    filas: [
+      { t: "Espora", def: "Célula reproductora microscópica que producen los hongos (como el <em>Trichoderma</em>) para multiplicarse.", c: 0, e: "Es una célula: aunque sea microscópica, tiene masa y ocupa lugar." },
+      { t: "Temperatura", def: "Magnitud física que nos indica el nivel de calor o frío de un cuerpo, de un objeto o del ambiente.", c: 1, e: "Es una magnitud que se mide, no algo que tenga masa y ocupe lugar." },
+      { t: "Templanza", def: "Virtud cardinal que consiste en actuar con moderación, equilibrio y dominio propio frente a nuestros impulsos y deseos.", c: 1, e: "Es una virtud, una forma de actuar: no tiene masa ni volumen." },
+      { t: "Aire", def: "Mezcla de gases que forma la atmósfera de la Tierra.", c: 0, e: "Es una mezcla de gases: tiene masa y ocupa lugar. Lo comprobamos con la pelota en la balanza." }
+    ] }
+];
+const APRENDIZAJES = [
+  { id: "01", nombre: "Concepto de materia", min: 3 },
+  { id: "18a", nombre: "Datos e informes de laboratorio", min: 10 },
+  { id: "19a", nombre: "Exploraciones", min: 19 },
+  { id: "20a", nombre: "Hipótesis", min: 8 },
+  { id: "21a", nombre: "Conclusiones", min: 8 }
+];
+
+/* ---------- Estado: puntos obtenidos por pregunta (null = sin responder) ---------- */
+const puntos = {};
+
+function bloque(q) {
+  const div = document.createElement("div"); div.className = "pregunta-bloque"; div.id = `p${q.n}`;
+  div.innerHTML = `<div class="enunciado"><span class="nro">${q.n}.</span><span class="txt">${q.txt}</span><span class="pts">${q.pts} pts · ${q.ap.join(" y ")}</span></div>` +
+    (q.frase ? `<p class="frase">«${q.frase}»</p>` : "") + `<div class="cuerpo"></div>`;
+  puntos[q.n] = null;
+  const cuerpo = $(".cuerpo", div);
+  (q.tipo === "grilla" ? armarGrilla : armarLista)(q, cuerpo);
+  return div;
+}
+function botones(cuerpo, alComprobar, alReiniciar) {
+  const f = document.createElement("div"); f.className = "fila-botones";
+  f.innerHTML = `<button type="button" class="boton">Comprobar</button><button type="button" class="boton sec" disabled>Intentar de nuevo</button>`;
+  const dev = document.createElement("div"); dev.className = "devolucion oculto"; dev.setAttribute("aria-live", "polite");
+  cuerpo.append(f, dev);
+  const [bC, bR] = $$("button", f);
+  bC.addEventListener("click", () => { if (alComprobar(dev) !== false) { bC.disabled = true; bR.disabled = false; } });
+  bR.addEventListener("click", () => { alReiniciar(); dev.className = "devolucion oculto"; bC.disabled = false; bR.disabled = true; });
+}
+function armarLista(q, cuerpo) {
+  const lista = document.createElement("div"); lista.className = "opciones-lista";
+  q.ops.forEach((o, i) => {
+    const l = document.createElement("label"); l.className = "opcion";
+    l.innerHTML = `<input type="radio" name="q${q.n}" value="${i}"><span>${o.t}<span class="exp oculto">${o.e}</span></span>`;
+    lista.appendChild(l);
+  });
+  cuerpo.appendChild(lista);
+  botones(cuerpo, dev => {
+    const sel = $$("input", lista).findIndex(x => x.checked);
+    if (sel < 0) { mostrar(dev, "info", "Elige una opción antes de comprobar."); return false; }
+    $$(".opcion", lista).forEach((l, i) => {
+      if (i === q.ok) { l.classList.add("bien"); $(".exp", l).classList.remove("oculto"); }
+      else if (i === sel) { l.classList.add("mal"); $(".exp", l).classList.remove("oculto"); }
+      $("input", l).disabled = true;
+    });
+    const ok = sel === q.ok;
+    puntos[q.n] = ok ? q.pts : 0;
+    const correcta = q.ops[q.ok].t.replace(/<[^>]+>/g, "");
+    mostrar(dev, ok ? "ok" : "mal", ok ? `<strong>¡Correcta!</strong> ${q.ops[q.ok].e}` : `<strong>Revisa.</strong> La respuesta correcta es «${correcta}». ${q.ops[q.ok].e}`);
+    resumen();
+  }, () => {
+    $$(".opcion", lista).forEach(l => { l.classList.remove("bien", "mal"); $(".exp", l).classList.add("oculto"); const i = $("input", l); i.disabled = false; i.checked = false; });
+    puntos[q.n] = null; resumen();
+  });
+}
+function armarGrilla(q, cuerpo) {
+  const t = document.createElement("table"); t.className = "grilla";
+  t.innerHTML = `<thead><tr><th>Término</th>${q.columnas.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>` +
+    q.filas.map((f, i) => `<tr><td><strong>${f.t}:</strong> <span class="def">${f.def}</span><span class="exp oculto">${f.e}</span></td>${q.columnas.map((c, j) => `<td><input type="radio" name="g${q.n}_${i}" value="${j}" aria-label="${f.t}: ${c}"></td>`).join("")}</tr>`).join("") + `</tbody>`;
+  cuerpo.appendChild(t);
+  botones(cuerpo, dev => {
+    const filas = $$("tbody tr", t);
+    const sel = filas.map(tr => $$("input", tr).findIndex(x => x.checked));
+    if (sel.some(s => s < 0)) { mostrar(dev, "info", "Marca una opción en cada fila antes de comprobar."); return false; }
+    let bien = 0;
+    filas.forEach((tr, i) => {
+      const ok = sel[i] === q.filas[i].c; if (ok) bien++;
+      tr.classList.add(ok ? "bien" : "mal"); $(".exp", tr).classList.remove("oculto");
+      $$("td", tr)[q.filas[i].c + 1].classList.add("correcta");
+      $$("input", tr).forEach(x => x.disabled = true);
+    });
+    puntos[q.n] = bien;
+    mostrar(dev, bien === q.filas.length ? "ok" : "mal", `<strong>${bien} de ${q.filas.length} filas correctas.</strong> La opción correcta de cada fila está sombreada en verde. Recuerda: es materia todo lo que tiene masa y ocupa un lugar en el espacio.`);
+    resumen();
+  }, () => {
+    $$("tbody tr", t).forEach(tr => { tr.classList.remove("bien", "mal"); $(".exp", tr).classList.add("oculto"); $$("td", tr).forEach(td => td.classList.remove("correcta")); $$("input", tr).forEach(x => { x.disabled = false; x.checked = false; }); });
+    puntos[q.n] = null; resumen();
+  });
+}
+
+/* ---------- Resultado por aprendizaje (nota truncada, sin redondear) ---------- */
+function resumen() {
+  const nombre = $("#nombre").value.trim() || "(escribe tu nombre arriba)";
+  const fecha = new Date().toLocaleDateString("es-AR", { day: "2-digit", month: "2-digit", year: "numeric" });
+  const respondidas = PREGUNTAS.filter(q => puntos[q.n] !== null).length;
+  let todos = true;
+  const filas = APRENDIZAJES.map(a => {
+    const qs = PREGUNTAS.filter(q => q.ap.includes(a.id));
+    const max = qs.reduce((s, q) => s + q.pts, 0);
+    const obt = qs.reduce((s, q) => s + (puntos[q.n] || 0), 0);
+    const faltan = qs.filter(q => puntos[q.n] === null).length;
+    const nota = Math.floor(10 * obt / max);
+    const aprueba = nota >= 7 && faltan === 0;
+    if (!aprueba) todos = false;
+    const estado = faltan ? `<span class="marca-pend">faltan ${faltan}</span>` : aprueba ? `<span class="marca-ok">✓ aprobado</span>` : `<span class="marca-mal">✗ a recuperar</span>`;
+    return `<tr><td><strong>${a.id}</strong> · ${a.nombre}<br><span class="nota">Preguntas ${qs.map(q => q.n).join(", ")}</span></td><td>${obt} de ${max}</td><td>${a.min}</td><td>${faltan ? "–" : nota}</td><td>${estado}</td></tr>`;
+  }).join("");
+  const total = PREGUNTAS.reduce((s, q) => s + (puntos[q.n] || 0), 0);
+  const final = respondidas < PREGUNTAS.length
+    ? `<p class="nota">Respondiste ${respondidas} de ${PREGUNTAS.length} preguntas. El resultado final aparece cuando respondas todas.</p>`
+    : todos ? `<p class="total marca-ok">Aprobaste todos los aprendizajes.</p>` : `<p class="total marca-mal">Hay aprendizajes para repasar antes del recuperatorio.</p><p class="nota">Vuelve a leer el texto y la teoría del Bloque A, y prueba otra vez las preguntas en rojo.</p>`;
+  $("#resumen").innerHTML = `<h3>Autoevaluación N° 1 · El método y la comunicación científica</h3>
+    <div class="cab"><span>${nombre}</span><span>${fecha}</span></div>
+    <div style="overflow-x:auto"><table><thead><tr><th>Aprendizaje</th><th>Puntos</th><th>Mínimo</th><th>Nota</th><th>Estado</th></tr></thead><tbody>${filas}</tbody></table></div>
+    <p class="nota">Puntos de toda la evaluación: ${total} de 55. Algunas preguntas cuentan en dos aprendizajes. La nota es 10 × puntos ÷ máximo, sin redondear.</p>${final}`;
+}
+
+[1, 2, 3, 4].forEach(s => { const h = $(`#preguntas${s}`); PREGUNTAS.filter(q => q.sec === s).forEach(q => h.appendChild(bloque(q))); });
+$("#nombre").addEventListener("input", resumen);
+resumen();
+
+/* ---------- Práctica extra A: unir con flechas ---------- */
+(() => {
+  const PARES = [
+    ["Título", "Indica en forma clara y exacta qué se investigó."],
+    ["Introducción", "Marco teórico, contexto, problema, hipótesis y objetivo."],
+    ["Materiales y métodos", "Los elementos usados y el paso a paso exacto, para que otro pueda repetir el experimento."],
+    ["Resultados", "Los datos y gráficos, de forma objetiva y sin explicaciones."],
+    ["Conclusión", "La interpretación de los resultados y si la hipótesis fue validada o rechazada."],
+    ["Bibliografía", "Las fuentes que se consultaron."]
+  ];
+  const orden = [3, 0, 5, 1, 4, 2]; // las definiciones aparecen mezcladas
+  const caja = $("#unir");
+  caja.innerHTML = `<div class="col izq">${PARES.map((p, i) => `<button type="button" class="punto" data-i="${i}" aria-pressed="false">${p[0]}</button>`).join("")}</div>
+    <div class="col der">${orden.map(j => `<button type="button" class="punto" data-j="${j}">${PARES[j][1]}</button>`).join("")}</div>
+    <svg class="lineas" aria-hidden="true"><defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="context-stroke"/></marker></defs></svg>`;
+  const svg = $("svg", caja), izq = $$(".col.izq .punto", caja), der = $$(".col.der .punto", caja);
+  const union = {}; let activo = null, corregido = false;
+  function dibujar() {
+    $$("line", svg).forEach(l => l.remove());
+    const r0 = caja.getBoundingClientRect();
+    Object.entries(union).forEach(([i, j]) => {
+      const a = izq[i].getBoundingClientRect(), b = der.find(d => +d.dataset.j === j).getBoundingClientRect();
+      const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      l.setAttribute("x1", a.right - r0.left + 2); l.setAttribute("y1", a.top + a.height / 2 - r0.top);
+      l.setAttribute("x2", b.left - r0.left - 2); l.setAttribute("y2", b.top + b.height / 2 - r0.top);
+      l.setAttribute("stroke", corregido ? (+i === j ? "var(--ok)" : "var(--bad)") : "var(--accent)");
+      l.setAttribute("stroke-width", "3"); l.setAttribute("marker-end", "url(#flecha)");
+      svg.appendChild(l);
+    });
+    izq.forEach((b, i) => b.classList.toggle("unido", i in union));
+    der.forEach(b => b.classList.toggle("unido", Object.values(union).includes(+b.dataset.j)));
+  }
+  izq.forEach((b, i) => b.addEventListener("click", () => {
+    if (corregido) return;
+    delete union[i]; activo = i;
+    izq.forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); dibujar();
+  }));
+  der.forEach(b => b.addEventListener("click", () => {
+    if (corregido || activo === null) return;
+    const j = +b.dataset.j;
+    Object.keys(union).forEach(k => { if (union[k] === j) delete union[k]; });
+    union[activo] = j; activo = null;
+    izq.forEach(x => x.setAttribute("aria-pressed", "false")); dibujar();
+  }));
+  addEventListener("resize", dibujar);
+  const cuerpo = caja.parentElement;
+  botones(cuerpo, dev => {
+    if (Object.keys(union).length < PARES.length) { mostrar(dev, "info", "Une las seis partes antes de comprobar."); return false; }
+    corregido = true;
+    let bien = 0;
+    izq.forEach((b, i) => { const ok = union[i] === i; if (ok) bien++; b.classList.add(ok ? "bien" : "mal"); });
+    dibujar();
+    mostrar(dev, bien === PARES.length ? "ok" : "mal", `<strong>${bien} de ${PARES.length} flechas correctas.</strong> ` + (bien === PARES.length ? "Conoces todas las partes del informe." : "Las flechas en rojo están mal: vuelve a leer la parte del texto sobre el informe."));
+  }, () => {
+    corregido = false; Object.keys(union).forEach(k => delete union[k]); activo = null;
+    izq.forEach(b => { b.classList.remove("bien", "mal"); b.setAttribute("aria-pressed", "false"); }); dibujar();
+  });
+})();
+
+/* ---------- Práctica extra B: completar con la palabra que falta ---------- */
+(() => {
+  const PARTES = [
+    "El método científico puede comenzar con una ", ["observación"], " o directamente con un problema práctico. El ", ["problema"],
+    " siempre se formula como una pregunta. La ", ["hipótesis"], " es una afirmación firme y provisoria que intenta responderlo. Para comprobarla se diseña un ",
+    ["experimento"], ", durante el cual se recolectan ", ["datos"], ". Al procesarlos se obtienen los ", ["resultados"],
+    ", por ejemplo, con un gráfico. Finalmente, en la ", ["conclusión"], " se interpretan los resultados y se dice si la hipótesis fue validada o rechazada."
+  ];
+  const palabras = PARTES.filter(Array.isArray).map(p => p[0]);
+  $("#banco").innerHTML = [...palabras].sort().map(p => `<span>${p}</span>`).join("");
+  const c = $("#completar");
+  c.innerHTML = PARTES.map(p => Array.isArray(p) ? `<input type="text" data-r="${p[0]}" autocomplete="off" aria-label="Palabra que falta">` : p).join("");
+  const sinTilde = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").trim().toLowerCase();
+  botones(c.parentElement, dev => {
+    const ins = $$("input", c);
+    if (ins.some(i => !i.value.trim())) { mostrar(dev, "info", "Completa todos los espacios antes de comprobar."); return false; }
+    let bien = 0, tildes = 0;
+    ins.forEach(i => {
+      const v = i.value.trim().toLowerCase(), r = i.dataset.r;
+      const ok = sinTilde(v) === sinTilde(r);
+      if (ok) bien++; if (ok && v !== r) tildes++;
+      i.classList.add(ok ? "bien" : "mal"); i.disabled = true;
+      if (!ok) i.insertAdjacentHTML("afterend", ` <span class="solucion">(${r})</span>`);
+    });
+    mostrar(dev, bien === ins.length ? "ok" : "mal", `<strong>${bien} de ${ins.length} palabras correctas.</strong>` + (tildes ? ` Revisa las tildes: ${tildes === 1 ? "una palabra" : tildes + " palabras"} sin tilde.` : "") + (bien < ins.length ? " En verde, la palabra correcta." : ""));
+  }, () => {
+    $$(".solucion", c).forEach(s => s.remove());
+    $$("input", c).forEach(i => { i.value = ""; i.disabled = false; i.classList.remove("bien", "mal"); });
+  });
+})();
+
+/* ---------- Práctica extra C: tabla de datos ---------- */
+(() => {
+  const t = $("#tablaDatos");
+  botones(t.parentElement.parentElement.querySelector("#tablaPreguntas"), dev => {
+    const ins = $$("input", t);
+    if (ins.some(i => !i.value.trim())) { mostrar(dev, "info", "Completa todas las celdas antes de comprobar."); return false; }
+    let bien = 0;
+    ins.forEach(i => { const ok = Math.abs(parseFloat(i.value.replace(",", ".")) - +i.dataset.v) < 0.01; if (ok) bien++; i.classList.add(ok ? "bien" : "mal"); i.disabled = true; });
+    mostrar(dev, bien === ins.length ? "ok" : "mal", `<strong>${bien} de ${ins.length} celdas correctas.</strong> Arroz: (48 + 52 + 50) ÷ 3 = 50. Medio anterior: (21 + 19 + 20) ÷ 3 = 20. Con el arroz se obtuvieron, en promedio, más del doble de esporas. Fíjate que la unidad está escrita una sola vez, en el título de las columnas.`);
+  }, () => { $$("input", t).forEach(i => { i.value = ""; i.disabled = false; i.classList.remove("bien", "mal"); }); });
+  quizTabla();
+  function quizTabla() {
+    const host = document.createElement("div"); host.style.marginTop = "14px";
+    $("#tablaPreguntas").appendChild(host);
+    const q = { n: "C2", pts: 0, txt: "Esta tabla, ¿en qué parte del informe va?", ok: 2, ops: [
+      { t: "Introducción", e: "En la introducción todavía no hay datos del experimento." },
+      { t: "Materiales y métodos", e: "Ahí se cuenta qué se usó y cómo; los números medidos van en otra parte." },
+      { t: "Resultados", e: "Los datos y gráficos van en los resultados, sin explicaciones." },
+      { t: "Conclusión", e: "En la conclusión se interpretan los datos, pero la tabla va antes, en los resultados." }] };
+    host.innerHTML = `<p style="font-weight:600;margin:0 0 8px">${q.txt}</p>`;
+    const lista = document.createElement("div"); lista.className = "opciones-lista"; host.appendChild(lista);
+    q.ops.forEach((o, i) => { const l = document.createElement("label"); l.className = "opcion"; l.innerHTML = `<input type="radio" name="qC2" value="${i}"><span>${o.t}<span class="exp oculto">${o.e}</span></span>`; lista.appendChild(l); });
+    lista.addEventListener("change", () => {
+      const sel = $$("input", lista).findIndex(x => x.checked);
+      $$(".opcion", lista).forEach((l, i) => { l.classList.remove("bien", "mal"); $(".exp", l).classList.add("oculto"); if (i === q.ok) { l.classList.add("bien"); $(".exp", l).classList.remove("oculto"); } else if (i === sel) { l.classList.add("mal"); $(".exp", l).classList.remove("oculto"); } });
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -27,6 +27,7 @@ La motricidad fina usa [`recursos/caligrafia.html`](recursos/caligrafia.html): a
 
 | N.º | Evaluación | Contenido |
 | --- | --- | --- |
+| 1 | [Autoevaluación: el método y la comunicación científica](evaluaciones/01-metodo-cientifico-autoevaluacion/) | Las 20 preguntas de la Evaluación N° 1 sobre el texto de BioCare, con corrección inmediata y resultado por aprendizaje (nota truncada, 7 en todos para aprobar). Práctica extra: unir con flechas, completar palabras y tabla de datos. La página no guarda datos. |
 | 6 | [Sustancias puras y mezclas](evaluaciones/06-sustancias-puras-y-mezclas/) | Clasificación de la materia, esquemas de partículas, tablero para dibujar mezclas, soluciones, coloides y suspensiones, comprensión lectora (la leche como sistema coloidal). La página no guarda datos: los alumnos capturan el resultado de cada parte. |
 | 6 (recuperatorio) | [Preparación para el recuperatorio](evaluaciones/06-recuperatorio-preparacion/) | Repaso de las ideas centrales, 10 preguntas rápidas y 10 consignas con esquemas de partículas (identificar y dibujar elementos, compuestos y mezclas) y 8 consignas de comprensión lectora sobre el capítulo 2 del libro. La página no guarda datos. |
 | 1 (práctica) | [El método científico: guía de estudio y práctica](evaluaciones/01-metodo-cientifico-practica/) | Repaso de materia, método científico e informe de laboratorio, con 14 consignas (clasificar, identificar pasos, informe y caso de Arquímedes). La página no guarda datos. |
