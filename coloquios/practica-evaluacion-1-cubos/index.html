@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Práctica para el coloquio – Los cubos de cobre y bronce</title>
+<title>Autoevaluación N° 2: Los cubos de cobre y bronce</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -93,9 +93,9 @@ details.texto > summary { cursor: pointer; font-weight: 600; font-size: 17px; pa
 </head>
 <body>
 <header class="top">
-  <div class="kicker">CIENCIAS NATURALES – QUÍMICA · 1.ER AÑO · INTENSIFICACIÓN Y COLOQUIOS</div>
-  <h1>Práctica para recuperar la Evaluación N° 1: Los cubos de cobre y bronce</h1>
-  <p class="lead">Estas preguntas son del recuperatorio de la <strong>Evaluación N° 2</strong> (el método científico y las propiedades de la materia: masa). Elegimos las que sirven para la Evaluación N° 1: el método científico y el concepto de materia.</p>
+  <div class="kicker">CIENCIAS NATURALES – QUÍMICA · 1.ER AÑO · AUTOEVALUACIÓN</div>
+  <h1>Autoevaluación N° 2: Los cubos de cobre y bronce</h1>
+  <p class="lead">Las preguntas de la <strong>Evaluación N° 2</strong> (recuperatorio: el método científico y las propiedades de la materia: masa) que corresponden a la Evaluación N° 1: el método científico y el concepto de materia.</p>
 </header>
 
 <nav class="secciones" aria-label="Partes">
@@ -761,10 +761,10 @@ function resumen() {
   const final = respondidas < PREGUNTAS.length
     ? `<p class="nota">Respondiste ${respondidas} de ${PREGUNTAS.length} preguntas. El resultado final aparece cuando respondas todas.</p>`
     : todos ? `<p class="total marca-ok">Aprobaste todos los aprendizajes.</p>` : `<p class="total marca-mal">Hay aprendizajes para repasar antes del coloquio.</p><p class="nota">Vuelve a leer el texto y los TP resueltos, y prueba otra vez las preguntas en rojo.</p>`;
-  $("#resumen").innerHTML = `<h3>Práctica para el coloquio · Los cubos de cobre y bronce</h3>
+  $("#resumen").innerHTML = `<h3>Autoevaluación N° 2 · Los cubos de cobre y bronce</h3>
     <div class="cab"><span>${nombre}</span><span>${fecha}</span></div>
     <div style="overflow-x:auto"><table><thead><tr><th>Aprendizaje</th><th>Puntos</th><th>Mínimo</th><th>Nota</th><th>Estado</th></tr></thead><tbody>${filas}</tbody></table></div>
-    <p class="nota">Puntos de toda la práctica: ${total} de 41. Algunas preguntas cuentan en dos aprendizajes. La nota es 10 × puntos ÷ máximo, sin redondear.</p>${final}`;
+    <p class="nota">Puntos de toda la autoevaluación: ${total} de 41. Algunas preguntas cuentan en dos aprendizajes. La nota es 10 × puntos ÷ máximo, sin redondear.</p>${final}`;
 }
 
 [1, 2, 3, 4].forEach(s => { const h = $(`#preguntas${s}`); PREGUNTAS.filter(q => q.sec === s).forEach(q => h.appendChild(bloque(q))); });
