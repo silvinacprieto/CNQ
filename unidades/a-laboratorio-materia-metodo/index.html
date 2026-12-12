@@ -144,7 +144,7 @@ details.despues[open] { display: grid; gap: 10px; }
       <li><strong>El problema o pregunta:</strong> una situación que genera duda, no tiene una respuesta evidente y necesita una explicación. Se escribe como una pregunta clara que se pueda investigar. <em>¿El aire es materia?</em></li>
       <li><strong>Hipótesis:</strong> una posible respuesta a la pregunta, basada en lo que ya sabemos.</li>
       <li><strong>Experimentación:</strong> las experiencias que diseñamos para poner a prueba la hipótesis.</li>
-      <li><strong>Registro y análisis de resultados:</strong> se observan y se anotan los datos obtenidos.</li>
+      <li><strong>Resultados:</strong> se registran los datos del experimento (lo que se mide o se observa), se ordenan, por ejemplo en una tabla, y se analizan. Al analizar los datos se obtienen los resultados.</li>
       <li><strong>Conclusión:</strong> se decide si los resultados apoyan o no la hipótesis.</li>
     </ol>
     <p>La ciencia es un conocimiento <strong>acumulativo</strong>: antes de experimentar, los científicos consultan lo que ya se investigó sobre el tema. Muchas veces un experimento no busca descubrir algo completamente nuevo, sino comprobar, mostrar o entender mejor algo que ya se sabe. Es lo que vamos a hacer con el aire.</p>
@@ -266,6 +266,8 @@ details.despues[open] { display: grid; gap: 10px; }
     <div class="ap">Aprendizajes 18 y 21 · Datos e informes de laboratorio · Conclusiones</div>
     <h3>Registrar datos</h3>
     <p>Los datos se anotan <strong>en el momento</strong>, ordenados en una tabla, con su <strong>unidad</strong> y con la cantidad de decimales que permite el instrumento. Un dato sin unidad no sirve: «45» puede ser 45 g, 45 mL o 45 cm.</p>
+    <h3>De los datos a los resultados</h3>
+    <p>Los <strong>datos</strong> son lo que se mide o se observa durante el experimento, tal como sale: por ejemplo, la masa de la pelota después de cada bombeo. Los <strong>resultados</strong> se obtienen al <strong>analizar</strong> esos datos: ordenarlos en una tabla o un gráfico, hacer cálculos (una diferencia, un promedio) y compararlos. Por ejemplo: «con 40 bombeos, la masa de la pelota aumentó 4,5 g».</p>
     <h3>Sacar una conclusión</h3>
     <p>La conclusión <strong>responde la pregunta</strong> del problema usando los resultados como evidencia, y dice si la hipótesis inicial era <strong>correcta o incorrecta</strong>. No se inventan datos ni se concluye algo que los datos no muestran.</p>
     <h3>El informe de laboratorio</h3>
@@ -281,7 +283,7 @@ details.despues[open] { display: grid; gap: 10px; }
         </ul>
       </li>
       <li><strong>Materiales y métodos:</strong> con tus propias palabras y en <strong>tiempo pasado</strong>, qué elementos se usaron y qué pasos se siguieron para pesar la pelota desinflada e inflada.</li>
-      <li><strong>Resultados:</strong> solo lo que se observó y se midió, <strong>sin explicaciones todavía</strong>.
+      <li><strong>Resultados:</strong> los datos ordenados y analizados (tablas, gráficos, cálculos), <strong>sin explicaciones todavía</strong>.
         <ul>
           <li><strong>Observaciones:</strong> qué pasó con la masa y con el tamaño de la pelota al inflarla y al desinflarla.</li>
           <li><strong>Datos:</strong> los datos numéricos y las mediciones en una tabla: los gramos iniciales y finales en la balanza y la vuelta de la pelota.</li>
@@ -333,7 +335,7 @@ details.despues[open] { display: grid; gap: 10px; }
         <tr><th>Pregunta</th><td>¿El aire es materia?</td><td>¿La corona del rey es de oro puro?</td></tr>
         <tr><th>Hipótesis</th><td>Si el aire es materia, entonces la pelota inflada tendrá más masa que la misma pelota desinflada.</td><td>Si la corona tiene plata mezclada, entonces desplazará más agua que una barra de oro puro de la misma masa.</td></tr>
         <tr><th>Experimentación</th><td>Se pesa la pelota desinflada y después inflada, en la misma balanza.</td><td>Se sumergen en agua la corona y una barra de oro de la misma masa.</td></tr>
-        <tr><th>Registro</th><td>La masa y la vuelta de la pelota cada 10 bombeos.</td><td>Cuánto sube el agua en cada caso.</td></tr>
+        <tr><th>Resultados</th><td>Se registran la masa y la vuelta de la pelota cada 10 bombeos, se ordenan en una tabla y se comparan: la masa aumenta al entrar aire.</td><td>Se registra cuánto sube el agua en cada caso y se compara: la corona hace subir más el agua.</td></tr>
         <tr><th>Conclusión</th><td>El aire tiene masa y ocupa lugar: es materia.</td><td>La corona desplazó más agua: no era de oro puro.</td></tr>
       </tbody>
     </table></div>
@@ -614,7 +616,7 @@ quiz($("#act1"), [
   { q: "¿Cuál es la unidad de volumen en el SIMELA?", o: ["El metro cúbico (m³)", "El kilogramo (kg)", "El metro (m)", "El gramo (g)"], ok: 0, e: "El volumen se mide en m³; también se usan dm³ y cm³." },
   { q: "¿Cuál es la diferencia entre volumen y capacidad?", o: ["Son exactamente lo mismo", "El volumen es el lugar que ocupa un cuerpo; la capacidad, lo que puede contener un recipiente", "La capacidad se mide en kilogramos", "El volumen solo existe en los líquidos"], ok: 1, e: "No son lo mismo, pero sus unidades son equivalentes (1 dm³ = 1 L; 1 cm³ = 1 mL). Por eso en el curso los usamos como sinónimos." },
   { q: "¿A cuántos mililitros equivalen 250 cm³?", o: ["25 mL", "250 mL", "2 500 mL", "0,25 mL"], ok: 1, e: "1 cm³ = 1 mL, así que 250 cm³ = 250 mL." },
-  { q: "¿Cuál es el orden correcto de los pasos del método científico?", o: ["Hipótesis, pregunta, registro, experimentación, conclusión", "Pregunta, hipótesis, experimentación, registro, conclusión", "Experimentación, pregunta, hipótesis, conclusión, registro", "Pregunta, experimentación, hipótesis, conclusión, registro"], ok: 1, e: "Pregunta, hipótesis, experimentación, registro y análisis de resultados, conclusión." },
+  { q: "¿Cuál es el orden correcto de los pasos del método científico?", o: ["Hipótesis, pregunta, resultados, experimentación, conclusión", "Pregunta, hipótesis, experimentación, resultados, conclusión", "Experimentación, pregunta, hipótesis, conclusión, resultados", "Pregunta, experimentación, hipótesis, conclusión, resultados"], ok: 1, e: "Pregunta, hipótesis, experimentación, resultados (registrar, ordenar y analizar los datos) y conclusión." },
   { q: "«Si el aire es materia, entonces la pelota inflada tendrá más masa que la misma pelota desinflada.» Esto es…", o: ["Una observación", "Un dato", "Una hipótesis", "Una conclusión"], ok: 2, e: "Es una posible respuesta a la pregunta, que se puede poner a prueba." },
   { q: "¿Cuándo se escribe la hipótesis?", o: ["Después del experimento, para que coincida", "Antes de experimentar", "En la bibliografía", "Nunca, la escribe la docente"], ok: 1, e: "Antes de experimentar. Si resulta incorrecta, no se cambia: se rechaza." },
   { q: "En la Luna, un astronauta…", o: ["Tiene menos masa", "Tiene la misma masa, pero pesa menos", "Pesa lo mismo", "No tiene masa"], ok: 1, e: "La masa no cambia; el peso depende de la atracción, que en la Luna es unas seis veces menor." }
@@ -652,7 +654,7 @@ quiz($("#act4"), [
 quiz($("#act5"), [
   { q: "En el caso de Arquímedes, «¿La corona del rey es de oro puro?» es…", o: ["La pregunta o problema", "La hipótesis", "La conclusión", "Un material"], ok: 0, e: "Es la duda que hay que investigar: el problema." },
   { q: "¿Por qué Arquímedes compara la corona con una barra de oro de la misma masa?", o: ["Porque le sobraba oro", "Para que la única diferencia sea el material y la comparación sea justa", "Para que el agua se enfríe", "No importa la masa"], ok: 1, e: "Igual que con la pelota: se controlan las variables para que solo cambie lo que se quiere estudiar." },
-  { q: "«La corona hizo subir el agua más que la barra de oro.» Esto es…", o: ["Una hipótesis", "Una observación (registro)", "Un problema", "Una bibliografía"], ok: 1, e: "Es lo que se observó y se registró." },
+  { q: "«La corona hizo subir el agua más que la barra de oro.» Esto es…", o: ["Una hipótesis", "Un dato registrado", "Un problema", "Una bibliografía"], ok: 1, e: "Es lo que se observó y se registró." },
   { q: "¿Cuál de estas frases es una hipótesis que se puede poner a prueba?", o: ["Las plantas son hermosas", "Si una planta no recibe luz, entonces crecerá menos que una que sí la recibe", "Me gustan las plantas", "Las plantas existen desde hace mucho"], ok: 1, e: "Responde a una pregunta y se puede comprobar con un experimento." },
   { q: "Un experimento muestra que la hipótesis era incorrecta. ¿Qué se hace?", o: ["Se borra la hipótesis y se escribe otra que coincida", "Se rechaza la hipótesis y se informa; puede llevar a una pregunta nueva", "Se cambian los datos", "Se abandona la investigación"], ok: 1, e: "Una hipótesis rechazada también enseña. Los datos nunca se cambian." },
   { q: "¿Para qué se comunican los resultados de una investigación?", o: ["Para que otros puedan repetirla, comprobarla o discutirla", "Para tener una nota", "Para que nadie la copie", "No hace falta comunicarlos"], ok: 0, e: "La ciencia es acumulativa y se discute: otros parten de lo que ya se investigó." }
@@ -677,7 +679,7 @@ quiz($("#repaso"), [
   { q: "¿Cuál de estos NO es materia?", o: ["El aire", "El vapor de agua", "El sonido", "El polvo"], ok: 2, e: "El sonido es energía: no tiene masa ni ocupa lugar." },
   { q: "En el TP N° 1, la pelota inflada tiene más masa que desinflada. ¿Qué indica?", o: ["Que el aire tiene masa", "Que la balanza está rota", "Que la pelota se estiró", "Que el aire no ocupa lugar"], ok: 0, e: "La masa que se agrega es la del aire que entró." },
   { q: "La hipótesis es…", o: ["El resultado del experimento", "Una posible respuesta al problema, que se pone a prueba", "La lista de materiales", "La bibliografía"], ok: 1, e: "Es una posible respuesta, que el experimento acepta o rechaza." },
-  { q: "¿Qué paso del método científico viene después de la experimentación?", o: ["Pregunta", "Hipótesis", "Registro y análisis de resultados", "Encabezado"], ok: 2, e: "Pregunta, hipótesis, experimentación, registro y conclusión." },
+  { q: "¿Qué paso del método científico viene después de la experimentación?", o: ["Pregunta", "Hipótesis", "Resultados: registrar, ordenar y analizar los datos", "Encabezado"], ok: 2, e: "Pregunta, hipótesis, experimentación, resultados y conclusión." },
   { q: "¿Qué norma NO corresponde al laboratorio?", o: ["Pelo atado", "Leer la etiqueta antes de usar una sustancia", "Probar las sustancias para reconocerlas", "Avisar si algo se rompe"], ok: 2, e: "Nunca se prueba una sustancia." },
   { q: "«Se usaron una pelota, un inflador y una balanza.» ¿En qué parte del informe va?", o: ["Resultados", "Materiales y métodos", "Conclusión", "Introducción"], ok: 1, e: "Materiales y métodos, en tiempo pasado." },
   { q: "En los resultados de un informe se escriben…", o: ["Solo los datos y las observaciones", "Las explicaciones", "Las opiniones", "La hipótesis"], ok: 0, e: "Solo datos; las explicaciones van en la conclusión." },
