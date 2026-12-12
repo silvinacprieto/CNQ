@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intensificación de aprendizajes y coloquios – Ciencias Naturales Química</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../clases/01-materia-medicion-densidad/simuladores/estilo.css">
+<style>
+.clases { display: grid; gap: 12px; }
+a.clase {
+  display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; text-decoration: none; color: var(--ink);
+}
+a.clase:hover, a.clase:focus-visible { border-color: var(--accent); outline: none; }
+.clase .n { font-family: var(--font-mono); font-size: 24px; color: var(--accent); text-align: center; }
+.clase .t { font-family: var(--font-display); font-size: 22px; font-weight: 700; display: block; }
+.clase .d { font-size: 16px; color: var(--muted); }
+.lista-control label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; font-size: 17px; }
+.lista-control input { width: 22px; height: 22px; flex: none; accent-color: var(--accent); margin-top: 2px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="kicker">CIENCIAS NATURALES – QUÍMICA · 1.ER AÑO</div>
+  <h1>Intensificación de aprendizajes y coloquios</h1>
+  <p class="lead">Lo que necesitas para preparar el coloquio: la carpeta con los trabajos prácticos y la práctica para recuperar la Evaluación N° 1.</p>
+</header>
+
+<nav class="secciones" aria-label="Partes">
+  <div class="fila">
+    <a href="../">← Todas las páginas</a>
+    <a href="#carpeta">La carpeta</a>
+    <a href="#evaluacion1">Evaluación N° 1</a>
+    <button type="button" id="tema">Tema oscuro</button>
+  </div>
+</nav>
+
+<main>
+<section class="bloque" id="carpeta">
+  <div class="titulo"><span class="num">1</span><h2>La carpeta para el coloquio</h2></div>
+  <p class="pregunta">Para el coloquio tienes que presentar una carpeta con los trabajos prácticos, completos, prolijos y escritos a mano.</p>
+  <div class="clases">
+    <a class="clase" href="tp1-el-aire-es-materia/">
+      <span class="n">TP 1</span>
+      <span><span class="t">¿El aire es materia? · Modelo resuelto</span><span class="d">El informe de la balanza de globos resuelto, parte por parte, con los esquemas, cómo presentarlo en la carpeta y preguntas que te pueden hacer en el coloquio.</span></span>
+    </a>
+  </div>
+  <div class="lista-control">
+    <label><input type="checkbox"> Cada trabajo práctico tiene título, encabezado y todas sus partes.</label>
+    <label><input type="checkbox"> Está todo escrito a mano, con letra clara, y revisé la ortografía.</label>
+    <label><input type="checkbox"> Los esquemas están hechos con regla y tienen los nombres de cada parte.</label>
+    <label><input type="checkbox"> Los trabajos están en orden y las hojas están numeradas.</label>
+  </div>
+  <p class="nota">La página no guarda las marcas.</p>
+</section>
+
+<section class="bloque" id="evaluacion1">
+  <div class="titulo"><span class="num">2</span><h2>Para recuperar la Evaluación N° 1: el método científico y la materia</h2></div>
+  <p class="pregunta">La evaluación se corrige por aprendizaje: para aprobar necesitas 7 o más en todos. Estas páginas tienen corrección inmediata y no guardan tus respuestas: al terminar, haz una captura de pantalla del resultado.</p>
+  <div class="clases">
+    <a class="clase" href="practica-evaluacion-1/">
+      <span class="n">P1</span>
+      <span><span class="t">Práctica: ¿El agua tiene masa?</span><span class="d">Un texto nuevo y 20 preguntas como las de la evaluación, con tu resultado por aprendizaje. Práctica extra: unir con flechas, completar palabras y calcular resultados a partir de los datos.</span></span>
+    </a>
+    <a class="clase" href="../evaluaciones/01-metodo-cientifico-autoevaluacion/">
+      <span class="n">AE1</span>
+      <span><span class="t">Autoevaluación N° 1: El método y la comunicación científica</span><span class="d">Las preguntas de la evaluación sobre el texto de BioCare, con corrección inmediata y resultado por aprendizaje.</span></span>
+    </a>
+    <a class="clase" href="../evaluaciones/01-metodo-cientifico-practica/">
+      <span class="n">E1</span>
+      <span><span class="t">El método científico: guía de estudio y práctica</span><span class="d">Repaso de materia, método científico e informe de laboratorio, con el caso de Arquímedes.</span></span>
+    </a>
+  </div>
+</section>
+</main>
+<footer>Ciencias Naturales – Química · 1.er año · Ing. Agr. Silvina C. Prieto</footer>
+<script>
+(() => {
+  const b = document.getElementById("tema"), raiz = document.documentElement;
+  let t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const ap = () => { raiz.dataset.theme = t; b.textContent = t === "dark" ? "Tema claro" : "Tema oscuro"; };
+  ap(); b.addEventListener("click", () => { t = t === "dark" ? "light" : "dark"; ap(); });
+})();
+</script>
+</body>
+</html>

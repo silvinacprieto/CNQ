@@ -67,3 +67,9 @@ Descarga el repositorio (*Code → Download ZIP*), descomprímelo y abre `index.
 ## Autora
 
 Ing. Agr. Silvina Carla Prieto
+
+## Intensificación de aprendizajes y coloquios
+
+- [Preparación del coloquio](coloquios/): la carpeta con los trabajos prácticos y la práctica para recuperar la Evaluación N° 1.
+- [TP N° 1 resuelto: ¿El aire es materia?](coloquios/tp1-el-aire-es-materia/): el informe de la balanza de globos, parte por parte.
+- [Práctica: ¿El agua tiene masa?](coloquios/practica-evaluacion-1/): texto nuevo y 20 preguntas como las de la Evaluación N° 1, con resultado por aprendizaje.

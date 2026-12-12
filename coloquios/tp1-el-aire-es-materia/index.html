@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TPN°1 – ¿El aire es materia? · Modelo resuelto para el coloquio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../clases/01-materia-medicion-densidad/simuladores/estilo.css">
+<style>
+.informe { background: #fffdf7; color: #1d2320; border: 1px solid var(--line); border-radius: 12px; padding: 28px 32px; display: grid; gap: 14px; font-size: 18px; line-height: 1.6; }
+.informe h2 { font-family: var(--font-display); font-size: 26px; margin: 0; text-align: center; }
+.informe h3 { font-family: var(--font-display); font-size: 20px; margin: 10px 0 0; border-bottom: 2px solid #c9c2ad; padding-bottom: 4px; }
+.informe h4 { margin: 4px 0 0; font-size: 18px; }
+.informe p, .informe ul, .informe ol { margin: 0; }
+.informe .encabezado { border: 1px solid #c9c2ad; border-radius: 8px; padding: 10px 14px; display: grid; gap: 2px; font-size: 16px; }
+.informe .completar { color: #7a6f55; font-style: italic; }
+.informe table { border-collapse: collapse; width: 100%; font-size: 16px; }
+.informe th, .informe td { border: 1px solid #b9b19a; padding: 6px 10px; text-align: left; vertical-align: top; }
+.informe th { background: #f1ecdd; }
+.esquemas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.esquemas figure { margin: 0; background: #fff; border: 1px solid #d9d3c1; border-radius: 10px; padding: 8px; }
+.esquemas svg { width: 100%; height: auto; display: block; }
+.esquemas figcaption { font-size: 14px; text-align: center; color: #4a5558; }
+.nota-alumno { border-left: 4px solid var(--warn); background: color-mix(in srgb, var(--warn) 10%, var(--surface)); padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: 16px; }
+.lista-control label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; font-size: 17px; }
+.lista-control input { width: 22px; height: 22px; flex: none; accent-color: var(--accent); margin-top: 2px; }
+@media print {
+  nav.secciones, .no-imprimir, footer { display: none !important; }
+  body { background: #fff; }
+  .informe { border: none; padding: 0; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="kicker">CIENCIAS NATURALES – QUÍMICA · 1.ER AÑO · INTENSIFICACIÓN Y COLOQUIOS</div>
+  <h1>TP N° 1: ¿El aire es materia? · Modelo resuelto</h1>
+  <p class="lead">Así tiene que quedar el informe del TP N° 1 en tu carpeta para el coloquio.</p>
+</header>
+
+<nav class="secciones" aria-label="Partes">
+  <div class="fila">
+    <a href="../">← Intensificación y coloquios</a>
+    <a href="#como">Cómo presentarlo</a>
+    <a href="#informe">El informe resuelto</a>
+    <a href="#control">Lista de control</a>
+    <button type="button" id="tema">Tema oscuro</button>
+  </div>
+</nav>
+
+<main>
+<section class="bloque" id="como">
+  <div class="titulo"><span class="num">1</span><h2>Cómo presentarlo en la carpeta</h2></div>
+  <ul>
+    <li>El informe va <strong>escrito a mano</strong>, completo, prolijo y legible, con la misma estructura que el modelo: título, encabezado y las cinco partes numeradas.</li>
+    <li>Escríbelo <strong>con tus palabras</strong>. El modelo muestra qué va en cada parte; no hace falta copiarlo palabra por palabra.</li>
+    <li>Los <strong>esquemas</strong> van dibujados con regla y con los nombres de cada parte.</li>
+    <li>Tu <strong>hipótesis</strong> es la que escribiste antes del experimento, aunque haya resultado incorrecta. No se cambia: en la conclusión se dice si fue correcta o incorrecta.</li>
+    <li>Si tu grupo pesó los globos en la balanza, agrega esos datos en la parte de resultados, con su unidad.</li>
+  </ul>
+  <p class="no-imprimir"><button type="button" class="boton" onclick="print()">Imprimir el modelo</button></p>
+</section>
+
+<section class="bloque" id="informe">
+  <div class="titulo"><span class="num">2</span><h2>El informe resuelto</h2></div>
+  <article class="informe">
+    <h2>TPN°1 – ¿El aire es materia?</h2>
+    <div class="encabezado">
+      <span><strong>Institución:</strong> Escuela Experimental PROA – Sede Marcos Juárez</span>
+      <span><strong>Asignatura:</strong> Ciencias Naturales Química</span>
+      <span><strong>Curso y fecha:</strong> <span class="completar">1.° año, división … · fecha del experimento</span></span>
+      <span><strong>Autores:</strong> <span class="completar">quien entrega el TP primero, y después sus compañeros de grupo</span></span>
+    </div>
+
+    <h3>1. Introducción</h3>
+    <h4>Marco teórico</h4>
+    <p>En ciencias se considera materia a todo aquello que tiene masa y ocupa un lugar en el espacio. Para que algo sea materia tiene que cumplir dos requisitos. El primero es tener <strong>masa</strong>, que es la cantidad de materia de un cuerpo; su unidad en el SI es el kilogramo (kg), y también se usa el gramo (g). El segundo es tener <strong>volumen</strong>, que es el lugar que ocupa un cuerpo en el espacio; su unidad en el SI es el metro cúbico (m³), y también se usa el centímetro cúbico (cm³).</p>
+    <p>Los sólidos y los líquidos se reconocen fácilmente como materia, porque se ven y se pueden tocar. El aire, en cambio, es invisible y no se puede sostener con las manos. Por eso nos preguntamos si cumple con los dos requisitos para ser materia.</p>
+    <h4>El problema</h4>
+    <p>¿El aire es materia? Es decir, ¿tiene masa y ocupa un lugar en el espacio?</p>
+    <h4>Objetivo</h4>
+    <p>Comprobar experimentalmente si el aire es materia, es decir, si tiene masa y ocupa un lugar en el espacio (volumen).</p>
+    <h4>Hipótesis</h4>
+    <p>Si el aire es materia, entonces un globo inflado tendrá más masa que un globo igual desinflado, y al pinchar uno de los dos globos la regla bajará del lado del globo que todavía tiene aire.</p>
+    <p class="nota-alumno no-imprimir">Tu hipótesis puede ser distinta. Escribe la que pensaste antes del experimento, con la forma «Si…, entonces…».</p>
+
+    <h3>2. Materiales y métodos</h3>
+    <h4>Materiales</h4>
+    <ul>
+      <li>2 globos idénticos (de la misma marca y el mismo tamaño).</li>
+      <li>1 regla de madera de 30 a 50 cm.</li>
+      <li>Hilo resistente.</li>
+      <li>Cinta adhesiva transparente.</li>
+      <li>1 alfiler.</li>
+      <li>Tijera.</li>
+      <li>Un soporte (silla, mesa o soporte universal).</li>
+    </ul>
+    <h4>Métodos</h4>
+    <p>Inflamos los dos globos hasta que tuvieron aproximadamente el mismo tamaño y les atamos el pico con un nudo. Cortamos dos cuadrados de cinta adhesiva del mismo tamaño y pegamos uno en cada globo, para que los dos tuvieran los mismos materiales. Cortamos dos trozos de hilo de la misma longitud, atamos uno al nudo de cada globo y los colgamos en los extremos de la regla, a la misma distancia del centro.</p>
+    <p>Después atamos un tercer hilo en el centro de la regla y la colgamos del soporte. Corrimos el hilo central de a poco hasta que la regla quedó horizontal. Así comprobamos que los dos globos tenían la misma masa al empezar.</p>
+    <p>Por último, pinchamos uno de los globos con el alfiler, en el centro del cuadrado de cinta, y observamos qué pasaba con la regla mientras el aire salía. Registramos las observaciones en la carpeta.</p>
+
+    <h3>3. Resultados</h3>
+    <h4>Observaciones</h4>
+    <table>
+      <thead><tr><th>Momento</th><th>Posición de la regla</th><th>Cómo estaban los globos</th></tr></thead>
+      <tbody>
+        <tr><td>Antes de pinchar</td><td>Horizontal, en equilibrio.</td><td>Los dos inflados, de tamaño parecido.</td></tr>
+        <tr><td>Mientras salía el aire</td><td>Empezó a inclinarse.</td><td>El globo pinchado se iba achicando.</td></tr>
+        <tr><td>Al terminar</td><td>Inclinada: bajó el lado del globo que seguía inflado.</td><td>Uno desinflado y otro inflado.</td></tr>
+      </tbody>
+    </table>
+    <div class="esquemas">
+      <figure>
+        <svg viewBox="0 0 260 175" role="img" aria-label="Antes de pinchar: la regla colgada de su centro queda horizontal, con un globo inflado en cada extremo">
+          <path d="M90 8 h80" stroke="#1d2320" stroke-width="5"/><path d="M130 8 v32" stroke="#1d2320" stroke-width="1.5"/>
+          <rect x="28" y="40" width="204" height="7" rx="2" fill="#c8a06a" stroke="#1d2320" stroke-width="1.5"/>
+          <path d="M40 47 v22 M220 47 v22" stroke="#1d2320" stroke-width="1.5"/>
+          <ellipse cx="40" cy="102" rx="25" ry="31" fill="#e0574f" stroke="#1d2320" stroke-width="1.5"/><path d="M36 71 l4 -3 l4 3" fill="#e0574f" stroke="#1d2320"/>
+          <ellipse cx="220" cy="102" rx="25" ry="31" fill="#e0574f" stroke="#1d2320" stroke-width="1.5"/><path d="M216 71 l4 -3 l4 3" fill="#e0574f" stroke="#1d2320"/>
+          <rect x="32" y="108" width="16" height="12" fill="#eef4f7" stroke="#6b7a80" stroke-width="1"/>
+          <rect x="212" y="108" width="16" height="12" fill="#eef4f7" stroke="#6b7a80" stroke-width="1"/>
+          <text x="130" y="62" text-anchor="middle" font-size="10" fill="#4a5558">hilo central</text>
+          <text x="72" y="118" font-size="9" fill="#4a5558">cinta</text>
+          <text x="176" y="12" font-size="9" fill="#4a5558">soporte</text>
+          <text x="130" y="168" text-anchor="middle" font-size="12" fill="#1d2320">regla horizontal</text>
+        </svg>
+        <figcaption>Antes de pinchar el globo</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 260 175" role="img" aria-label="Después de pinchar: la regla baja del lado del globo que sigue inflado">
+          <path d="M90 8 h80" stroke="#1d2320" stroke-width="5"/><path d="M130 8 v35" stroke="#1d2320" stroke-width="1.5"/>
+          <path d="M42 24.3 L218 61.7" stroke="#c8a06a" stroke-width="7" stroke-linecap="round"/><path d="M42 24.3 L218 61.7" stroke="#1d2320" stroke-width="1" fill="none"/>
+          <path d="M42 26 v26 M218 64 v22" stroke="#1d2320" stroke-width="1.5"/>
+          <path d="M36 54 q6 -4 12 0 q3 8 -2 16 q-4 4 -8 0 q-6 -8 -2 -16z" fill="#e0574f" stroke="#1d2320" stroke-width="1.5"/>
+          <ellipse cx="218" cy="118" rx="25" ry="31" fill="#e0574f" stroke="#1d2320" stroke-width="1.5"/><path d="M214 87 l4 -3 l4 3" fill="#e0574f" stroke="#1d2320"/>
+          <text x="62" y="92" font-size="10" fill="#4a5558">globo pinchado</text>
+          <text x="130" y="168" text-anchor="middle" font-size="12" fill="#1d2320">baja el lado del globo inflado</text>
+        </svg>
+        <figcaption>Después de pinchar el globo</figcaption>
+      </figure>
+    </div>
+    <h4>Datos</h4>
+    <p>En esta experiencia no usamos la balanza: la regla funcionó como una balanza de brazos iguales, y comparamos la masa de los dos globos por la posición de la regla.</p>
+    <p class="nota-alumno no-imprimir">Si tu grupo pesó los globos, agrega aquí una tabla con la masa del globo inflado y la del globo desinflado, cada una con su unidad (g).</p>
+
+    <h3>4. Conclusión</h3>
+    <p>El aire es materia. Cuando uno de los globos se desinfló, la regla bajó del lado del globo que todavía tenía aire: ese lado tenía más masa, y la diferencia era la masa del aire que se escapó. Además, el aire ocupaba un lugar dentro del globo: al salir, el globo se achicó. Como el aire tiene masa y ocupa un lugar en el espacio, cumple con los dos requisitos para ser materia. La hipótesis inicial era correcta.</p>
+    <p class="nota-alumno no-imprimir">Si tu hipótesis decía otra cosa, escribe aquí que era incorrecta y por qué: lo que se observó no coincidió con lo que esperabas.</p>
+
+    <h3>5. Bibliografía</h3>
+    <ul>
+      <li>Prieto, S. C. (2026). <em>TPN°01 – ¿El aire es materia?</em> [Teoría y consignas del trabajo práctico]. Escuela Experimental PROA – Sede Marcos Juárez.</li>
+      <li>Timberlake, K. C. <em>Química general, orgánica y biológica. Estructuras de la vida</em> (4.ª ed.). Pearson Educación.</li>
+    </ul>
+  </article>
+</section>
+
+<section class="bloque" id="control">
+  <div class="titulo"><span class="num">3</span><h2>Lista de control antes del coloquio</h2></div>
+  <p class="nota">Marca cada punto cuando lo revises en tu carpeta. La página no guarda las marcas.</p>
+  <div class="lista-control">
+    <label><input type="checkbox"> El título y el encabezado están completos: institución, asignatura, curso, fecha y autores.</label>
+    <label><input type="checkbox"> El marco teórico explica qué es la materia y nombra sus dos requisitos: masa y volumen.</label>
+    <label><input type="checkbox"> El problema está escrito como pregunta.</label>
+    <label><input type="checkbox"> El objetivo dice qué se quiere comprobar.</label>
+    <label><input type="checkbox"> La hipótesis tiene la forma «Si…, entonces…» y es la que escribí antes del experimento.</label>
+    <label><input type="checkbox"> Los materiales y métodos están escritos en tiempo pasado.</label>
+    <label><input type="checkbox"> Los resultados tienen solo lo que se observó, sin explicaciones, y los dos esquemas con sus nombres.</label>
+    <label><input type="checkbox"> La conclusión responde la pregunta, usa los resultados como evidencia y dice si la hipótesis fue correcta o incorrecta.</label>
+    <label><input type="checkbox"> Está la bibliografía.</label>
+    <label><input type="checkbox"> Todo está escrito a mano, prolijo y legible, y revisé la ortografía.</label>
+  </div>
+  <div class="idea">
+    <strong>Preguntas que te pueden hacer en el coloquio:</strong>
+    <ul style="margin:8px 0 0">
+      <li>¿Por qué los dos globos tenían que ser iguales y llevar la misma cinta?</li>
+      <li>¿Para qué dejaron la regla horizontal antes de pinchar el globo?</li>
+      <li>¿Qué es una observación y qué es una interpretación? Da un ejemplo de cada una con este experimento.</li>
+      <li>¿Qué muestra que el aire tiene masa? ¿Y que ocupa lugar?</li>
+      <li>¿Qué paso del método científico se podría haber hecho antes del experimento para saber la respuesta sin hacerlo?</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer>Ciencias Naturales – Química · 1.er año · Ing. Agr. Silvina C. Prieto</footer>
+<script>
+(() => {
+  const b = document.getElementById("tema"), raiz = document.documentElement;
+  let t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const ap = () => { raiz.dataset.theme = t; b.textContent = t === "dark" ? "Tema claro" : "Tema oscuro"; };
+  ap(); b.addEventListener("click", () => { t = t === "dark" ? "light" : "dark"; ap(); });
+})();
+</script>
+</body>
+</html>
