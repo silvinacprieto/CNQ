@@ -72,7 +72,7 @@ Ing. Agr. Silvina Carla Prieto
 
 En la portada hay un botón por evaluación. Cada página reúne los trabajos prácticos resueltos para la carpeta y la práctica para recuperarla.
 
-- [Evaluación N° 1: el método científico y la materia](coloquios/evaluacion-1/): [TP N° 1 resuelto](coloquios/tp1-el-aire-es-materia/), [práctica «¿El agua tiene masa?»](coloquios/practica-evaluacion-1/), autoevaluación y guía.
+- [Evaluación N° 1: el método científico y la materia](coloquios/evaluacion-1/): [TP N° 1 resuelto](coloquios/tp1-el-aire-es-materia/), [TP N° 2 resuelto](coloquios/tp2-metodo-cientifico/), [práctica «¿El agua tiene masa?»](coloquios/practica-evaluacion-1/), autoevaluación y guía.
 - [Evaluación N° 6: sustancias puras y mezclas](coloquios/evaluacion-6/): autoevaluación y preparación para el recuperatorio.
 
 Todas las autoevaluaciones muestran la consigna «De los errores se aprende…».

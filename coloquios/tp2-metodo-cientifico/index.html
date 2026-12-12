@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TPN°2 – Comprensión lectora: El método científico · Modelo resuelto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../clases/01-materia-medicion-densidad/simuladores/estilo.css">
+<style>
+.informe { background: #fffdf7; color: #1d2320; border: 1px solid var(--line); border-radius: 12px; padding: 28px 32px; display: grid; gap: 14px; font-size: 18px; line-height: 1.6; }
+.informe h2 { font-family: var(--font-display); font-size: 26px; margin: 0; text-align: center; }
+.informe h3 { font-family: var(--font-display); font-size: 20px; margin: 10px 0 0; border-bottom: 2px solid #c9c2ad; padding-bottom: 4px; }
+.informe h4 { margin: 4px 0 0; font-size: 18px; }
+.informe p, .informe ul, .informe ol { margin: 0; }
+.informe .encabezado { border: 1px solid #c9c2ad; border-radius: 8px; padding: 10px 14px; display: grid; gap: 2px; font-size: 16px; }
+.informe .completar { color: #7a6f55; font-style: italic; }
+.informe table { border-collapse: collapse; width: 100%; font-size: 16px; }
+.informe th, .informe td { border: 1px solid #b9b19a; padding: 6px 10px; text-align: left; vertical-align: top; }
+.informe th { background: #f1ecdd; }
+.x-esquemas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.x-esquemas figure { margin: 0; background: #fff; border: 1px solid #d9d3c1; border-radius: 10px; padding: 8px; }
+.x-esquemas svg { width: 100%; height: auto; display: block; }
+.x-esquemas figcaption { font-size: 14px; text-align: center; color: #4a5558; }
+.nota-alumno { border-left: 4px solid var(--warn); background: color-mix(in srgb, var(--warn) 10%, var(--surface)); padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: 16px; }
+.lista-control label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; font-size: 17px; }
+.lista-control input { width: 22px; height: 22px; flex: none; accent-color: var(--accent); margin-top: 2px; }
+@media print {
+  nav.secciones, .no-imprimir, footer { display: none !important; }
+  body { background: #fff; }
+  .informe { border: none; padding: 0; }
+}
+.resp { margin: 0; padding: 6px 12px; border-left: 4px solid #2f7d5b; background: #eef6f1; border-radius: 0 8px 8px 0; }
+.resp b { color: #1f5e43; }
+.por-que { font-size: 15px; color: #4a5558; margin: 2px 0 0 16px; }
+.consigna { font-weight: 600; margin-top: 6px !important; }
+details.texto > summary { cursor: pointer; font-weight: 600; }
+details.texto[open] > summary { margin-bottom: 8px; }
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="kicker">CIENCIAS NATURALES – QUÍMICA · 1.ER AÑO · INTENSIFICACIÓN Y COLOQUIOS</div>
+  <h1>TP N° 2: Comprensión lectora. El método científico · Modelo resuelto</h1>
+  <p class="lead">Así tiene que quedar el TP N° 2 en tu carpeta para el coloquio.</p>
+</header>
+<nav class="secciones" aria-label="Partes">
+  <div class="fila">
+    <a href="../evaluacion-1/">← Evaluación N° 1</a>
+    <a href="#como">Cómo presentarlo</a>
+    <a href="#tp">El TP resuelto</a>
+    <button type="button" id="tema">Tema oscuro</button>
+  </div>
+</nav>
+<main>
+<section class="bloque" id="como">
+  <div class="titulo"><span class="num">1</span><h2>Cómo presentarlo en la carpeta</h2></div>
+  <ul>
+    <li>Escribe a mano el número de cada consigna, la pregunta y la respuesta completa. No alcanza con poner la letra o la opción sola.</li>
+    <li>En la <strong>sección 2</strong> (redacción), escribe las definiciones <strong>con tus palabras</strong> y con <strong>tus propios ejemplos</strong> de biotecnología (plantas, alimentos o microorganismos). Las de este modelo muestran cómo tiene que quedar: no las copies tal cual. Recuerda que no se pueden usar globos ni aire.</li>
+    <li>En la <strong>sección 5</strong>, copia la definición del diccionario y anota de qué diccionario la sacaste.</li>
+    <li>Todo prolijo, legible y con la ortografía revisada.</li>
+  </ul>
+  <p class="no-imprimir"><button type="button" class="boton" onclick="print()">Imprimir el modelo</button></p>
+</section>
+
+<section class="bloque" id="tp">
+  <div class="titulo"><span class="num">2</span><h2>El TP resuelto</h2></div>
+  <article class="informe">
+    <h2>TPN°2 – Comprensión lectora: El método científico</h2>
+    <div class="encabezado">
+      <span><strong>Institución:</strong> Escuela Experimental PROA – Sede Marcos Juárez</span>
+      <span><strong>Asignatura:</strong> Ciencias Naturales Química</span>
+      <span><strong>Curso y fecha:</strong> <span class="completar">1.° año, división … · fecha</span></span>
+      <span><strong>Alumno/a:</strong> <span class="completar">apellido y nombre</span></span>
+    </div>
+
+    <h3>Sección 1. Lee el texto y responde</h3>
+    <details class="texto no-imprimir">
+      <summary>Ver el texto «El método científico: cómo descubrimos el mundo»</summary>
+      <p>La Química es una ciencia experimental que estudia la materia y sus transformaciones. Pero, ¿cómo sabemos lo que es verdaderamente cierto en Química? Para no depender de simples adivinanzas, los científicos utilizan el <strong>método científico</strong>, un protocolo lógico y ordenado de pasos diseñado para resolver problemas sobre el mundo que nos rodea.</p>
+      <p>Hace muchos siglos, los antiguos alquimistas trabajaban en secreto y a menudo se basaban en suposiciones. Sin embargo, al notar que algunos líquidos parecían «desaparecer» al calentarse, se enfrentaban a un misterio. En la ciencia, este es el verdadero punto de partida: el <strong>problema</strong>. Un problema surge de una observación o una duda, y siempre se formula como una pregunta clara que queremos investigar. Por ejemplo: «¿Qué pasa con la materia cuando cambia?» o «¿El aire invisible es materia?».</p>
+      <p>Frente a esta incógnita, el científico responde con una <strong>hipótesis</strong>. En la ciencia, una hipótesis es una respuesta, una afirmación firme y provisoria que intenta responder al problema. Un ejemplo de hipótesis sería: «El aire es materia». Esta afirmación es el corazón de la investigación, y el siguiente paso será ponerla a prueba. Así, para poder verificar si la hipótesis es cierta, el investigador deberá comprobar experimentalmente que el aire tiene masa y volumen.</p>
+      <p>Para comprobar si la hipótesis es verdadera o falsa, se diseña un <strong>experimento</strong>. Aquí es donde ocurre la verdadera observación científica. En el experimento se manipulan materiales bajo condiciones muy controladas (pueden ser equipos complejos, o elementos simples como globos y balanzas caseras). Durante este proceso se recolectan <strong>datos</strong>, que son las mediciones crudas, los números sueltos o las descripciones directas de lo que ocurrió en el momento.</p>
+      <p>Sin embargo, los datos crudos por sí solos a veces no nos dicen mucho. El científico debe organizarlos, procesarlos o hacer cálculos con ellos (por ejemplo, armando una tabla comparativa o un gráfico) para transformarlos en <strong>resultados</strong> claros.</p>
+      <p>Finalmente, la interpretación de esos resultados es lo que permite elaborar una <strong>conclusión</strong>: si los resultados apoyan la hipótesis, esta se confirma; si la contradicen, la hipótesis se rechaza o se modifica para seguir investigando.</p>
+      <p>El método científico no termina ahí. La regla de oro de la ciencia es la comunicación. Los científicos comparten sus conclusiones y experimentos en informes para que otros los lean y repitan los experimentos. Así, el conocimiento crece poco a poco. Hoy sabemos que el aire es materia porque muchos experimentos, como pesar globos vacíos y llenos, lo han demostrado.</p>
+    </details>
+    <p class="consigna">1.1 ¿Qué es el método científico?</p>
+    <p class="resp"><b>Respuesta:</b> Un conjunto de pasos para resolver problemas.</p>
+    <p class="por-que">El texto lo define como un protocolo lógico y ordenado de pasos para resolver problemas.</p>
+    <p class="consigna">1.2 ¿Cuál es el primer paso del método científico?</p>
+    <p class="resp"><b>Respuesta:</b> Plantear un problema.</p>
+    <p class="por-que">El texto dice que el problema es el verdadero punto de partida.</p>
+    <p class="consigna">1.3 ¿Qué es una hipótesis según el texto?</p>
+    <p class="resp"><b>Respuesta:</b> Una afirmación clara que se prueba.</p>
+    <p class="por-que">Es una afirmación firme y provisoria que intenta responder al problema y se pone a prueba.</p>
+    <p class="consigna">1.4 ¿Qué se hace con los datos en el método científico?</p>
+    <p class="resp"><b>Respuesta:</b> Se usan para sacar una conclusión.</p>
+    <p class="por-que">Los datos se organizan y se procesan para obtener resultados, y la interpretación de los resultados permite elaborar la conclusión.</p>
+    <p class="consigna">1.5 ¿Por qué sabemos que el aire es materia?</p>
+    <p class="resp"><b>Respuesta:</b> Porque los experimentos lo han demostrado.</p>
+    <p class="por-que">Por ejemplo, pesar globos vacíos y llenos.</p>
+    <p class="consigna">1.6 Los números o descripciones que se obtienen en un experimento se llaman:</p>
+    <p class="resp"><b>Respuesta:</b> Datos.</p>
+    <p class="consigna">1.7 Una afirmación que responde a un problema es una:</p>
+    <p class="resp"><b>Respuesta:</b> Hipótesis.</p>
+    <p class="consigna">1.8 Probar una hipótesis con materiales y pasos claros es un:</p>
+    <p class="resp"><b>Respuesta:</b> Experimento.</p>
+
+    <h3>Sección 2. Redacción</h3>
+    <p class="nota-alumno no-imprimir">Ejemplos de cómo tiene que quedar. Escribe los tuyos con tus palabras y con otros ejemplos de plantas, alimentos o microorganismos.</p>
+    <p class="consigna">2.1 Método científico</p>
+    <p class="resp">El método científico es una forma ordenada de trabajar, paso a paso, para responder preguntas sobre la naturaleza y comprobar las respuestas con experimentos; por ejemplo, sirve para averiguar qué abono hace crecer mejor las plantas de lechuga de la huerta.</p>
+    <p class="consigna">2.2 Problema</p>
+    <p class="resp">El problema es la pregunta clara que surge de una observación o de una duda y que queremos investigar; por ejemplo: «¿La levadura hace crecer la masa del pan más rápido en un lugar tibio que en uno frío?».</p>
+    <p class="consigna">2.3 Hipótesis</p>
+    <p class="resp">La hipótesis es una afirmación provisoria que intenta responder al problema y que se puede poner a prueba; por ejemplo: «La levadura hace crecer la masa del pan más rápido en un lugar tibio que en uno frío».</p>
+    <p class="consigna">2.4 Experimento</p>
+    <p class="resp">El experimento es la prueba que se diseña, con materiales y pasos controlados, para comprobar si la hipótesis es verdadera o falsa; por ejemplo, preparar dos masas iguales con la misma cantidad de levadura y dejar una en un lugar tibio y la otra en la heladera durante una hora.</p>
+    <p class="consigna">2.5 Datos</p>
+    <p class="resp">Los datos son las mediciones y las observaciones que se anotan durante el experimento, tal como salen; por ejemplo, la altura de cada masa de pan medida con una regla cada 15 minutos.</p>
+    <p class="consigna">2.6 Resultados</p>
+    <p class="resp">Los resultados se obtienen al ordenar y analizar los datos, por ejemplo en una tabla o un gráfico; por ejemplo, un gráfico que muestra que la masa del lugar tibio creció mucho más que la de la heladera.</p>
+    <p class="consigna">2.7 Conclusión</p>
+    <p class="resp">La conclusión es la interpretación de los resultados, donde se dice si la hipótesis se confirma o se rechaza; por ejemplo: «La hipótesis se confirma: la levadura hace crecer la masa del pan más rápido en un lugar tibio».</p>
+
+    <h3>Sección 3. Análisis del informe</h3>
+    <p class="consigna">3.1 Un científico descubre la cura para una enfermedad de las plantas de tomate, pero en su informe olvida escribir la sección de <em>Materiales y Métodos</em>. ¿Por qué esto es un problema gravísimo para la ciencia?</p>
+    <p class="resp"><b>Respuesta:</b> Porque ningún otro científico en el mundo podrá repetir el experimento en su propio laboratorio para comprobar si la cura es real.</p>
+    <p class="por-que">En materiales y métodos se cuenta qué se usó y cómo se hizo, para que otros puedan repetirlo.</p>
+    <p class="consigna">3.2 Si estás pesando un globo y anotas «el globo inflado tiene una masa de 3 gramos», ¿en qué sección exacta del informe debes escribir ese dato y por qué?</p>
+    <p class="resp"><b>Respuesta:</b> En los Resultados, porque es un dato objetivo y crudo, sin dar explicaciones ni opiniones.</p>
+    <p class="consigna">3.3 ¿Por qué sería tramposo o científicamente incorrecto escribir la hipótesis al final de todo el trabajo?</p>
+    <p class="resp"><b>Respuesta:</b> Porque la hipótesis es una predicción previa; si la escribes al final, ya conoces los resultados y no estás comprobando nada, solo estás copiando lo que pasó.</p>
+
+    <h3>Sección 4. El método en la historia de Arquímedes</h3>
+    <p class="nota-alumno no-imprimir">La historia de Arquímedes está en <a href="../../evaluaciones/01-metodo-cientifico-practica/#parte4">la guía de estudio del método científico, parte 4</a>.</p>
+    <p class="consigna">4.1 ¿Cuál era el PROBLEMA o la incógnita exacta que Arquímedes debía investigar para el rey Hierón II?</p>
+    <p class="resp"><b>Respuesta:</b> ¿Cómo demostrar si la corona era de oro puro sin tener que fundirla?</p>
+    <p class="consigna">4.2 ¿Cuál fue la hipótesis de Arquímedes sobre el volumen de la corona?</p>
+    <p class="resp"><b>Respuesta:</b> Una corona con plata mezclada tiene mayor volumen que un lingote de oro puro de la misma masa.</p>
+    <p class="consigna">4.3 En el experimento de los recipientes de agua, ¿cuál fue el resultado que observó Arquímedes?</p>
+    <p class="resp"><b>Respuesta:</b> La corona derramó mucha más agua fuera del recipiente que el lingote de oro puro.</p>
+    <p class="consigna">4.4 Basándose exclusivamente en el dato del agua derramada, ¿cuál fue la conclusión final o la interpretación que hizo Arquímedes?</p>
+    <p class="resp"><b>Respuesta:</b> Como la corona desplazó más agua, ocupaba mayor volumen, demostrando científicamente que estaba mezclada con plata.</p>
+
+    <h3>Sección 5. Ampliación de vocabulario</h3>
+    <p>Definiciones de la Real Academia Española: <em>Diccionario de la lengua española</em> (dle.rae.es) y, para «incógnita», <em>Diccionario del estudiante</em> (rae.es).</p>
+    <p class="consigna">5.1 Orfebre</p>
+    <p class="resp">Persona que labra objetos artísticos de oro, plata y otros metales preciosos, o aleaciones de ellos.</p>
+    <p class="consigna">5.2 Alquimista</p>
+    <p class="resp">Persona que practicaba la alquimia.</p>
+    <p class="consigna">5.3 Provisorio</p>
+    <p class="resp">Provisional: que se hace, se halla o se tiene temporalmente.</p>
+    <p class="consigna">5.4 Incógnita</p>
+    <p class="resp">Cosa desconocida que se quiere descubrir. (En matemática: cantidad desconocida que es preciso determinar en una ecuación o en un problema para resolverlos.)</p>
+    <p class="consigna">5.5 Riguroso</p>
+    <p class="resp">Exacto, preciso, minucioso.</p>
+
+  </article>
+</section>
+</main>
+<footer>Ciencias Naturales – Química · 1.er año · Ing. Agr. Silvina C. Prieto</footer>
+<script>
+(() => {
+  const b = document.getElementById("tema"), raiz = document.documentElement;
+  let t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const ap = () => { raiz.dataset.theme = t; b.textContent = t === "dark" ? "Tema claro" : "Tema oscuro"; };
+  ap(); b.addEventListener("click", () => { t = t === "dark" ? "light" : "dark"; ap(); });
+})();
+</script>
+</body>
+</html>
