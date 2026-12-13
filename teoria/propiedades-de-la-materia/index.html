@@ -32,6 +32,8 @@
 .cajas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 700px) { .cajas { grid-template-columns: 1fr; } }
 .caja-part { display: grid; gap: 10px; }
+.barra-masa { grid-column: 1 / -1; height: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+.barra-masa span { display: block; height: 100%; background: var(--accent); }
 .caja-part .dibujo svg { max-width: 260px; margin: 0 auto; }
 .tarjetas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 760px) { .tarjetas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -375,7 +377,7 @@
     </div>
   </div>
   <p class="idea" id="partComparacion"></p>
-  <p class="nota">La masa de cada partícula se indica comparada con la de un átomo de hidrógeno, que vale 1. El tono más oscuro indica partículas con más masa. El dibujo es plano y simplificado: en un sólido real las partículas están ordenadas en tres dimensiones.</p>
+  <p class="nota">El número dentro de cada partícula es su masa, comparada con la de un átomo de hidrógeno (que vale 1). La masa de toda la caja se obtiene multiplicando cuántas partículas hay por la masa de cada una; la barra la muestra: la caja con la barra más larga es la del material más denso. El dibujo es plano y simplificado: en un material real las partículas están en tres dimensiones.</p>
   <p class="nota">El agua es una excepción interesante: en el hielo las partículas quedan ordenadas dejando más espacio vacío que en el agua líquida. Por eso el hielo es menos denso que el agua y flota.</p>
   <p class="simul">Para saber más, en los libros abiertos de OpenStax (en español): <a href="https://openstax.org/books/qu%C3%ADmica-2ed/pages/1-4-mediciones" target="_blank" rel="noopener">Química 2ed, sección 1.4 «Mediciones»</a>; <a href="https://openstax.org/books/qu%C3%ADmica-2ed/pages/9-5-la-teoria-cinetico-molecular" target="_blank" rel="noopener">Química 2ed, sección 9.5 «La teoría cinético-molecular»</a>; <a href="https://openstax.org/books/qu%C3%ADmica-2ed/pages/1-6-tratamiento-matematico-de-los-resultados-de-las-mediciones" target="_blank" rel="noopener">Química 2ed, sección 1.6 «Tratamiento matemático de los resultados de las mediciones»</a>.</p>
 </section>
@@ -594,35 +596,47 @@ const PART = {
 let partA = "agua", partB = "plomo";
 grupoChips($("#chipsPartA"), Object.entries(PART).map(([k, p]) => ({ texto: p.nombre, valor: k })), partA, v => { partA = v; dibujarParticulas(); });
 grupoChips($("#chipsPartB"), Object.entries(PART).map(([k, p]) => ({ texto: p.nombre, valor: k })), partB, v => { partB = v; dibujarParticulas(); });
+// Cantidad de partículas dibujadas en la caja: proporcional a las partículas por cm³ (6 por cada 10²²).
+const enCaja = k => PART[k].estado === "gas" ? 1 : Math.round(PART[k].n * 6);
+const MAX_TOTAL = Math.max(...Object.keys(PART).map(k => enCaja(k) * PART[k].mp));
 function cajaParticulas(k) {
-  const p = PART[k], L = 260, x0 = 20, y0 = 20;
-  const porFila = p.estado === "gas" ? 6 : Math.round(6 * Math.cbrt(p.n / 3.34));
-  const celda = L / porFila;
+  const p = PART[k], L = 260, x0 = 20, y0 = 20, N = enCaja(k);
+  const cols = Math.max(1, Math.ceil(Math.sqrt(N))), filas = Math.max(1, Math.ceil(N / cols));
+  const cw = L / cols, ch = L / filas;
   const oscuro = Math.min(1, Math.log(p.mp) / Math.log(210));
-  const tono = `hsl(210, 35%, ${78 - 55 * oscuro}%)`;
+  const tono = `hsl(210, 35%, ${78 - 50 * oscuro}%)`;
+  const letra = oscuro > 0.6 ? "#fff" : "#1d2320";
   let s = `<rect x="${x0}" y="${y0}" width="${L}" height="${L}" fill="#fafaf7" stroke="#1d2320" stroke-width="2.5"/>`;
+  const r = 13, fs = 11;
+  const part = (cx, cy) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${tono}" stroke="#1d2320" stroke-width=".8"/><text x="${cx}" y="${cy + fs * 0.35}" text-anchor="middle" font-size="${fs}" fill="${letra}" font-family="IBM Plex Sans, sans-serif">${p.mp}</text>`;
   if (p.estado === "gas") {
-    s += `<circle cx="${x0 + L * 0.62}" cy="${y0 + L * 0.35}" r="${celda * 0.42}" fill="${tono}" stroke="#1d2320"/>`;
+    s += part(x0 + L * 0.62, y0 + L * 0.35);
   } else {
-    let semilla = 7;
+    let semilla = 7, n = 0;
     const azar = () => { semilla = (semilla * 9301 + 49297) % 233280; return semilla / 233280; };
-    for (let i = 0; i < porFila; i++) for (let j = 0; j < porFila; j++) {
-      let cx = x0 + celda * (j + 0.5), cy = y0 + celda * (i + 0.5), r = celda * 0.47;
-      if (p.estado === "líquido") { cx += (azar() - 0.5) * celda * 0.35; cy += (azar() - 0.5) * celda * 0.35; r = celda * 0.4; }
-      s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${tono}" stroke="#1d2320" stroke-width=".8"/>`;
+    for (let i = 0; i < filas && n < N; i++) {
+      const enFila = Math.min(cols, N - n), cwFila = L / enFila;
+      for (let j = 0; j < enFila; j++, n++) {
+      let cx = x0 + cwFila * (j + 0.5), cy = y0 + ch * (i + 0.5);
+      if (p.estado === "líquido") { cx += (azar() - 0.5) * Math.min(cw, ch) * 0.3; cy += (azar() - 0.5) * Math.min(cw, ch) * 0.3; }
+      s += part(cx, cy);
+      }
     }
   }
-  return { svg: s, porFila };
+  return { svg: s, N };
 }
 function dibujarParticulas() {
   [["A", partA], ["B", partB]].forEach(([lado, k]) => {
-    const p = PART[k], { svg, porFila } = cajaParticulas(k);
+    const p = PART[k], { svg, N } = cajaParticulas(k);
     $(`#svgPart${lado}`).innerHTML = svg;
-    const d = MATERIALES[k].d; // valor de la tabla; n · mp / 60,2 da casi lo mismo
+    const total = N * p.mp;
+    const d = MATERIALES[k].d;
     $(`#datosPart${lado}`).innerHTML =
-      `<div class="lectura"><div class="k">Partículas por cm³</div><div class="v">${p.estado === "gas" ? "muy pocas" : fmtLibre(p.n, 2) + " × 10²²"}</div></div>
-       <div class="lectura"><div class="k">Masa de cada partícula</div><div class="v">${p.mp}</div></div>
-       <div class="lectura destacada"><div class="k">Densidad (d)</div><div class="v">${d < 0.01 ? fmtLibre(d, 4) : fmt(d, 2)} g/cm³</div></div>`;
+      `<div class="lectura"><div class="k">Partículas en la caja</div><div class="v">${p.estado === "gas" ? "muy pocas" : N}</div></div>
+       <div class="lectura"><div class="k">Masa de cada una</div><div class="v">${p.mp}</div></div>
+       <div class="lectura destacada"><div class="k">Masa de toda la caja</div><div class="v">${p.estado === "gas" ? "casi nada" : N + " · " + p.mp + " = " + total}</div></div>
+       <div class="barra-masa" title="Masa de toda la caja"><span style="width:${Math.max(0.5, 100 * total / MAX_TOTAL)}%"></span></div>
+       <div class="nota" style="grid-column:1/-1">Densidad real: ${d < 0.01 ? fmtLibre(d, 4) : fmt(d, 2)} g/cm³</div>`;
   });
   const a = PART[partA], b = PART[partB];
   let txt = "";
