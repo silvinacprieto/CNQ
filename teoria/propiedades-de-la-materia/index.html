@@ -46,7 +46,8 @@
 .caja-part .dibujo svg { max-width: 260px; margin: 0 auto; }
 .tarjetas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 760px) { .tarjetas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.tarjeta .pregunta-t { font-size: 13px; color: var(--muted); margin: 0; }
+#tarjetasProp2 .nombre { font-family: var(--font-mono); font-size: 22px; }
+.tarjeta .pregunta-t { font-size: 14px; color: var(--muted); margin: 0; }
 .magnitud { display: flex; gap: 6px; justify-content: center; margin: 6px 0; }
 .magnitud > div { display: grid; justify-items: center; gap: 4px; border: 2px dashed var(--accent); border-radius: 12px; padding: 8px 16px; }
 .mg-n { font-family: var(--font-mono); font-size: 40px; font-weight: 600; }
@@ -456,7 +457,8 @@ function armarTarjetas(contenedor, items, preguntas) {
     t.className = "tarjeta";
     t.innerHTML = `<div class="nombre">${it.n}</div>`;
     preguntas.forEach((pr, q) => {
-      if (pr.titulo) { const p = document.createElement("p"); p.className = "pregunta-t"; p.textContent = pr.titulo; t.appendChild(p); }
+      const tit = (q === 0 && it.t) ? it.t : pr.titulo;
+      if (tit) { const p = document.createElement("p"); p.className = "pregunta-t"; p.textContent = tit; t.appendChild(p); }
       const caja = document.createElement("div");
       caja.className = "opciones"; caja.dataset.q = q; caja.dataset.correcta = it.r[q];
       pr.opciones.forEach(op => {
@@ -672,16 +674,16 @@ simVol(); simMasa();
 
 /* Directa o inversamente proporcional: leer la ecuación */
 const ITEMS_PROP2 = [
-  { n: "d = m / V: la densidad y la masa", r: ["dir"], p: "m está en el numerador: si la masa aumenta, la densidad aumenta." },
-  { n: "d = m / V: la densidad y el volumen", r: ["inv"], p: "V está en el denominador: si el volumen aumenta, la densidad disminuye." },
-  { n: "m = d · V: la masa y el volumen", r: ["dir"], p: "V está multiplicando: con la misma densidad, más volumen es más masa." },
-  { n: "V = m / d: el volumen y la densidad", r: ["inv"], p: "d está dividiendo: con la misma masa, un material más denso ocupa menos volumen." },
-  { n: "P = m · g: el peso y la masa", r: ["dir"], p: "m está multiplicando: más masa, más peso." },
-  { n: "A = b · h: el área del rectángulo y la base", r: ["dir"], p: "b está multiplicando: si la base se duplica, el área se duplica." },
-  { n: "V = m / d: el volumen y la masa", r: ["dir"], p: "m está en el numerador: con la misma densidad, más masa ocupa más volumen." },
-  { n: "h = A / b: la altura del rectángulo y la base", r: ["inv"], p: "b está dividiendo: con la misma área, si la base es más larga, la altura es más corta." }
+  { n: "d = m / V", t: "La densidad y la masa son:", r: ["dir"], p: "m está en el numerador: si la masa aumenta, la densidad aumenta." },
+  { n: "d = m / V", t: "La densidad y el volumen son:", r: ["inv"], p: "V está en el denominador: si el volumen aumenta, la densidad disminuye." },
+  { n: "m = d · V", t: "La masa y el volumen son:", r: ["dir"], p: "V está multiplicando: con la misma densidad, más volumen es más masa." },
+  { n: "V = m / d", t: "El volumen y la densidad son:", r: ["inv"], p: "d está dividiendo: con la misma masa, un material más denso ocupa menos volumen." },
+  { n: "P = m · g", t: "El peso y la masa son:", r: ["dir"], p: "m está multiplicando: más masa, más peso." },
+  { n: "A = b · h", t: "El área del rectángulo y la base son:", r: ["dir"], p: "b está multiplicando: si la base se duplica, el área se duplica." },
+  { n: "V = m / d", t: "El volumen y la masa son:", r: ["dir"], p: "m está en el numerador: con la misma densidad, más masa ocupa más volumen." },
+  { n: "h = A / b", t: "La altura del rectángulo y la base son:", r: ["inv"], p: "b está dividiendo: con la misma área, si la base es más larga, la altura es más corta." }
 ];
-const PREG_PROP2 = [{ titulo: "El resultado es…", opciones: [{ texto: "Directamente proporcional", valor: "dir" }, { texto: "Inversamente proporcional", valor: "inv" }] }];
+const PREG_PROP2 = [{ titulo: "", opciones: [{ texto: "Directamente proporcionales", valor: "dir" }, { texto: "Inversamente proporcionales", valor: "inv" }] }];
 armarTarjetas($("#tarjetasProp2"), ITEMS_PROP2, PREG_PROP2);
 $("#corregirProp2").addEventListener("click", () => corregir($("#tarjetasProp2"), $("#puntajeProp2")));
 $("#reiniciarProp2").addEventListener("click", () => { armarTarjetas($("#tarjetasProp2"), ITEMS_PROP2, PREG_PROP2); $("#puntajeProp2").textContent = ""; });
