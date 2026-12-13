@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herramientas: resolver problemas, despeje, conversión de unidades y geometría · Evaluación N° 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../clases/01-materia-medicion-densidad/simuladores/estilo.css">
+<style>
+.teoria { display: grid; gap: 12px; font-size: 18px; line-height: 1.6; }
+.teoria p, .teoria ul, .teoria ol { margin: 0; }
+.teoria h3 { font-family: var(--font-display); font-size: 21px; margin: 10px 0 0; }
+.definicion { border-left: 6px solid var(--accent); background: var(--bg); padding: 12px 16px; border-radius: 0 10px 10px 0; font-size: 19px; font-weight: 600; }
+.recuadro { border: 1px solid var(--line); background: var(--bg); border-radius: 12px; padding: 12px 16px; }
+.recuadro.atencion { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 10%, var(--surface)); }
+.tabla { border-collapse: collapse; width: 100%; font-size: 16px; }
+.tabla th, .tabla td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+.tabla th { background: var(--bg); }
+.pasos { display: grid; gap: 8px; counter-reset: paso; padding: 0; list-style: none; }
+.pasos li { counter-increment: paso; display: grid; grid-template-columns: 44px 1fr; gap: 10px; align-items: start; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+.pasos li::before { content: counter(paso); font-family: var(--font-mono); font-size: 22px; color: var(--accent); text-align: center; }
+.pasos li b { display: block; font-size: 19px; }
+.ejemplo { font-size: 16px; color: var(--muted); display: block; margin-top: 2px; }
+.cuadro-saltos { display: flex; flex-wrap: wrap; gap: 4px; font-family: var(--font-mono); font-size: 15px; }
+.cuadro-saltos span { border: 1px solid var(--line); background: var(--bg); border-radius: 6px; padding: 4px 8px; }
+.cuadro-saltos span.base { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.formula { font-family: var(--font-mono); font-size: 18px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; display: inline-block; }
+.simul { font-size: 16px; }
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.fig { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: grid; gap: 6px; }
+.fig svg { width: 100%; height: auto; max-height: 150px; }
+.fig figcaption { text-align: center; font-weight: 600; }
+.fig .f { font-family: var(--font-mono); font-size: 16px; text-align: center; }
+.mono { font-family: var(--font-mono); white-space: pre-line; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: 16px; line-height: 1.7; }
+.tipo { font-family: var(--font-mono); color: var(--accent); }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="kicker">CIENCIAS NATURALES – QUÍMICA · 1.ER AÑO · INTENSIFICACIÓN Y COLOQUIOS</div>
+  <h1>Herramientas para resolver problemas</h1>
+  <p class="lead">Los pasos para resolver problemas, el despeje de ecuaciones, la conversión de unidades y la geometría básica. Úsalas en los trabajos prácticos y en la evaluación.</p>
+</header>
+<nav class="secciones" aria-label="Partes">
+  <div class="fila">
+    <a href="../evaluacion-4/">← Evaluación N° 4</a>
+    <a href="#pasos">1 · Resolver problemas</a>
+    <a href="#despeje">2 · Despeje</a>
+    <a href="#conversion">3 · Conversión de unidades</a>
+    <a href="#geometria">4 · Geometría básica</a>
+    <a href="../teoria-evaluacion-4/">Teoría</a>
+    <button type="button" id="tema">Tema oscuro</button>
+  </div>
+</nav>
+<main>
+<section class="bloque teoria" id="pasos">
+  <div class="titulo"><span class="num">1</span><h2>Guía para resolver problemas</h2></div>
+  <ol class="pasos">
+    <li><span><b>Comprender el problema</b>¿Qué me pide? ¿En qué unidad tiene que estar la respuesta?</span></li>
+    <li><span><b>Identificar los datos</b>Escribe cada dato como <em>nombre = valor unidad</em>, marca lo que buscas con «?» y haz un <strong>esquema</strong> con los datos.</span></li>
+    <li><span><b>Elegir la estrategia y resolver</b>Escribe la ecuación. <strong>Despeja renglón por renglón</strong>, uno debajo del otro, hasta que la variable quede sola. <strong>Reemplaza los datos al final</strong>, con sus unidades, y calcula.</span></li>
+    <li><span><b>Comprobar la respuesta</b>¿La unidad corresponde a lo que busco? ¿El valor es razonable? Escribe la respuesta con una oración.</span></li>
+  </ol>
+  <h3>Un problema resuelto: el bulón</h3>
+  <p>Un bulón de hierro tiene una masa de 39,35 g. La densidad del hierro es 7,87 g/cm³. ¿Qué volumen tiene el bulón?</p>
+  <ol class="pasos">
+    <li><span><b>Comprender</b>Busco el volumen del bulón, en cm³.</span></li>
+    <li><span><b>Datos</b>m = 39,35 g · d = 7,87 g/cm³ · V = ?</span></li>
+    <li><span><b>Resolver</b><span class="mono" style="display:block">d = m / V
+d · V = m
+V = m / d
+V = 39,35 g / 7,87 g/cm³
+V = 5 cm³</span></span></li>
+    <li><span><b>Comprobar</b>g dividido g/cm³ da cm³: es un volumen. 7,87 g/cm³ · 5 cm³ = 39,35 g. <strong>El bulón tiene un volumen de 5 cm³.</strong></span></li>
+  </ol>
+  <p class="simul">Más problemas con números distintos cada vez: <a href="../../clases/01-materia-medicion-densidad/simuladores/e3.html">simuladores del encuentro 3</a>.</p>
+</section>
+
+<section class="bloque teoria" id="despeje">
+  <div class="titulo"><span class="num">2</span><h2>Despeje de ecuaciones</h2></div>
+  <p>Despejar una variable es dejarla sola de un lado del signo igual, para poder calcular su valor. Se siguen siete pasos: <span class="tipo">◆</span> son preguntas que respondes antes de seguir y <span class="tipo">▶</span> son acciones.</p>
+  <ol class="pasos">
+    <li><span><b><span class="tipo">▶</span> Escribe la ecuación.</b></span></li>
+    <li><span><b><span class="tipo">◆</span> ¿Qué variable quiero despejar?</b>Márcala con un círculo.</span></li>
+    <li><span><b><span class="tipo">◆</span> ¿Está sola o hay algo que la acompaña?</b>Si ya está sola, terminaste.</span></li>
+    <li><span><b><span class="tipo">◆</span> ¿Qué elemento tengo que mover y qué operación está realizando?</b></span></li>
+    <li><span><b><span class="tipo">◆</span> ¿Qué le pasa al elemento cuando cruza el igual?</b>Cambia a la operación contraria (tabla de abajo).</span></li>
+    <li><span><b><span class="tipo">▶</span> Escribe la ecuación en el renglón de abajo.</b>Primero, en su lugar, lo que no se mueve; después, el elemento trasladado con su nueva operación.</span></li>
+    <li><span><b><span class="tipo">◆</span> ¿La variable que necesito conocer quedó sola?</b>Si no, repite desde el paso 4.</span></li>
+  </ol>
+  <table class="tabla">
+    <thead><tr><th>Si está…</th><th>al cruzar el igual pasa…</th></tr></thead>
+    <tbody><tr><td>sumando</td><td>restando</td></tr><tr><td>restando</td><td>sumando</td></tr><tr><td>multiplicando</td><td>dividiendo</td></tr><tr><td>dividiendo</td><td>multiplicando</td></tr></tbody>
+  </table>
+  <h3>Ejemplos</h3>
+  <div class="figs">
+    <div class="mono"><strong>Despejar m de d = m / V</strong>
+d = m / V
+d · V = m
+m = d · V</div>
+    <div class="mono"><strong>Despejar V de d = m / V</strong>
+d = m / V
+d · V = m
+V = m / d</div>
+    <div class="mono"><strong>Despejar h de V = A<sub>b</sub> · h</strong>
+V = A<sub>b</sub> · h
+V / A<sub>b</sub> = h
+h = V / A<sub>b</sub></div>
+    <div class="mono"><strong>Despejar a de P = 2 · L + 2 · a</strong>
+P = 2 · L + 2 · a
+P − 2 · L = 2 · a
+(P − 2 · L) / 2 = a
+a = (P − 2 · L) / 2</div>
+  </div>
+  <p class="simul">Para despejar paso a paso: <a href="../../clases/01-materia-medicion-densidad/simuladores/e2.html#despeje">simulador de despeje</a>.</p>
+</section>
+
+<section class="bloque teoria" id="conversion">
+  <div class="titulo"><span class="num">3</span><h2>Conversión de unidades</h2></div>
+  <p>Para sumar o restar, las medidas tienen que ser de la <strong>misma magnitud</strong> y estar en la <strong>misma unidad</strong>: si no, primero se convierten. Para multiplicar o dividir se pueden usar magnitudes distintas, cuidando las unidades (cm · cm = cm²; g / cm³ = g/cm³).</p>
+  <h3>La tabla de saltos</h3>
+  <p>Ubica la unidad de partida y la de llegada, dibuja la flecha y cuenta los saltos. Hacia la derecha (unidad más chica) la coma corre a la derecha (se multiplica); hacia la izquierda (unidad más grande), corre a la izquierda (se divide).</p>
+  <table class="tabla">
+    <thead><tr><th>Magnitud</th><th>Tabla</th><th>La coma corre por salto</th></tr></thead>
+    <tbody>
+      <tr><td>Masa</td><td><div class="cuadro-saltos"><span class="">tn</span><span class="">q</span><span class="">mag</span><span class="">kg</span><span class="">hg</span><span class="">dag</span><span class="base">g</span><span class="">dg</span><span class="">cg</span><span class="">mg</span></div></td><td>1 lugar</td></tr>
+      <tr><td>Longitud</td><td><div class="cuadro-saltos"><span class="">km</span><span class="">hm</span><span class="">dam</span><span class="base">m</span><span class="">dm</span><span class="">cm</span><span class="">mm</span></div></td><td>1 lugar</td></tr>
+      <tr><td>Capacidad</td><td><div class="cuadro-saltos"><span class="">kL</span><span class="">hL</span><span class="">daL</span><span class="base">L</span><span class="">dL</span><span class="">cL</span><span class="">mL</span></div></td><td>1 lugar</td></tr>
+      <tr><td>Superficie</td><td><div class="cuadro-saltos"><span class="">km²</span><span class="">hm²</span><span class="">dam²</span><span class="base">m²</span><span class="">dm²</span><span class="">cm²</span><span class="">mm²</span></div></td><td>2 lugares</td></tr>
+      <tr><td>Volumen</td><td><div class="cuadro-saltos"><span class="">km³</span><span class="">hm³</span><span class="">dam³</span><span class="base">m³</span><span class="">dm³</span><span class="">cm³</span><span class="">mm³</span></div></td><td>3 lugares</td></tr>
+    </tbody>
+  </table>
+  <p>En superficie la coma corre 2 lugares porque 1 dm² es un cuadrado de 10 cm · 10 cm = 100 cm²; en volumen corre 3 porque 1 dm³ es un cubo de 10 cm · 10 cm · 10 cm = 1000 cm³.</p>
+  <h3>Cuadro de las unidades de masa</h3>
+  <table class="tabla">
+    <thead><tr><th>Unidad</th><th>Símbolo</th><th>Equivale a</th></tr></thead>
+    <tbody>
+      <tr><td>Tonelada</td><td>tn</td><td>1.000.000 g</td></tr><tr><td>Quintal</td><td>q</td><td>100.000 g</td></tr><tr><td>Miriagramo</td><td>mag</td><td>10.000 g</td></tr><tr><td>Kilogramo</td><td>kg</td><td>1.000 g</td></tr><tr><td>Hectogramo</td><td>hg</td><td>100 g</td></tr><tr><td>Decagramo</td><td>dag</td><td>10 g</td></tr><tr><td>Gramo</td><td>g</td><td>1 g</td></tr><tr><td>Decigramo</td><td>dg</td><td>0,1 g</td></tr><tr><td>Centigramo</td><td>cg</td><td>0,01 g</td></tr><tr><td>Miligramo</td><td>mg</td><td>0,001 g</td></tr>
+    </tbody>
+  </table>
+  <h3>Ejemplos</h3>
+  <div class="figs">
+    <div class="mono"><strong>2,7 mg a g</strong>
+mg → g: 3 saltos a la izquierda
+la coma corre 3 lugares
+2,7 mg = 0,0027 g</div>
+    <div class="mono"><strong>1,25 m a cm</strong>
+m → cm: 2 saltos a la derecha
+la coma corre 2 lugares
+1,25 m = 125 cm</div>
+    <div class="mono"><strong>1,5 m² a cm²</strong>
+m² → cm²: 2 saltos a la derecha
+la coma corre 2 · 2 = 4 lugares
+1,5 m² = 15 000 cm²</div>
+    <div class="mono"><strong>0,25 m³ a L</strong>
+m³ → dm³: 1 salto, la coma corre 3 lugares
+0,25 m³ = 250 dm³ = 250 L</div>
+  </div>
+  <p class="definicion">Equivalencias entre volumen y capacidad: 1 m³ = 1000 L · 1 dm³ = 1 L · 1 cm³ = 1 mL</p>
+  <h3>Unidades compuestas: factores de conversión</h3>
+  <p>Cuando la tabla no alcanza, se multiplica por fracciones que valen 1 y se tachan las unidades que se cancelan.</p>
+  <div class="mono">18 km/h = 18 km/h · 1000 m / 1 km · 1 h / 3600 s = 5 m/s</div>
+  <p class="simul">Para practicar: <a href="../../clases/01-materia-medicion-densidad/simuladores/e2.html">simulador de la tabla de saltos y de unidades compuestas</a>.</p>
+</section>
+
+<section class="bloque teoria" id="geometria">
+  <div class="titulo"><span class="num">4</span><h2>Geometría básica</h2></div>
+  <p>El <strong>perímetro</strong> es la longitud del contorno de una figura (se mide en m, cm…). El <strong>área</strong> es su superficie (m², cm²…). El <strong>volumen</strong> es el espacio que ocupa un cuerpo (m³, cm³…). Usamos π ≈ 3,14 (o 3,14159 si la consigna lo pide). Si te dan el diámetro, primero calcula el radio: r = D / 2.</p>
+  <h3>Figuras: perímetro y área</h3>
+  <div class="figs"><figure class="fig"><svg viewBox="0 0 200 150" role="img" aria-label="Cuadrado" style="color:var(--ink)"><rect x="50" y="20" width="100" height="100" fill="var(--bg)" stroke="currentColor" stroke-width="2"/><text x="100" y="138" text-anchor="middle" font-size="13" fill="currentColor" font-family="IBM Plex Sans, sans-serif">l</text><text x="158" y="74" font-size="13" fill="currentColor" font-family="IBM Plex Sans, sans-serif">l</text></svg><figcaption>Cuadrado</figcaption><div class="f">P = 4 · l<br>A = l²</div></figure><figure class="fig"><svg viewBox="0 0 200 150" role="img" aria-label="Rectángulo" style="color:var(--ink)"><rect x="25" y="35" width="150" height="75" fill="var(--bg)" stroke="currentColor" stroke-width="2"/><text x="100" y="128" text-anchor="middle" font-size="13" fill="currentColor" font-family="IBM Plex Sans, sans-serif">L</text><text x="182" y="76" font-size="13" fill="currentColor" font-family="IBM Plex Sans, sans-serif">a</text></svg><figcaption>Rectángulo</figcaption><div class="f">P = 2 · L + 2 · a<br>A = L · a</div></figure><figure class="fig"><svg viewBox="0 0 200 150" role="img" aria-label="Triángulo" style="color:var(--ink)"><polygon points="30,120 170,120 110,30" fill="var(--bg)" stroke="currentColor" stroke-width="2"/><line x1="110" y1="30" x2="110" y2="120" stroke="currentColor" stroke-dasharray="4 3"/><text x="100" y="138" text-anchor="middle" font-size="13" fill="currentColor" font-family="IBM Plex Sans, sans-serif">b</text><text x="115" y="84" font-size="13" fill="currentColor" font-family="IBM Plex Sans, sans-serif">h</text></svg><figcaption>Triángulo</figcaption><div class="f">P = suma de sus tres lados<br>A = b · h / 2</div></figure><figure class="fig"><svg viewBox="0 0 200 150" role="img" aria-label="Círculo" style="color:var(--ink)"><circle cx="100" cy="72" r="52" fill="var(--bg)" stroke="currentColor" stroke-width="2"/><line x1="48" y1="72" x2="152" y2="72" stroke="#e0574f" stroke-width="2"/><line x1="100" y1="72" x2="100" y2="20" stroke="#3d6fc7" stroke-width="2"/><text x="125" y="88" text-anchor="middle" font-size="13" fill="currentColor" font-family="IBM Plex Sans, sans-serif">D</text><text x="104" y="48" font-size="13" fill="currentColor" font-family="IBM Plex Sans, sans-serif">r</text></svg><figcaption>Círculo</figcaption><div class="f">P = π · D = 2 · π · r<br>A = π · r²</div></figure></div>
+  <h3>Cuerpos: volumen</h3>
+  <p>En los prismas y en el cilindro, el volumen es el área de la base por la altura:</p>
+  <p class="definicion" style="font-family:var(--font-mono)">V = A<sub>b</sub> · h</p>
+  <div class="figs"><figure class="fig"><svg viewBox="0 0 200 150" role="img" aria-label="Cubo" style="color:var(--ink)"><polygon points="45,55 115,55 115,125 45,125" fill="var(--bg)" stroke="currentColor" stroke-width="2"/><polygon points="45,55 75,30 145,30 115,55" fill="var(--surface)" stroke="currentColor" stroke-width="2"/><polygon points="115,55 145,30 145,100 115,125" fill="var(--surface)" stroke="currentColor" stroke-width="2"/><text x="80" y="140" text-anchor="middle" font-size="13" fill="currentColor" font-family="IBM Plex Sans, sans-serif">a</text></svg><figcaption>Cubo</figcaption><div class="f">A<sub>b</sub> = a²<br>V = a³</div></figure><figure class="fig"><svg viewBox="0 0 200 150" role="img" aria-label="Prisma rectangular (caja)" style="color:var(--ink)"><polygon points="25,60 125,60 125,125 25,125" fill="var(--bg)" stroke="currentColor" stroke-width="2"/><polygon points="25,60 60,30 160,30 125,60" fill="var(--surface)" stroke="currentColor" stroke-width="2"/><polygon points="125,60 160,30 160,95 125,125" fill="var(--surface)" stroke="currentColor" stroke-width="2"/><text x="75" y="140" text-anchor="middle" font-size="13" fill="currentColor" font-family="IBM Plex Sans, sans-serif">l</text><text x="150" y="122" font-size="13" fill="currentColor" font-family="IBM Plex Sans, sans-serif">a</text><text x="10" y="96" font-size="13" fill="currentColor" font-family="IBM Plex Sans, sans-serif">h</text></svg><figcaption>Prisma rectangular (caja)</figcaption><div class="f">A<sub>b</sub> = l · a<br>V = l · a · h</div></figure><figure class="fig"><svg viewBox="0 0 200 150" role="img" aria-label="Cilindro" style="color:var(--ink)"><ellipse cx="100" cy="30" rx="50" ry="14" fill="var(--surface)" stroke="currentColor" stroke-width="2"/><path d="M50 30 v90 a50 14 0 0 0 100 0 v-90" fill="var(--bg)" stroke="currentColor" stroke-width="2"/><line x1="100" y1="30" x2="150" y2="30" stroke="#3d6fc7" stroke-width="2"/><text x="122" y="24" font-size="13" fill="currentColor" font-family="IBM Plex Sans, sans-serif">r</text><text x="160" y="80" font-size="13" fill="currentColor" font-family="IBM Plex Sans, sans-serif">h</text></svg><figcaption>Cilindro</figcaption><div class="f">A<sub>b</sub> = π · r²<br>V = π · r² · h</div></figure></div>
+  <h3>Un ejemplo: la lata</h3>
+  <div class="mono">Una lata tiene D = 6,6 cm y h = 12 cm. ¿Cuál es su volumen?
+r = D / 2 = 6,6 cm / 2 = 3,3 cm
+A<sub>b</sub> = π · r² = 3,14 · (3,3 cm)² = 34,19 cm²
+V = A<sub>b</sub> · h = 34,19 cm² · 12 cm = 410,3 cm³ ≈ 410 mL</div>
+  <p class="simul">Para calcular con objetos del laboratorio: <a href="../../clases/01-materia-medicion-densidad/simuladores/e1.html">simuladores del encuentro 1</a> (perímetro, área y volumen, y volumen por desplazamiento).</p>
+</section>
+</main>
+<footer>Ciencias Naturales – Química · 1.er año · Ing. Agr. Silvina C. Prieto</footer>
+<script>
+(() => {
+  const b = document.getElementById("tema"), raiz = document.documentElement;
+  let t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const ap = () => { raiz.dataset.theme = t; b.textContent = t === "dark" ? "Tema claro" : "Tema oscuro"; };
+  ap(); b.addEventListener("click", () => { t = t === "dark" ? "light" : "dark"; ap(); });
+})();
+</script>
+</body>
+</html>
