@@ -217,7 +217,28 @@
   </div>
 
   <h3>Cambios físicos y cambios químicos</h3>
-  <p class="pregunta">En un cambio físico la sustancia sigue siendo la misma. En un cambio químico se forman sustancias nuevas. Las propiedades químicas se manifiestan justamente en los cambios químicos.</p>
+  <p>¿Cómo nos damos cuenta de qué tipo de cambio ocurrió? Hacemos una prueba: <strong>volvemos la variable que cambiamos</strong> (casi siempre, la temperatura) <strong>a su valor del principio</strong> y miramos qué obtenemos.</p>
+  <ul>
+    <li><strong>Cambio físico:</strong> recupero lo que tenía al principio. Si caliento hielo obtengo agua líquida, y si la meto en el freezer vuelvo a tener hielo: siempre fue agua.</li>
+    <li><strong>Cambio químico:</strong> no recupero lo que tenía. Si cocino un huevo y después lo enfrío en la heladera, no vuelve a ser un huevo crudo: las sustancias se reorganizaron y se formaron sustancias nuevas.</li>
+  </ul>
+  <div class="dibujo"><svg class="sans" viewBox="0 0 720 230" role="img" aria-label="Hielo y agua líquida: el cambio se revierte. Huevo crudo y huevo cocido: el cambio no se revierte">
+  <text x="180" y="24" text-anchor="middle" font-size="17" font-weight="600" fill="#2f7d5b" font-family="IBM Plex Sans, sans-serif">Cambio físico: vuelve</text>
+  <rect x="20" y="60" width="120" height="40" rx="8" fill="#eef6f1" stroke="#2f7d5b"/><text x="80.0" y="86" text-anchor="middle" font-size="15" font-weight="600" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">Hielo</text><rect x="220" y="60" width="120" height="40" rx="8" fill="#eef6f1" stroke="#2f7d5b"/><text x="280.0" y="86" text-anchor="middle" font-size="15" font-weight="600" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">Agua líquida</text>
+  <path d="M142 72 H216" stroke="#c0392b" stroke-width="2.5" marker-end="url(#fr)"/><text x="179" y="64" text-anchor="middle" font-size="13" fill="#c0392b" font-family="IBM Plex Sans, sans-serif">calentar</text>
+  <path d="M218 92 H144" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#fa)"/><text x="181" y="114" text-anchor="middle" font-size="13" fill="#2b6cb0" font-family="IBM Plex Sans, sans-serif">enfriar (freezer)</text>
+  <text x="180" y="160" text-anchor="middle" font-size="14" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">Vuelvo a la temperatura del principio</text>
+  <text x="180" y="180" text-anchor="middle" font-size="14" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">y <tspan font-weight="600">recupero lo mismo</tspan>: sigue siendo agua.</text>
+  <line x1="360" y1="15" x2="360" y2="215" stroke="#ccc" stroke-dasharray="5 4"/>
+  <text x="540" y="24" text-anchor="middle" font-size="17" font-weight="600" fill="#c0392b" font-family="IBM Plex Sans, sans-serif">Cambio químico: no vuelve</text>
+  <rect x="380" y="60" width="120" height="40" rx="8" fill="#eef6f1" stroke="#2f7d5b"/><text x="440.0" y="86" text-anchor="middle" font-size="15" font-weight="600" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">Huevo crudo</text><rect x="580" y="60" width="120" height="40" rx="8" fill="#fbeeee" stroke="#c0392b"/><text x="640.0" y="86" text-anchor="middle" font-size="15" font-weight="600" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">Huevo cocido</text>
+  <path d="M502 72 H576" stroke="#c0392b" stroke-width="2.5" marker-end="url(#fr)"/><text x="539" y="64" text-anchor="middle" font-size="13" fill="#c0392b" font-family="IBM Plex Sans, sans-serif">calentar</text>
+  <path d="M578 92 H504" stroke="#2b6cb0" stroke-width="2.5" stroke-dasharray="6 4"/><text x="541" y="98" text-anchor="middle" font-size="22" font-weight="700" fill="#c0392b" font-family="IBM Plex Sans, sans-serif">✗</text><text x="541" y="114" text-anchor="middle" font-size="13" fill="#2b6cb0" font-family="IBM Plex Sans, sans-serif">enfriar (heladera)</text>
+  <text x="540" y="160" text-anchor="middle" font-size="14" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">Vuelvo a la temperatura del principio</text>
+  <text x="540" y="180" text-anchor="middle" font-size="14" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">y <tspan font-weight="600">no recupero</tspan> el huevo crudo.</text>
+  <defs><marker id="fr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 z" fill="#c0392b"/></marker><marker id="fa" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 z" fill="#2b6cb0"/></marker></defs>
+</svg></div>
+  <p class="pregunta">Las propiedades químicas, como la combustibilidad o la oxidación, se manifiestan justamente en los cambios químicos. Para cada cambio, piensa: si vuelvo a las condiciones del principio, ¿recupero lo que tenía?</p>
   <div class="tarjetas" id="tarjetasCamb"></div>
   <div class="fila-botones">
     <button type="button" class="boton" id="corregirCamb">Comprobar</button>
@@ -476,16 +497,16 @@ nuevaMuestra();
 
 /* Cambios físicos y químicos (Whitten, sección 1.5) */
 const ITEMS_CAMB = [
-  { n: "Fundir un cubito de hielo", r: ["fis"], p: "El agua sigue siendo agua: solo cambia de estado." },
-  { n: "Quemar una hoja de papel", r: ["quim"], p: "Se forman sustancias nuevas (ceniza y gases): el papel ya no está." },
-  { n: "Oxidarse un clavo de hierro", r: ["quim"], p: "El hierro se combina con el oxígeno y forma óxido de hierro." },
-  { n: "Disolver sal en agua", r: ["fis"], p: "Si se evapora el agua se recupera la sal: no se formó una sustancia nueva." },
-  { n: "Hervir agua", r: ["fis"], p: "El vapor sigue siendo agua (H₂O)." },
-  { n: "Cocinar un huevo", r: ["quim"], p: "Las proteínas del huevo cambian y no vuelven a ser como antes." },
-  { n: "Romper un vidrio", r: ["fis"], p: "Los trozos siguen siendo el mismo vidrio." },
-  { n: "Arder una cinta de magnesio", r: ["quim"], p: "El magnesio se combina con el oxígeno y forma óxido de magnesio, un polvo blanco, y libera luz y calor." }
+  { n: "Fundir un cubito de hielo", r: ["fis"], p: "Si enfrío el agua en el freezer, vuelvo a tener hielo: siempre fue agua, solo cambió de estado." },
+  { n: "Quemar una hoja de papel", r: ["quim"], p: "Al enfriarse, la ceniza y el humo no vuelven a ser papel: se formaron sustancias nuevas." },
+  { n: "Oxidarse un clavo de hierro", r: ["quim"], p: "El óxido no vuelve a ser hierro por sí solo: el hierro se combinó con el oxígeno y formó una sustancia nueva, el óxido de hierro." },
+  { n: "Disolver sal en agua", r: ["fis"], p: "Si evaporo el agua, recupero la sal: no se formó una sustancia nueva." },
+  { n: "Hervir agua", r: ["fis"], p: "Si enfrío el vapor, se condensa y vuelvo a tener agua líquida." },
+  { n: "Cocinar un huevo", r: ["quim"], p: "Si lo enfrío en la heladera, no vuelve a ser un huevo crudo: sus sustancias cambiaron." },
+  { n: "Derretir la parafina de una vela", r: ["fis"], p: "Si la parafina líquida se enfría, vuelve a ser sólida: sigue siendo parafina." },
+  { n: "Arder una cinta de magnesio", r: ["quim"], p: "El polvo blanco que queda (óxido de magnesio) no vuelve a ser magnesio al enfriarse: se formó una sustancia nueva, con luz y calor." }
 ];
-const PREG_CAMB = [{ titulo: "¿Cambio físico o químico?", opciones: [{ texto: "Físico", valor: "fis" }, { texto: "Químico: se forman sustancias nuevas", valor: "quim" }] }];
+const PREG_CAMB = [{ titulo: "Si vuelvo a las condiciones del principio, ¿recupero lo que tenía?", opciones: [{ texto: "Sí: cambio físico", valor: "fis" }, { texto: "No: cambio químico", valor: "quim" }] }];
 armarTarjetas($("#tarjetasCamb"), ITEMS_CAMB, PREG_CAMB);
 $("#corregirCamb").addEventListener("click", () => corregir($("#tarjetasCamb"), $("#puntajeCamb")));
 $("#reiniciarCamb").addEventListener("click", () => { armarTarjetas($("#tarjetasCamb"), ITEMS_CAMB, PREG_CAMB); $("#puntajeCamb").textContent = ""; });
