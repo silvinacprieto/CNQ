@@ -310,7 +310,9 @@
     </tbody>
   </table>
   <h3 id="flota">¿Flota o se hunde?</h3>
-  <p>Un cuerpo flota en un líquido si su densidad es menor que la del líquido, y se hunde si es mayor. El hielo (0,92 g/cm³) flota en agua (1,00 g/cm³) y se hunde en alcohol (0,79 g/cm³). Cuando flota, la fracción que queda sumergida es igual a d<sub>objeto</sub> ÷ d<sub>líquido</sub> (multiplicada por 100, da el porcentaje). Sale del principio de Arquímedes: <a href="https://openstax.org/books/f%C3%ADsica-universitaria-volumen-1/pages/14-4-principio-de-arquimedes-y-flotabilidad" target="_blank" rel="noopener">Física universitaria, vol. 1, sección 14.4 (OpenStax, en español)</a>.</p>
+  <p>Un cuerpo flota en un líquido si su densidad es menor que la del líquido, y se hunde si es mayor. El hielo (0,92 g/cm³) flota en agua (1,00 g/cm³) y se hunde en alcohol (0,79 g/cm³). Cuando flota, se puede calcular qué parte queda sumergida:</p>
+  <p class="definicion" style="font-family:var(--font-mono)">% sumergido = d<sub>objeto</sub> ÷ d<sub>líquido</sub> · 100</p>
+  <p>Las unidades de las dos densidades se simplifican, así que el resultado queda en %. Por ejemplo, para el hielo en agua: % sumergido = 0,92 g/cm³ ÷ 1,00 g/cm³ · 100 = 92 %. Esta relación sale del principio de Arquímedes (un cuerpo que flota desplaza un peso de líquido igual a su propio peso): <a href="https://openstax.org/books/f%C3%ADsica-universitaria-volumen-1/pages/14-4-principio-de-arquimedes-y-flotabilidad" target="_blank" rel="noopener">Física universitaria, vol. 1, sección 14.4 (OpenStax, en español)</a>.</p>
   <p class="pregunta">Elige un objeto y un líquido. Antes de mirar, piensa: ¿flotará o se hundirá?</p>
   <div class="grid2">
     <div class="controles">
@@ -658,7 +660,7 @@ function dibujarFlota() {
   s += `<text x="200" y="22" text-anchor="middle" font-size="16" fill="#1d2320" font-weight="600">${flota ? "FLOTA" : "SE HUNDE"}</text>`;
   $("#svgFlota").innerHTML = s;
   $("#flotaFormula").innerHTML = `${o.nombre}: d = ${fmt(o.d, 2)} g/cm³ ${flota ? "<" : ">"} ${l.nombre}: d = ${fmt(l.d, 2)} g/cm³<br>` +
-    (flota ? `Flota. Parte sumergida = ${fmt(o.d, 2)} ÷ ${fmt(l.d, 2)} = <span class="res">${fmt(frac, 2)} → ${fmt(frac * 100, 0)} %</span>`
+    (flota ? `Flota. ¿Qué porcentaje queda sumergido?<br>% sumergido = d<sub>objeto</sub> ÷ d<sub>líquido</sub> · 100<br>% sumergido = ${fmt(o.d, 2)} g/cm³ ÷ ${fmt(l.d, 2)} g/cm³ · 100<br>% sumergido = <span class="res">${fmt(frac * 100, 0)} %</span>`
            : `<span class="res">Se hunde</span>: el objeto es más denso que el líquido.`) +
     (objF === "plomo" && liqF !== "mercurio" ? `<br>¿Qué densidad debería tener un líquido para que el plomo flote? Prueba con el mercurio.` : "");
 }
