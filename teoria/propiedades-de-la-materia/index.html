@@ -310,7 +310,7 @@
     </tbody>
   </table>
   <h3 id="flota">¿Flota o se hunde?</h3>
-  <p>Un cuerpo flota en un líquido si su densidad es menor que la del líquido, y se hunde si es mayor. El hielo (0,92 g/cm³) flota en agua (1,00 g/cm³) y se hunde en alcohol (0,79 g/cm³). Cuando flota, la parte que queda sumergida es d<sub>objeto</sub> ÷ d<sub>líquido</sub>.</p>
+  <p>Un cuerpo flota en un líquido si su densidad es menor que la del líquido, y se hunde si es mayor. El hielo (0,92 g/cm³) flota en agua (1,00 g/cm³) y se hunde en alcohol (0,79 g/cm³). Cuando flota, la fracción que queda sumergida es igual a d<sub>objeto</sub> ÷ d<sub>líquido</sub> (multiplicada por 100, da el porcentaje). Sale del principio de Arquímedes: <a href="https://openstax.org/books/f%C3%ADsica-universitaria-volumen-1/pages/14-4-principio-de-arquimedes-y-flotabilidad" target="_blank" rel="noopener">Física universitaria, vol. 1, sección 14.4 (OpenStax, en español)</a>.</p>
   <p class="pregunta">Elige un objeto y un líquido. Antes de mirar, piensa: ¿flotará o se hundirá?</p>
   <div class="grid2">
     <div class="controles">
@@ -320,7 +320,7 @@
     </div>
     <div class="dibujo" aria-hidden="true"><svg id="svgFlota" viewBox="0 0 400 320"></svg></div>
   </div>
-  <p class="idea"><strong>En el laboratorio:</strong> un huevo fresco se hunde en agua y flota si se le agrega bastante sal. Un cubito de hielo flota en agua y se hunde en alcohol. <strong>En el campo:</strong> antes de sembrar, las semillas se ponen en salmuera; las vacías o dañadas flotan y se descartan.</p>
+  <p class="idea"><strong>En el laboratorio:</strong> un cubito de hielo flota en agua y se hunde en alcohol, y un huevo fresco se hunde en agua pero flota si se le agrega bastante sal.<br><strong>En la cocina: ¿por qué un huevo viejo flota?</strong> La cáscara tiene miles de poros. Con los días, el agua de adentro se evapora por esos poros y entra aire, así que la <strong>cámara de aire</strong> que el huevo tiene en su extremo ancho se agranda. El huevo pierde masa pero conserva su volumen: su densidad baja y, cuando queda por debajo de la del agua, flota. Un huevo fresco se hunde y queda acostado; uno más viejo se hunde parado, y uno muy viejo flota. Ojo: la prueba mide la <strong>edad</strong> del huevo, no asegura que esté podrido ni que esté bueno. Para saber más: <a href="https://livestock.extension.wisc.edu/articles/no-bad-eggs-internal-egg-quality-spanish/" target="_blank" rel="noopener">«No hay huevos malos: calidad interna del huevo» (Extensión de la Universidad de Wisconsin-Madison, en español)</a>.</p>
   <h3>¿Flota o se hunde? Ahora tú</h3>
   <p class="pregunta">Usa la tabla de densidades de arriba y decide. Después comprueba.</p>
   <div class="tarjetas" id="tarjetasFlota"></div>
@@ -633,11 +633,10 @@ dibujarParticulas();
 const OBJ_F = {
   corcho: MATERIALES.corcho, pino: MATERIALES.pino, parafina: MATERIALES.parafina, hielo: MATERIALES.hielo,
   huevo: { nombre: "Huevo fresco", d: 1.07, color: "#f1e3c8" },
-  semLlena: { nombre: "Semilla sana", d: 1.15, color: "#c9a25a" },
-  semVana: { nombre: "Semilla vacía", d: 0.70, color: "#e3cf9e" },
+  huevoViejo: { nombre: "Huevo viejo", d: 0.98, color: "#e9dcc0" },
   pvc: MATERIALES.pvc, aluminio: MATERIALES.aluminio, plomo: MATERIALES.plomo
 };
-const LIQ_F = { agua: MATERIALES.agua, salmuera: MATERIALES.salmuera, aguaSal: MATERIALES.aguaSal, aceite: MATERIALES.aceite, alcohol: MATERIALES.alcohol, glicerina: MATERIALES.glicerina, mercurio: MATERIALES.mercurio };
+const LIQ_F = { agua: MATERIALES.agua, aguaSal: MATERIALES.aguaSal, aceite: MATERIALES.aceite, alcohol: MATERIALES.alcohol, glicerina: MATERIALES.glicerina, mercurio: MATERIALES.mercurio };
 let objF = "hielo", liqF = "agua";
 grupoChips($("#chipsObjF"), Object.entries(OBJ_F).map(([k, o]) => ({ texto: o.nombre, valor: k })), objF, v => { objF = v; dibujarFlota(); });
 grupoChips($("#chipsLiqF"), Object.entries(LIQ_F).map(([k, l]) => ({ texto: l.nombre, valor: k })), liqF, v => { liqF = v; dibujarFlota(); });
@@ -647,8 +646,8 @@ function dibujarFlota() {
   const x0 = 80, y0 = 40, w = 240, h = 240, sup = y0 + 70, t = 70;
   let s = `<rect x="${x0}" y="${sup}" width="${w}" height="${y0 + h - sup}" fill="${l.color}" opacity=".85"/>`;
   const oy = flota ? sup - t * (1 - frac) : y0 + h - t - 3, ox = x0 + w / 2 - t / 2;
-  if (objF === "huevo") s += `<ellipse cx="${ox + t / 2}" cy="${oy + t / 2}" rx="${t / 2.6}" ry="${t / 2}" fill="${o.color}" stroke="#333" stroke-width="1.5"/>`;
-  else if (objF.startsWith("sem")) s += `<ellipse cx="${ox + t / 2}" cy="${oy + t / 2}" rx="${t / 2}" ry="${t / 2.8}" fill="${o.color}" stroke="#333" stroke-width="1.5"/>`;
+  if (objF.startsWith("huevo")) s += `<ellipse cx="${ox + t / 2}" cy="${oy + t / 2}" rx="${t / 2.6}" ry="${t / 2}" fill="${o.color}" stroke="#333" stroke-width="1.5"/>`;
+
   else s += `<rect x="${ox}" y="${oy}" width="${t}" height="${t}" rx="3" fill="${o.color}" stroke="#333" stroke-width="1.5"/>`;
   s += `<line x1="${x0}" x2="${x0 + w}" y1="${sup}" y2="${sup}" stroke="#3a6f8f" stroke-width="1.5"/>`;
   s += `<path d="M${x0} ${y0} V${y0 + h} H${x0 + w} V${y0}" fill="none" stroke="#555" stroke-width="3"/>`;
@@ -675,7 +674,7 @@ const ITEMS_FLOTA = [
   { n: "Gota de aceite en agua", r: ["flota"], p: "Aceite 0,92 g/cm³ < agua 1,00 g/cm³: queda arriba." },
   { n: "Bolita de vidrio en agua", r: ["hunde"], p: "Vidrio 2,50 g/cm³ > agua 1,00 g/cm³: se hunde." },
   { n: "Anillo de plata en agua", r: ["hunde"], p: "Plata 10,5 g/cm³ > agua 1,00 g/cm³: se hunde." },
-  { n: "Semilla vacía en salmuera", r: ["flota"], p: "Una semilla vacía (unos 0,70 g/cm³) es menos densa que la salmuera (1,10 g/cm³): flota y se descarta." }
+  { n: "Huevo viejo en agua", r: ["flota"], p: "Su cámara de aire creció: perdió masa sin cambiar su volumen, su densidad quedó por debajo de 1,00 g/cm³ y flota." }
 ];
 const PREG_FLOTA = [{ titulo: "¿Qué pasa?", opciones: [{ texto: "Flota", valor: "flota" }, { texto: "Se hunde", valor: "hunde" }] }];
 armarTarjetas($("#tarjetasFlota"), ITEMS_FLOTA, PREG_FLOTA);

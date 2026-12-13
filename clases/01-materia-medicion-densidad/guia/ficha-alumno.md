@@ -298,7 +298,7 @@ En papel milimetrado, dibuja la masa (eje vertical) en función del volumen (eje
 | Corcho | Agua |  |  |
 | Huevo | Agua |  |  |
 | Huevo | Agua con mucha sal |  |  |
-| Semillas | Salmuera |  |  |
+| Huevo viejo | Agua |  |  |
 
 ### Densidad del suelo
 

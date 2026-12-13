@@ -49,7 +49,6 @@ const MATERIALES = {
   aire:      { nombre: "Aire",                    d: 0.0012, color: "#e8f1f7", estado: "gaseoso" },
   agua:      { nombre: "Agua",                    d: 1.00,  color: "#6fb7e0", estado: "líquido" },
   aguaSal:   { nombre: "Agua con sal (saturada)", d: 1.20,  color: "#9fcfe8", estado: "líquido" },
-  salmuera:  { nombre: "Salmuera para semillas",  d: 1.10,  color: "#a9d4ea", estado: "líquido" },
   aceite:    { nombre: "Aceite de girasol",       d: 0.92,  color: "#e6c34a", estado: "líquido" },
   alcohol:   { nombre: "Alcohol etílico",         d: 0.79,  color: "#d9e6ef", estado: "líquido" },
   glicerina: { nombre: "Glicerina",               d: 1.26,  color: "#c9d6c2", estado: "líquido" },

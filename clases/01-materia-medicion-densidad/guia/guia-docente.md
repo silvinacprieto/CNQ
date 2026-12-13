@@ -227,7 +227,7 @@ Simulador: [e3.html](../simuladores/e3.html)
 2. **Medir masa y volumen (20–50 min).** Tres muestras sin etiqueta por grupo. Hipótesis en la ficha. Para cada una: masa en la balanza de precisión y volumen por desplazamiento en la probeta de 100 mL. Para el agua y el aceite: masa de la probeta vacía, masa con 50 mL de líquido, y la diferencia. Cada grupo calcula d = m / V y busca el material en la tabla de densidades.
 3. **El gráfico (50–60 min).** Los grupos dibujan masa en función del volumen para dos materiales. En el simulador 2 se registran varias mediciones de un mismo material: los puntos quedan en una recta que pasa por el cero y su inclinación es la densidad. Al final se revelan las muestras misteriosas. Pregunta: el aceite y el hielo tienen la misma densidad. ¿Alcanza la densidad para identificar un material?
 4. **Las partículas (60–70 min).** Simulador 3. La densidad depende de dos cosas: cuántas partículas entran en el mismo lugar y cuánta masa tiene cada una. El agua y el plomo tienen casi la misma cantidad de partículas por cm³, pero cada partícula de plomo tiene unas 11 veces más masa. Se retoma la pelota del encuentro 1: cuando ya no crecía, entraban más partículas de aire en el mismo lugar.
-5. **¿Flota o se hunde? (70–85 min).** Hipótesis antes de cada prueba. En los vasos de precipitado: hielo en agua, en aceite y en alcohol; vela y corcho en agua; huevo en agua y después en agua con mucha sal; semillas en salmuera. Se comprueba con el simulador 4. Pregunta del documento de densidad: ¿qué densidad debería tener un líquido para que el plomo flote? (Más de 11,3 g/mL, como el mercurio.)
+5. **¿Flota o se hunde? (70–85 min).** Hipótesis antes de cada prueba. En los vasos de precipitado: hielo en agua, en aceite y en alcohol; vela y corcho en agua; huevo fresco en agua y después en agua con mucha sal; huevo viejo en agua (flota porque su cámara de aire creció). Se comprueba con el simulador 4. Pregunta del documento de densidad: ¿qué densidad debería tener un líquido para que el plomo flote? (Más de 11,3 g/mL, como el mercurio.)
 6. **Densidad del suelo (85–100 min).** Cada grupo mide el diámetro y la altura del cilindro con el calibre, calcula el volumen, mide la masa de la muestra seca y calcula la densidad aparente. Compara las dos muestras (pisada y no pisada) con el simulador 5. Así se responde la pregunta que quedó del encuentro 2.
 7. **Problemas por grupo (100–118 min).** Simulador 6. Primero el ejemplo resuelto del zinc, que es el mismo del documento de densidad. Después cada grupo resuelve los problemas con sus números siguiendo la Guía para resolver problemas: esquema con los datos, despeje renglón por renglón y reemplazo de los datos al final. Las etapas de la resolución se muestran de a una, para que el grupo compare antes de ver la siguiente. Para seguir practicando: TP N° 7.
 8. **Conclusión (118–120 min).** ¿Qué material era cada muestra? ¿Las hipótesis eran correctas?
@@ -262,7 +262,7 @@ Son los mismos valores que usa el simulador.
 | Hielo | 0,92 | Cobre | 8,96 |
 | Agua | 1,00 | Plata | 10,5 |
 | Huevo fresco | cerca de 1,07 | Plomo | 11,3 |
-| Salmuera para semillas | 1,10 | Mercurio (tóxico: solo como ejemplo) | 13,6 |
+| Huevo viejo | menos de 1,00 | Mercurio (tóxico: solo como ejemplo) | 13,6 |
 | Agua con sal (saturada) | 1,20 | Oro | 19,3 |
 
 **Para tener en cuenta:**
