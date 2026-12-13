@@ -629,10 +629,22 @@ function dibujarParticulas() {
   if (partA === partB) txt = "Es el mismo material: misma cantidad de partículas y misma masa de cada una.";
   else if (a.estado === "gas" || b.estado === "gas") txt = `En un gas las partículas están muy separadas: en el mismo lugar entran unas mil veces menos que en un líquido o un sólido. Por eso su densidad es tan baja. (En el dibujo hay una sola partícula de aire; para que sea justo, por cada una tendría que haber unas 1300 de agua.)`;
   else {
-    const rn = b.n / a.n, rm = b.mp / a.mp;
-    txt = `${b.nombre} tiene ${rn >= 1 ? fmt(rn, 1) + " veces más" : fmt(1 / rn, 1) + " veces menos"} partículas por cm³ que ${a.nombre.toLowerCase()}, y cada una tiene ${rm >= 1 ? fmt(rm, 1) + " veces más" : fmt(1 / rm, 1) + " veces menos"} masa. ` +
-      (partA === "agua" && partB === "plomo" || partA === "plomo" && partB === "agua" ? "El agua y el plomo tienen casi la misma cantidad de partículas en el mismo lugar: la diferencia de densidad viene de la masa de cada partícula. " : "") +
-      `Por eso la densidad de ${b.nombre.toLowerCase()} es unas ${fmt(MATERIALES[partB].d / MATERIALES[partA].d, 1)} veces la de ${a.nombre.toLowerCase()}.`;
+    const nA = a.nombre.toLowerCase(), nB = b.nombre.toLowerCase();
+    const rn = b.n / a.n, rm = b.mp / a.mp, rd = MATERIALES[partB].d / MATERIALES[partA].d;
+    const cuantas = Math.abs(rn - 1) < 0.15
+      ? `El ${nA} y el ${nB} tienen casi la misma cantidad de partículas por cm³.`
+      : (rn > 1 ? `En el ${nB} entran más partículas por cm³ que en el ${nA} (unas ${fmt(rn, 1)} veces más): están más juntas.`
+                : `En el ${nA} entran más partículas por cm³ que en el ${nB} (unas ${fmt(1 / rn, 1)} veces más): están más juntas.`);
+    const masa = Math.abs(rm - 1) < 0.15
+      ? `Sus partículas tienen casi la misma masa.`
+      : (rm > 1 ? `Pero cada partícula de ${nB} tiene unas ${fmt(rm, 1)} veces más masa que una de ${nA}.`
+                : `Pero cada partícula de ${nA} tiene unas ${fmt(1 / rm, 1)} veces más masa que una de ${nB}.`);
+    const fin = rd >= 1
+      ? `Por eso el ${nB} es unas ${fmt(rd, 1)} veces más denso que el ${nA}.`
+      : `Por eso el ${nA} es unas ${fmt(1 / rd, 1)} veces más denso que el ${nB}.`;
+    const mismoLado = (rn > 1) === (rm > 1);
+    const conector = Math.abs(rn - 1) < 0.15 ? "Pero cada" : (mismoLado ? "Además, cada" : "Pero cada");
+    txt = `${cuantas} ${masa} ${fin}`.replace(/Pero cada/, conector);
   }
   $("#partComparacion").textContent = txt;
 }
