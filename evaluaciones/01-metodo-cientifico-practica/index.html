@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Práctica de la Evaluación N° 1: el método científico y la materia</title>
+<title>Práctica: la materia y el método científico</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -119,7 +119,7 @@ textarea { font: inherit; font-size: 17px; width: 100%; min-height: 120px; paddi
 <body>
 <header class="top">
   <div class="kicker">CIENCIAS NATURALES – QUÍMICA · 1.ER AÑO · PRÁCTICA</div>
-  <h1>Práctica de la Evaluación N° 1: el método científico y la materia</h1>
+  <h1>Práctica: la materia y el método científico</h1>
   <p class="lead">Todos los ejercicios para practicar en un solo lugar: la materia y la balanza de globos, el método científico, el informe, la historia de Arquímedes, un caso nuevo sobre el agua y consignas para unir, completar y calcular. Cada pregunta te dice al instante si acertaste y por qué. Antes de empezar, repasa la <a href="../../coloquios/teoria-evaluacion-1/">teoría de la Evaluación N° 1</a>.</p>
 </header>
 <nav class="secciones" aria-label="Partes"><div class="fila">
@@ -682,7 +682,7 @@ function actualizarResumen(parte) {
   const nombre = $("#nombre").value.trim() || "(escribe tu nombre arriba)";
   const fecha = new Date().toLocaleDateString("es-AR", { day: "2-digit", month: "2-digit", year: "numeric" });
   $(`#resumen${parte}`).innerHTML = `<h3>Resultados · ${TITULOS[parte]}</h3>
-    <div class="cab"><span>${nombre}</span><span>${fecha} · Práctica de la Evaluación N° 1</span></div>
+    <div class="cab"><span>${nombre}</span><span>${fecha} · Práctica: la materia y el método científico</span></div>
     <div class="total">${bien} de ${corregibles} preguntas correctas${respondidas < corregibles ? ` · faltan ${corregibles - respondidas} por comprobar` : ""}</div>
     <table><tbody>${filas}</tbody></table>
     <p class="nota" style="margin:0">📸 Haz una captura de pantalla de este recuadro: esta página no guarda tus respuestas.</p>`;
