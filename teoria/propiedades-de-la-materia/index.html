@@ -29,6 +29,15 @@
 .formula { font-family: var(--font-mono); font-size: 18px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; display: inline-block; }
 .simul { font-size: 16px; }
 .pregunta { max-width: none; }
+.v-num { color: #1f7a4a; font-weight: 700; }
+.v-den { color: #b5571c; font-weight: 700; }
+.ecu-grande { display: grid; justify-items: center; gap: 4px; font-family: var(--font-mono); font-size: 34px; margin: 8px 0; }
+.ecu-grande .frac { display: inline-grid; justify-items: center; vertical-align: middle; }
+.ecu-grande .frac .linea { border-top: 3px solid currentColor; width: 140%; }
+.ecu-fila { display: flex; align-items: center; gap: 14px; }
+.ecu-notas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 16px; }
+@media (max-width: 700px) { .ecu-notas { grid-template-columns: 1fr; } }
+
 .cajas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 700px) { .cajas { grid-template-columns: 1fr; } }
 .caja-part { display: grid; gap: 10px; }
@@ -325,6 +334,24 @@
       <div class="formula" id="formSimM"></div>
       <p class="idea">En el mismo volumen, <strong>cuanta más masa, más densidad</strong>: si la masa se duplica, la densidad también se duplica. Decimos que la densidad es <strong>directamente proporcional</strong> a la masa.</p>
     </div>
+  </div>
+
+  <h3>¿Cómo se ve en la ecuación?</h3>
+  <p>No hace falta mover un simulador para saber cómo cambia la densidad: <strong>alcanza con mirar la ecuación</strong>. Lo que importa es <strong>dónde está</strong> cada variable del otro lado del igual.</p>
+  <div class="ecu-grande" aria-label="d igual a m sobre V">
+    <div class="ecu-fila"><span>d =</span><span class="frac"><span class="v-num">m</span><span class="linea"></span><span class="v-den">V</span></span></div>
+  </div>
+  <div class="ecu-notas">
+    <div class="idea"><strong class="v-num">m está arriba, en el numerador.</strong><br>Si m aumenta, d aumenta; si m se duplica, d se duplica. La densidad es <strong>directamente proporcional</strong> a la masa.<br><span style="font-family:var(--font-mono)">d = 10 g ÷ 2 cm³ = 5 g/cm³<br>d = 20 g ÷ 2 cm³ = 10 g/cm³</span></div>
+    <div class="idea" style="border-left-color:#b5571c"><strong class="v-den">V está abajo, en el denominador: divide.</strong><br>Si V aumenta, d disminuye; si V se duplica, d se reduce a la mitad. La densidad es <strong>inversamente proporcional</strong> al volumen.<br><span style="font-family:var(--font-mono)">d = 20 g ÷ 2 cm³ = 10 g/cm³<br>d = 20 g ÷ 4 cm³ = 5 g/cm³</span></div>
+  </div>
+  <p><strong>La regla sirve para cualquier ecuación:</strong> si una variable está <strong>multiplicando</strong> (en el numerador), el resultado es <strong>directamente proporcional</strong> a ella; si está <strong>dividiendo</strong> (en el denominador), el resultado es <strong>inversamente proporcional</strong>.</p>
+  <h4>Ahora tú: mira la ecuación y decide</h4>
+  <div class="tarjetas" id="tarjetasProp2"></div>
+  <div class="fila-botones">
+    <button type="button" class="boton" id="corregirProp2">Comprobar</button>
+    <button type="button" class="boton sec" id="reiniciarProp2">Empezar de nuevo</button>
+    <span id="puntajeProp2" class="nota" aria-live="polite"></span>
   </div>
 
   <table class="tabla">
@@ -632,16 +659,32 @@ function simVol() {
   const V = Number($("#simV").value), m = 20;
   $("#simVOut").textContent = `${V} cm³`;
   $("#svgSimV").innerHTML = balanza(20, 1, m, V);
-  $("#formSimV").innerHTML = `Cubo amarillo:<br>d = 20 g ÷ 1 cm³ = 20,00 g/cm³<br>Cubo celeste:<br>d = 20 g ÷ ${V} cm³ = <span class="res">${fmt(m / V, 2)} g/cm³</span>`;
+  $("#formSimV").innerHTML = `d = <span class="v-num">m</span> / <span class="v-den">V</span><br>Cubo amarillo:<br>d = <span class="v-num">20 g</span> ÷ <span class="v-den">1 cm³</span> = 20,00 g/cm³<br>Cubo celeste:<br>d = <span class="v-num">20 g</span> ÷ <span class="v-den">${V} cm³</span> = <span class="res">${fmt(m / V, 2)} g/cm³</span><br>${V > 1 ? `El denominador (V) es ${V} veces más grande → d es ${V} veces más chica.` : "Mismo denominador → misma densidad."}`;
 }
 function simMasa() {
   const m = Number($("#simM").value), V = 1;
   $("#simMOut").textContent = `${m} g`;
   $("#svgSimM").innerHTML = balanza(10, 1, m, V);
-  $("#formSimM").innerHTML = `Cubo amarillo:<br>d = 10 g ÷ 1 cm³ = 10,00 g/cm³<br>Cubo celeste:<br>d = ${m} g ÷ 1 cm³ = <span class="res">${fmt(m / V, 2)} g/cm³</span>`;
+  $("#formSimM").innerHTML = `d = <span class="v-num">m</span> / <span class="v-den">V</span><br>Cubo amarillo:<br>d = <span class="v-num">10 g</span> ÷ <span class="v-den">1 cm³</span> = 10,00 g/cm³<br>Cubo celeste:<br>d = <span class="v-num">${m} g</span> ÷ <span class="v-den">1 cm³</span> = <span class="res">${fmt(m / V, 2)} g/cm³</span><br>${m === 10 ? "Mismo numerador → misma densidad." : (m > 10 ? `El numerador (m) es más grande → d es más grande.` : `El numerador (m) es más chico → d es más chica.`)}`;
 }
 $("#simV").addEventListener("input", simVol); $("#simM").addEventListener("input", simMasa);
 simVol(); simMasa();
+
+/* Directa o inversamente proporcional: leer la ecuación */
+const ITEMS_PROP2 = [
+  { n: "d = m / V: la densidad y la masa", r: ["dir"], p: "m está en el numerador: si la masa aumenta, la densidad aumenta." },
+  { n: "d = m / V: la densidad y el volumen", r: ["inv"], p: "V está en el denominador: si el volumen aumenta, la densidad disminuye." },
+  { n: "m = d · V: la masa y el volumen", r: ["dir"], p: "V está multiplicando: con la misma densidad, más volumen es más masa." },
+  { n: "V = m / d: el volumen y la densidad", r: ["inv"], p: "d está dividiendo: con la misma masa, un material más denso ocupa menos volumen." },
+  { n: "P = m · g: el peso y la masa", r: ["dir"], p: "m está multiplicando: más masa, más peso." },
+  { n: "A = b · h: el área del rectángulo y la base", r: ["dir"], p: "b está multiplicando: si la base se duplica, el área se duplica." },
+  { n: "V = m / d: el volumen y la masa", r: ["dir"], p: "m está en el numerador: con la misma densidad, más masa ocupa más volumen." },
+  { n: "h = A / b: la altura del rectángulo y la base", r: ["inv"], p: "b está dividiendo: con la misma área, si la base es más larga, la altura es más corta." }
+];
+const PREG_PROP2 = [{ titulo: "El resultado es…", opciones: [{ texto: "Directamente proporcional", valor: "dir" }, { texto: "Inversamente proporcional", valor: "inv" }] }];
+armarTarjetas($("#tarjetasProp2"), ITEMS_PROP2, PREG_PROP2);
+$("#corregirProp2").addEventListener("click", () => corregir($("#tarjetasProp2"), $("#puntajeProp2")));
+$("#reiniciarProp2").addEventListener("click", () => { armarTarjetas($("#tarjetasProp2"), ITEMS_PROP2, PREG_PROP2); $("#puntajeProp2").textContent = ""; });
 /* ---------- 4 · Flota ---------- */
 const OBJ_F = {
   corcho: MATERIALES.corcho, pino: MATERIALES.pino, parafina: MATERIALES.parafina, hielo: MATERIALES.hielo,
