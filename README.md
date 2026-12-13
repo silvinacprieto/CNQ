@@ -73,6 +73,7 @@ Ing. Agr. Silvina Carla Prieto
 En la portada hay un botón por evaluación. Cada página reúne los trabajos prácticos resueltos para la carpeta y la práctica para recuperarla.
 
 - [Evaluación N° 1: el método científico y la materia](coloquios/evaluacion-1/): [teoría](coloquios/teoria-evaluacion-1/), [TP N° 1 resuelto](coloquios/tp1-el-aire-es-materia/), [TP N° 2 resuelto](coloquios/tp2-metodo-cientifico/), [práctica «Los cubos de cobre y bronce»](coloquios/practica-evaluacion-1-cubos/) (preguntas del recuperatorio de la Evaluación N° 2), autoevaluación y guía.
+- [Evaluación N° 4: propiedades de la materia y densidad](coloquios/evaluacion-4/): [teoría](coloquios/teoria-evaluacion-4/), [TP N° 3 resuelto](coloquios/tp3-masa/), [TP N° 4 resuelto](coloquios/tp4-longitud/), [Autoevaluación N° 2: propiedades](coloquios/autoevaluacion-2-propiedades/) y simuladores. Aprobándola se recuperan la N° 2 y la N° 3.
 - [Evaluación N° 6: sustancias puras y mezclas](coloquios/evaluacion-6/): repaso de teoría, autoevaluación y preparación para el recuperatorio.
 
 Todas las autoevaluaciones muestran la consigna «De los errores se aprende…».

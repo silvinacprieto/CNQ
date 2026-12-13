@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluación N° 4: Propiedades de la materia y densidad – Coloquios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../clases/01-materia-medicion-densidad/simuladores/estilo.css">
+<style>
+.clases { display: grid; gap: 12px; }
+a.clase { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; text-decoration: none; color: var(--ink); }
+a.clase:hover, a.clase:focus-visible { border-color: var(--accent); outline: none; }
+.clase .n { font-family: var(--font-mono); font-size: 24px; color: var(--accent); text-align: center; }
+.clase .t { font-family: var(--font-display); font-size: 22px; font-weight: 700; display: block; }
+.clase .d { font-size: 16px; color: var(--muted); }
+.vacio { margin: 0; padding: 12px 18px; border: 1px dashed var(--line); border-radius: 14px; color: var(--muted); font-size: 16px; }
+.lista-control label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; font-size: 17px; }
+.lista-control input { width: 22px; height: 22px; flex: none; accent-color: var(--accent); margin-top: 2px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="kicker">CIENCIAS NATURALES – QUÍMICA · 1.ER AÑO · INTENSIFICACIÓN Y COLOQUIOS</div>
+  <h1>Evaluación N° 4: Propiedades de la materia y densidad</h1>
+  <p class="lead">Masa, longitud, superficie, volumen y densidad. Si apruebas la Evaluación N° 4, también recuperas la N° 2 y la N° 3.</p>
+</header>
+<nav class="secciones" aria-label="Partes">
+  <div class="fila">
+    <a href="../../">← Todas las páginas</a>
+    <a href="#teoria">Teoría</a>
+    <a href="#tp">Trabajos prácticos</a>
+    <a href="#practica">Practicar</a>
+    <button type="button" id="tema">Tema oscuro</button>
+  </div>
+</nav>
+<main>
+<section class="bloque" id="teoria">
+  <div class="titulo"><span class="num">1</span><h2>La teoría</h2></div>
+  <p class="pregunta">Antes de resolver los trabajos prácticos y las autoevaluaciones, repasa la teoría: los TP solos no alcanzan.</p>
+  <div class="clases">
+    <a class="clase" href="../teoria-evaluacion-4/">
+      <span class="n">T</span>
+      <span><span class="t">Teoría: propiedades de la materia, medición y densidad</span><span class="d">Magnitudes y propiedades, unidades y tabla de saltos, masa, longitud y perímetro, superficie, volumen y capacidad, densidad y flotación, y cómo resolver problemas con despeje.</span></span>
+    </a>
+  </div>
+</section>
+<section class="bloque" id="tp">
+  <div class="titulo"><span class="num">2</span><h2>Los trabajos prácticos para tu carpeta</h2></div>
+  <p class="pregunta">Para el coloquio presentas la carpeta con estos trabajos prácticos, resueltos tal como se muestran: completos, prolijos, escritos a mano y con todos los procedimientos.</p>
+  <div class="clases">
+    <a class="clase" href="../tp3-masa/">
+      <span class="n">TP 3</span>
+      <span><span class="t">Propiedades de la materia: masa · Modelo resuelto</span><span class="d">Magnitudes, sumas y restas de medidas, conversiones con la tabla de saltos y orden de medidas, con cada procedimiento.</span></span>
+    </a>
+    <a class="clase" href="../tp4-longitud/">
+      <span class="n">TP 4</span>
+      <span><span class="t">Propiedades de la materia: longitud · Modelo resuelto</span><span class="d">Conversiones de longitud, operaciones en metros y problemas de perímetro resueltos con la guía de cuatro pasos.</span></span>
+    </a>
+  </div>
+</section>
+<section class="bloque" id="practica">
+  <div class="titulo"><span class="num">3</span><h2>Practicar para recuperar la evaluación</h2></div>
+  <div class="lema" role="note" style="border-left:6px solid var(--accent);background:var(--surface);border-radius:0 12px 12px 0;padding:14px 18px;font-size:18px;line-height:1.5"><strong>De los errores se aprende…</strong> siempre y cuando revise en qué me equivoqué, porque si no, no voy a aprender nada y seguiré cometiendo los mismos errores.<span style="display:block;font-size:15px;color:var(--muted);margin-top:6px">Cada vez que una respuesta salga en rojo, lee la explicación y anota en tu carpeta en qué te equivocaste antes de seguir.</span></div>
+  <p class="nota">Estas páginas corrigen al instante y no guardan tus respuestas: al terminar, haz una captura de pantalla del resultado.</p>
+  <div class="clases">
+    <a class="clase" href="../autoevaluacion-2-propiedades/">
+      <span class="n">AE2</span>
+      <span><span class="t">Autoevaluación N° 2: Propiedades de la materia: masa</span><span class="d">Las preguntas de la Evaluación N° 2 que corresponden a la N° 4: propiedades intensivas y extensivas, densidad, verdadero o falso y problemas de conversión de masa.</span></span>
+    </a>
+    <a class="clase" href="{S}e2.html">
+      <span class="n">S2</span>
+      <span><span class="t">Simuladores: unidades y ecuaciones</span><span class="d">Tabla de saltos con práctica, por qué la coma corre 2 o 3 lugares, despeje de variables paso a paso y unidades compuestas.</span></span>
+    </a>
+    <a class="clase" href="{S}e3.html">
+      <span class="n">S3</span>
+      <span><span class="t">Simuladores: densidad</span><span class="d">La corona resuelta, el gráfico masa–volumen, flotación, densidad del suelo y problemas con números distintos cada vez.</span></span>
+    </a>
+  </div>
+</section>
+</main>
+<footer>Ciencias Naturales – Química · 1.er año · Ing. Agr. Silvina C. Prieto</footer>
+<script>
+(() => {
+  const b = document.getElementById("tema"), raiz = document.documentElement;
+  let t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const ap = () => { raiz.dataset.theme = t; b.textContent = t === "dark" ? "Tema claro" : "Tema oscuro"; };
+  ap(); b.addEventListener("click", () => { t = t === "dark" ? "light" : "dark"; ap(); });
+})();
+</script>
+</body>
+</html>

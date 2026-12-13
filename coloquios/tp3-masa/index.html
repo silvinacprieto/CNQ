@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TPN°3 – Propiedades de la materia: masa · Modelo resuelto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../clases/01-materia-medicion-densidad/simuladores/estilo.css">
+<style>
+.informe { background: #fffdf7; color: #1d2320; border: 1px solid var(--line); border-radius: 12px; padding: 28px 32px; display: grid; gap: 14px; font-size: 18px; line-height: 1.6; }
+.informe h2 { font-family: var(--font-display); font-size: 26px; margin: 0; text-align: center; }
+.informe h3 { font-family: var(--font-display); font-size: 20px; margin: 10px 0 0; border-bottom: 2px solid #c9c2ad; padding-bottom: 4px; }
+.informe h4 { margin: 4px 0 0; font-size: 18px; }
+.informe p, .informe ul, .informe ol { margin: 0; }
+.informe .encabezado { border: 1px solid #c9c2ad; border-radius: 8px; padding: 10px 14px; display: grid; gap: 2px; font-size: 16px; }
+.informe .completar { color: #7a6f55; font-style: italic; }
+.informe table { border-collapse: collapse; width: 100%; font-size: 16px; }
+.informe th, .informe td { border: 1px solid #b9b19a; padding: 6px 10px; text-align: left; vertical-align: top; }
+.informe th { background: #f1ecdd; }
+.esquemas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.esquemas figure { margin: 0; background: #fff; border: 1px solid #d9d3c1; border-radius: 10px; padding: 8px; }
+.esquemas svg { width: 100%; height: auto; display: block; }
+.esquemas figcaption { font-size: 14px; text-align: center; color: #4a5558; }
+.nota-alumno { border-left: 4px solid var(--warn); background: color-mix(in srgb, var(--warn) 10%, var(--surface)); padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: 16px; }
+.lista-control label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; font-size: 17px; }
+.lista-control input { width: 22px; height: 22px; flex: none; accent-color: var(--accent); margin-top: 2px; }
+@media print {
+  nav.secciones, .no-imprimir, footer { display: none !important; }
+  body { background: #fff; }
+  .informe { border: none; padding: 0; }
+}
+.resp { margin: 0; padding: 6px 12px; border-left: 4px solid #2f7d5b; background: #eef6f1; border-radius: 0 8px 8px 0; }
+.resp b { color: #1f5e43; }
+.proc { margin: 0; padding: 6px 12px; border-left: 4px solid #c9c2ad; background: #f7f4ea; border-radius: 0 8px 8px 0; font-family: "IBM Plex Mono", monospace; font-size: 15px; line-height: 1.7; white-space: pre-line; }
+.por-que { font-size: 15px; color: #4a5558; margin: 2px 0 0 16px; }
+.consigna { font-weight: 600; margin-top: 6px !important; }
+.pasos4 { display: grid; gap: 6px; }
+.pasos4 > div { display: grid; grid-template-columns: 150px 1fr; gap: 10px; border: 1px solid #d9d3c1; border-radius: 8px; padding: 8px 12px; background: #fff; }
+.pasos4 > div > b { color: #1f5e43; }
+.esq { max-width: 340px; background: #fff; border: 1px solid #d9d3c1; border-radius: 8px; padding: 6px; }
+.esq svg { width: 100%; height: auto; display: block; }
+@media (max-width: 640px) { .pasos4 > div { grid-template-columns: 1fr; } }
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="kicker">CIENCIAS NATURALES – QUÍMICA · 1.ER AÑO · INTENSIFICACIÓN Y COLOQUIOS</div>
+  <h1>TP N° 3: Propiedades de la materia: masa · Modelo resuelto</h1>
+  <p class="lead">Así tiene que quedar el TP N° 3 en tu carpeta para el coloquio: cada consigna con su procedimiento.</p>
+</header>
+<nav class="secciones" aria-label="Partes">
+  <div class="fila">
+    <a href="../evaluacion-4/">← Evaluación N° 4</a>
+    <a href="../teoria-evaluacion-4/">Teoría</a>
+    <button type="button" id="tema">Tema oscuro</button>
+  </div>
+</nav>
+<main>
+<section class="bloque" id="como">
+  <div class="titulo"><span class="num">1</span><h2>Cómo presentarlo en la carpeta</h2></div>
+  <ul>
+    <li>Copia el número de cada consigna, la consigna y la respuesta.</li>
+    <li>Si para llegar a la respuesta hiciste cálculos, el <strong>procedimiento</strong> tiene que estar en la carpeta, prolijo y con letra legible: la conversión de cada medida con la tabla de saltos y la cuenta. Sin procedimiento, la respuesta no vale.</li>
+    <li>Escribe siempre el número con su unidad, con un espacio entre los dos: <em>3710 kg</em>.</li>
+  </ul>
+  <p class="no-imprimir"><button type="button" class="boton" onclick="print()">Imprimir el modelo</button></p>
+</section>
+<section class="bloque" id="tp">
+  <div class="titulo"><span class="num">2</span><h2>El TP resuelto</h2></div>
+  <article class="informe">
+    <h2>TPN°3 – Propiedades de la materia: masa</h2>
+    <div class="encabezado">
+      <span><strong>Institución:</strong> Escuela Experimental PROA – Sede Marcos Juárez</span>
+      <span><strong>Asignatura:</strong> Ciencias Naturales Química</span>
+      <span><strong>Curso y fecha:</strong> <span class="completar">1.° año, división … · fecha</span></span>
+      <span><strong>Alumno/a:</strong> <span class="completar">apellido y nombre</span></span>
+    </div>
+    <h3>Materia y propiedades de la materia</h3>
+    <p class="consigna">4- ¿Qué es la materia?</p>
+    <p class="resp"><b>Respuesta:</b> Todo lo que tiene masa y volumen.</p>
+    <p class="consigna">5- Marca lo correcto.</p>
+    <p class="resp"><b>Respuesta:</b> Masa → cantidad de materia. Volumen → lugar que ocupa.</p>
+    <p class="consigna">6- Marca lo correcto: ¿magnitud fundamental o derivada?</p>
+    <p class="resp"><b>Respuesta:</b> Fundamentales: masa, tiempo, temperatura y longitud. Derivadas: volumen, superficie y densidad.</p>
+    <p class="por-que">Las derivadas se calculan a partir de las fundamentales: la superficie y el volumen, con longitudes (m², m³); la densidad, con la masa y el volumen (d = m / V).</p>
+    <p class="consigna">7- Indique qué magnitud se menciona en cada enunciado.</p>
+    <p class="resp"><b>Respuesta:</b> a. Volumen (12 L) · b. Longitud (170 cm) · c. Longitud (385 000 km) · d. Tiempo (1,2 s) · e. Masa (12 kg) · f. Temperatura (30 °C) · g. Volumen (2 L).</p>
+    <p class="por-que">La unidad indica la magnitud. En el enunciado e dice «pesa», pero se expresa en kg: es una masa.</p>
+    <h3>1- Sume las siguientes medidas</h3>
+    <p class="consigna">8. a) 10 kg + 200 kg + 3500 kg</p>
+    <p class="proc">Misma magnitud (masa) y misma unidad: se opera directamente.
+10 kg + 200 kg + 3500 kg = 3710 kg</p>
+    <p class="resp"><b>Respuesta:</b> 3710 kg</p>
+    <p class="consigna">9. b) 25 g + 2500 g + 150 g</p>
+    <p class="proc">Misma magnitud (masa) y misma unidad: se opera directamente.
+25 g + 2500 g + 150 g = 2675 g</p>
+    <p class="resp"><b>Respuesta:</b> 2675 g</p>
+    <p class="consigna">10. c) 100 mg + 550 mg + 1165 mg</p>
+    <p class="proc">Misma magnitud (masa) y misma unidad: se opera directamente.
+100 mg + 550 mg + 1165 mg = 1815 mg</p>
+    <p class="resp"><b>Respuesta:</b> 1815 mg</p>
+    <p class="consigna">11. d) 0,5 kg + 0,300 kg + 2,5 kg</p>
+    <p class="proc">Misma magnitud (masa) y misma unidad: se opera directamente.
+0,5 kg + 0,300 kg + 2,5 kg = 3,3 kg</p>
+    <p class="resp"><b>Respuesta:</b> 3,3 kg</p>
+    <p class="consigna">12. e) 25 g + 0,150 g + 45 g</p>
+    <p class="proc">Misma magnitud (masa) y misma unidad: se opera directamente.
+25 g + 0,150 g + 45 g = 70,150 g</p>
+    <p class="resp"><b>Respuesta:</b> 70,150 g</p>
+    <p class="consigna">13. f) 0,1 g + 0,55 g + 1,165 g</p>
+    <p class="proc">Misma magnitud (masa) y misma unidad: se opera directamente.
+0,1 g + 0,55 g + 1,165 g = 1,815 g</p>
+    <p class="resp"><b>Respuesta:</b> 1,815 g</p>
+    <h3>2- Reste las siguientes medidas</h3>
+    <p class="consigna">14. a) 500 mg − 125 mg</p>
+    <p class="proc">Misma magnitud (masa) y misma unidad: se opera directamente.
+500 mg − 125 mg = 375 mg</p>
+    <p class="resp"><b>Respuesta:</b> 375 mg</p>
+    <p class="consigna">15. b) 1325 g − 150 g</p>
+    <p class="proc">Misma magnitud (masa) y misma unidad: se opera directamente.
+1325 g − 150 g = 1175 g</p>
+    <p class="resp"><b>Respuesta:</b> 1175 g</p>
+    <p class="consigna">16. c) 1500 kg − 360 kg − 1100 kg</p>
+    <p class="proc">Misma magnitud (masa) y misma unidad: se opera directamente.
+1500 kg − 360 kg − 1100 kg = 40 kg</p>
+    <p class="resp"><b>Respuesta:</b> 40 kg</p>
+    <p class="consigna">17. d) 12,7 mg − 4,5 mg</p>
+    <p class="proc">Misma magnitud (masa) y misma unidad: se opera directamente.
+12,7 mg − 4,5 mg = 8,2 mg</p>
+    <p class="resp"><b>Respuesta:</b> 8,2 mg</p>
+    <p class="consigna">18. e) 6,7 g − 2,5 g</p>
+    <p class="proc">Misma magnitud (masa) y misma unidad: se opera directamente.
+6,7 g − 2,5 g = 4,2 g</p>
+    <p class="resp"><b>Respuesta:</b> 4,2 g</p>
+    <p class="consigna">19. f) 123,4 mg − 11,4 mg</p>
+    <p class="proc">Misma magnitud (masa) y misma unidad: se opera directamente.
+123,4 mg − 11,4 mg = 112 mg</p>
+    <p class="resp"><b>Respuesta:</b> 112 mg</p>
+    <h3>3- Sume y exprese el resultado en kilogramos, gramos y miligramos</h3>
+    <p class="consigna">20. a) 10000 g + 200 kg + 3500 kg</p>
+    <p class="proc">Para sumar o restar, todas las medidas tienen que estar en la misma unidad. Paso todo a gramos:
+10000 g (ya está en gramos)
+200 kg = 200000 g   (de kg a g hay 3 saltos hacia la derecha: la coma corre 3 lugares a la derecha (se multiplica por 1000))
+3500 kg = 3500000 g   (de kg a g hay 3 saltos hacia la derecha: la coma corre 3 lugares a la derecha (se multiplica por 1000))
+10000 g + 200000 g + 3500000 g = 3710000 g
+3710000 g = 3710 kg   (de g a kg hay 3 saltos hacia la izquierda: la coma corre 3 lugares a la izquierda (se divide por 1000))
+3710000 g = 3710000000 mg   (de g a mg hay 3 saltos hacia la derecha: la coma corre 3 lugares a la derecha (se multiplica por 1000))</p>
+    <p class="resp"><b>Respuesta:</b> 3710 kg · 3710000 g · 3710000000 mg</p>
+    <p class="consigna">21. b) 25000 mg + 2,5 kg + 150 g</p>
+    <p class="proc">Para sumar o restar, todas las medidas tienen que estar en la misma unidad. Paso todo a gramos:
+25000 mg = 25 g   (de mg a g hay 3 saltos hacia la izquierda: la coma corre 3 lugares a la izquierda (se divide por 1000))
+2,5 kg = 2500 g   (de kg a g hay 3 saltos hacia la derecha: la coma corre 3 lugares a la derecha (se multiplica por 1000))
+150 g (ya está en gramos)
+25 g + 2500 g + 150 g = 2675 g
+2675 g = 2,675 kg   (de g a kg hay 3 saltos hacia la izquierda: la coma corre 3 lugares a la izquierda (se divide por 1000))
+2675 g = 2675000 mg   (de g a mg hay 3 saltos hacia la derecha: la coma corre 3 lugares a la derecha (se multiplica por 1000))</p>
+    <p class="resp"><b>Respuesta:</b> 2,675 kg · 2675 g · 2675000 mg</p>
+    <p class="consigna">22. c) 100 mg + 0,55 g + 1,165 g</p>
+    <p class="proc">Para sumar o restar, todas las medidas tienen que estar en la misma unidad. Paso todo a gramos:
+100 mg = 0,1 g   (de mg a g hay 3 saltos hacia la izquierda: la coma corre 3 lugares a la izquierda (se divide por 1000))
+0,55 g (ya está en gramos)
+1,165 g (ya está en gramos)
+0,1 g + 0,55 g + 1,165 g = 1,815 g
+1,815 g = 0,001815 kg   (de g a kg hay 3 saltos hacia la izquierda: la coma corre 3 lugares a la izquierda (se divide por 1000))
+1,815 g = 1815 mg   (de g a mg hay 3 saltos hacia la derecha: la coma corre 3 lugares a la derecha (se multiplica por 1000))</p>
+    <p class="resp"><b>Respuesta:</b> 0,001815 kg · 1,815 g · 1815 mg</p>
+    <p class="consigna">23. d) 500 g + 300 g + 2,5 kg</p>
+    <p class="proc">Para sumar o restar, todas las medidas tienen que estar en la misma unidad. Paso todo a gramos:
+500 g (ya está en gramos)
+300 g (ya está en gramos)
+2,5 kg = 2500 g   (de kg a g hay 3 saltos hacia la derecha: la coma corre 3 lugares a la derecha (se multiplica por 1000))
+500 g + 300 g + 2500 g = 3300 g
+3300 g = 3,3 kg   (de g a kg hay 3 saltos hacia la izquierda: la coma corre 3 lugares a la izquierda (se divide por 1000))
+3300 g = 3300000 mg   (de g a mg hay 3 saltos hacia la derecha: la coma corre 3 lugares a la derecha (se multiplica por 1000))</p>
+    <p class="resp"><b>Respuesta:</b> 3,3 kg · 3300 g · 3300000 mg</p>
+    <p class="consigna">24. e) 0,025 kg + 0,150 g + 0,045 kg</p>
+    <p class="proc">Para sumar o restar, todas las medidas tienen que estar en la misma unidad. Paso todo a gramos:
+0,025 kg = 25 g   (de kg a g hay 3 saltos hacia la derecha: la coma corre 3 lugares a la derecha (se multiplica por 1000))
+0,150 g (ya está en gramos)
+0,045 kg = 45 g   (de kg a g hay 3 saltos hacia la derecha: la coma corre 3 lugares a la derecha (se multiplica por 1000))
+25 g + 0,15 g + 45 g = 70,15 g
+70,15 g = 0,07015 kg   (de g a kg hay 3 saltos hacia la izquierda: la coma corre 3 lugares a la izquierda (se divide por 1000))
+70,15 g = 70150 mg   (de g a mg hay 3 saltos hacia la derecha: la coma corre 3 lugares a la derecha (se multiplica por 1000))</p>
+    <p class="resp"><b>Respuesta:</b> 0,07015 kg · 70,15 g · 70150 mg</p>
+    <p class="consigna">25. f) 100 mg + 550 mg + 1,165 g</p>
+    <p class="proc">Para sumar o restar, todas las medidas tienen que estar en la misma unidad. Paso todo a gramos:
+100 mg = 0,1 g   (de mg a g hay 3 saltos hacia la izquierda: la coma corre 3 lugares a la izquierda (se divide por 1000))
+550 mg = 0,55 g   (de mg a g hay 3 saltos hacia la izquierda: la coma corre 3 lugares a la izquierda (se divide por 1000))
+1,165 g (ya está en gramos)
+0,1 g + 0,55 g + 1,165 g = 1,815 g
+1,815 g = 0,001815 kg   (de g a kg hay 3 saltos hacia la izquierda: la coma corre 3 lugares a la izquierda (se divide por 1000))
+1,815 g = 1815 mg   (de g a mg hay 3 saltos hacia la derecha: la coma corre 3 lugares a la derecha (se multiplica por 1000))</p>
+    <p class="resp"><b>Respuesta:</b> 0,001815 kg · 1,815 g · 1815 mg</p>
+    <h3>4- Reste y exprese el resultado en gramos y miligramos</h3>
+    <p class="consigna">26. a) 0,5 g − 125 mg</p>
+    <p class="proc">Para sumar o restar, todas las medidas tienen que estar en la misma unidad. Paso todo a gramos:
+0,5 g (ya está en gramos)
+125 mg = 0,125 g   (de mg a g hay 3 saltos hacia la izquierda: la coma corre 3 lugares a la izquierda (se divide por 1000))
+0,5 g − 0,125 g = 0,375 g
+0,375 g = 375 mg   (de g a mg hay 3 saltos hacia la derecha: la coma corre 3 lugares a la derecha (se multiplica por 1000))</p>
+    <p class="resp"><b>Respuesta:</b> 0,375 g · 375 mg</p>
+    <p class="consigna">27. b) 1325 g − 0,150 mg</p>
+    <p class="proc">Para sumar o restar, todas las medidas tienen que estar en la misma unidad. Paso todo a gramos:
+1325 g (ya está en gramos)
+0,150 mg = 0,00015 g   (de mg a g hay 3 saltos hacia la izquierda: la coma corre 3 lugares a la izquierda (se divide por 1000))
+1325 g − 0,00015 g = 1324,99985 g
+1324,99985 g = 1324999,85 mg   (de g a mg hay 3 saltos hacia la derecha: la coma corre 3 lugares a la derecha (se multiplica por 1000))</p>
+    <p class="resp"><b>Respuesta:</b> 1324,99985 g · 1324999,85 mg</p>
+    <p class="consigna">28. c) 670 mg − 2,5 g</p>
+    <p class="proc">Para sumar o restar, todas las medidas tienen que estar en la misma unidad. Paso todo a gramos:
+670 mg = 0,67 g   (de mg a g hay 3 saltos hacia la izquierda: la coma corre 3 lugares a la izquierda (se divide por 1000))
+2,5 g (ya está en gramos)
+0,67 g − 2,5 g = −1,83 g
+−1,83 g = −1830 mg   (de g a mg hay 3 saltos hacia la derecha: la coma corre 3 lugares a la derecha (se multiplica por 1000))</p>
+    <p class="resp"><b>Respuesta:</b> −1,83 g · −1830 mg</p>
+    <p class="consigna">29. d) 1,5 tn − 360 kg − 1,1 tn</p>
+    <p class="proc">Para sumar o restar, todas las medidas tienen que estar en la misma unidad. Paso todo a gramos:
+1,5 tn = 1500000 g   (de tn a g hay 6 saltos hacia la derecha: la coma corre 6 lugares a la derecha (se multiplica por 1000000))
+360 kg = 360000 g   (de kg a g hay 3 saltos hacia la derecha: la coma corre 3 lugares a la derecha (se multiplica por 1000))
+1,1 tn = 1100000 g   (de tn a g hay 6 saltos hacia la derecha: la coma corre 6 lugares a la derecha (se multiplica por 1000000))
+1500000 g − 360000 g − 1100000 g = 40000 g
+40000 g = 40000000 mg   (de g a mg hay 3 saltos hacia la derecha: la coma corre 3 lugares a la derecha (se multiplica por 1000))</p>
+    <p class="resp"><b>Respuesta:</b> 40000 g · 40000000 mg</p>
+    <p class="consigna">30. e) 12,7 mg − 0,0045 g</p>
+    <p class="proc">Para sumar o restar, todas las medidas tienen que estar en la misma unidad. Paso todo a gramos:
+12,7 mg = 0,0127 g   (de mg a g hay 3 saltos hacia la izquierda: la coma corre 3 lugares a la izquierda (se divide por 1000))
+0,0045 g (ya está en gramos)
+0,0127 g − 0,0045 g = 0,0082 g
+0,0082 g = 8,2 mg   (de g a mg hay 3 saltos hacia la derecha: la coma corre 3 lugares a la derecha (se multiplica por 1000))</p>
+    <p class="resp"><b>Respuesta:</b> 0,0082 g · 8,2 mg</p>
+    <p class="consigna">31. f) 0,1234 g − 11,4 mg</p>
+    <p class="proc">Para sumar o restar, todas las medidas tienen que estar en la misma unidad. Paso todo a gramos:
+0,1234 g (ya está en gramos)
+11,4 mg = 0,0114 g   (de mg a g hay 3 saltos hacia la izquierda: la coma corre 3 lugares a la izquierda (se divide por 1000))
+0,1234 g − 0,0114 g = 0,112 g
+0,112 g = 112 mg   (de g a mg hay 3 saltos hacia la derecha: la coma corre 3 lugares a la derecha (se multiplica por 1000))</p>
+    <p class="resp"><b>Respuesta:</b> 0,112 g · 112 mg</p>
+    <p class="por-que">En la 28 el resultado es negativo porque se resta más de lo que había: en un problema real no puede quedar una masa negativa, así que hay que revisar el enunciado.</p>
+    <h3>5- Escriba las siguientes medidas en gramos (g)</h3>
+    <p class="consigna">32. a) 2,7 mg</p>
+    <p class="proc">Tabla de saltos: de mg a g hay 3 saltos hacia la izquierda: la coma corre 3 lugares a la izquierda (se divide por 1000).
+2,7 mg = 0,0027 g</p>
+    <p class="resp"><b>Respuesta:</b> 0,0027 g</p>
+    <p class="consigna">33. b) 7,1 kg</p>
+    <p class="proc">Tabla de saltos: de kg a g hay 3 saltos hacia la derecha: la coma corre 3 lugares a la derecha (se multiplica por 1000).
+7,1 kg = 7100 g</p>
+    <p class="resp"><b>Respuesta:</b> 7100 g</p>
+    <p class="consigna">34. c) 5 dag</p>
+    <p class="proc">Tabla de saltos: de dag a g hay 1 salto hacia la derecha: la coma corre 1 lugar a la derecha (se multiplica por 10).
+5 dag = 50 g</p>
+    <p class="resp"><b>Respuesta:</b> 50 g</p>
+    <p class="consigna">35. d) 3 kg</p>
+    <p class="proc">Tabla de saltos: de kg a g hay 3 saltos hacia la derecha: la coma corre 3 lugares a la derecha (se multiplica por 1000).
+3 kg = 3000 g</p>
+    <p class="resp"><b>Respuesta:</b> 3000 g</p>
+    <p class="consigna">36. e) 0,005 kg</p>
+    <p class="proc">Tabla de saltos: de kg a g hay 3 saltos hacia la derecha: la coma corre 3 lugares a la derecha (se multiplica por 1000).
+0,005 kg = 5 g</p>
+    <p class="resp"><b>Respuesta:</b> 5 g</p>
+    <p class="consigna">37. f) 9 mg</p>
+    <p class="proc">Tabla de saltos: de mg a g hay 3 saltos hacia la izquierda: la coma corre 3 lugares a la izquierda (se divide por 1000).
+9 mg = 0,009 g</p>
+    <p class="resp"><b>Respuesta:</b> 0,009 g</p>
+    <h3>6- Escriba las siguientes medidas en kilogramos (kg)</h3>
+    <p class="consigna">38. a) 3,5 tn</p>
+    <p class="proc">Tabla de saltos: de tn a kg hay 3 saltos hacia la derecha: la coma corre 3 lugares a la derecha (se multiplica por 1000).
+3,5 tn = 3500 kg</p>
+    <p class="resp"><b>Respuesta:</b> 3500 kg</p>
+    <p class="consigna">39. b) 2500 g</p>
+    <p class="proc">Tabla de saltos: de g a kg hay 3 saltos hacia la izquierda: la coma corre 3 lugares a la izquierda (se divide por 1000).
+2500 g = 2,5 kg</p>
+    <p class="resp"><b>Respuesta:</b> 2,5 kg</p>
+    <p class="consigna">40. c) 11000 mg</p>
+    <p class="proc">Tabla de saltos: de mg a kg hay 6 saltos hacia la izquierda: la coma corre 6 lugares a la izquierda (se divide por 1000000).
+11000 mg = 0,011 kg</p>
+    <p class="resp"><b>Respuesta:</b> 0,011 kg</p>
+    <p class="consigna">41. d) 0,4 tn</p>
+    <p class="proc">Tabla de saltos: de tn a kg hay 3 saltos hacia la derecha: la coma corre 3 lugares a la derecha (se multiplica por 1000).
+0,4 tn = 400 kg</p>
+    <p class="resp"><b>Respuesta:</b> 400 kg</p>
+    <p class="consigna">42. e) 250 g</p>
+    <p class="proc">Tabla de saltos: de g a kg hay 3 saltos hacia la izquierda: la coma corre 3 lugares a la izquierda (se divide por 1000).
+250 g = 0,250 kg</p>
+    <p class="resp"><b>Respuesta:</b> 0,250 kg</p>
+    <p class="consigna">43. f) 5000 mg</p>
+    <p class="proc">Tabla de saltos: de mg a kg hay 6 saltos hacia la izquierda: la coma corre 6 lugares a la izquierda (se divide por 1000000).
+5000 mg = 0,005 kg</p>
+    <p class="resp"><b>Respuesta:</b> 0,005 kg</p>
+    <h3>7- Escriba las siguientes medidas en miligramos (mg)</h3>
+    <p class="consigna">44. a) 5000 g</p>
+    <p class="proc">Tabla de saltos: de g a mg hay 3 saltos hacia la derecha: la coma corre 3 lugares a la derecha (se multiplica por 1000).
+5000 g = 5000000 mg</p>
+    <p class="resp"><b>Respuesta:</b> 5000000 mg</p>
+    <p class="consigna">45. b) 35 g</p>
+    <p class="proc">Tabla de saltos: de g a mg hay 3 saltos hacia la derecha: la coma corre 3 lugares a la derecha (se multiplica por 1000).
+35 g = 35000 mg</p>
+    <p class="resp"><b>Respuesta:</b> 35000 mg</p>
+    <p class="consigna">46. c) 0,001 g</p>
+    <p class="proc">Tabla de saltos: de g a mg hay 3 saltos hacia la derecha: la coma corre 3 lugares a la derecha (se multiplica por 1000).
+0,001 g = 1 mg</p>
+    <p class="resp"><b>Respuesta:</b> 1 mg</p>
+    <p class="consigna">47. d) 1 kg</p>
+    <p class="proc">Tabla de saltos: de kg a mg hay 6 saltos hacia la derecha: la coma corre 6 lugares a la derecha (se multiplica por 1000000).
+1 kg = 1000000 mg</p>
+    <p class="resp"><b>Respuesta:</b> 1000000 mg</p>
+    <p class="consigna">48. e) 10 g</p>
+    <p class="proc">Tabla de saltos: de g a mg hay 3 saltos hacia la derecha: la coma corre 3 lugares a la derecha (se multiplica por 1000).
+10 g = 10000 mg</p>
+    <p class="resp"><b>Respuesta:</b> 10000 mg</p>
+    <p class="consigna">49. f) 2,4 kg</p>
+    <p class="proc">Tabla de saltos: de kg a mg hay 6 saltos hacia la derecha: la coma corre 6 lugares a la derecha (se multiplica por 1000000).
+2,4 kg = 2400000 mg</p>
+    <p class="resp"><b>Respuesta:</b> 2400000 mg</p>
+    <h3>8- Ordene las medidas de mayor a menor según la cantidad de materia</h3>
+    <p class="consigna">50. 6000 g · 7200 mg · 562 mg · 0,002 kg</p>
+    <p class="proc">Para comparar, paso todas las medidas a la misma unidad (gramos):
+6000 g = 6000 g
+7200 mg = 7,2 g
+562 mg = 0,562 g
+0,002 kg = 2 g</p>
+    <p class="resp"><b>Respuesta:</b> 1.° 6000 g · 2.° 7200 mg · 3.° 0,002 kg · 4.° 562 mg</p>
+  </article>
+</section>
+</main>
+<footer>Ciencias Naturales – Química · 1.er año · Ing. Agr. Silvina C. Prieto</footer>
+<script>
+(() => {
+  const b = document.getElementById("tema"), raiz = document.documentElement;
+  let t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const ap = () => { raiz.dataset.theme = t; b.textContent = t === "dark" ? "Tema claro" : "Tema oscuro"; };
+  ap(); b.addEventListener("click", () => { t = t === "dark" ? "light" : "dark"; ap(); });
+})();
+</script>
+</body>
+</html>

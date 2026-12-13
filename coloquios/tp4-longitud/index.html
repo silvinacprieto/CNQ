@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TPN°4 – Propiedades de la materia: longitud, superficie y volumen · Modelo resuelto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../clases/01-materia-medicion-densidad/simuladores/estilo.css">
+<style>
+.informe { background: #fffdf7; color: #1d2320; border: 1px solid var(--line); border-radius: 12px; padding: 28px 32px; display: grid; gap: 14px; font-size: 18px; line-height: 1.6; }
+.informe h2 { font-family: var(--font-display); font-size: 26px; margin: 0; text-align: center; }
+.informe h3 { font-family: var(--font-display); font-size: 20px; margin: 10px 0 0; border-bottom: 2px solid #c9c2ad; padding-bottom: 4px; }
+.informe h4 { margin: 4px 0 0; font-size: 18px; }
+.informe p, .informe ul, .informe ol { margin: 0; }
+.informe .encabezado { border: 1px solid #c9c2ad; border-radius: 8px; padding: 10px 14px; display: grid; gap: 2px; font-size: 16px; }
+.informe .completar { color: #7a6f55; font-style: italic; }
+.informe table { border-collapse: collapse; width: 100%; font-size: 16px; }
+.informe th, .informe td { border: 1px solid #b9b19a; padding: 6px 10px; text-align: left; vertical-align: top; }
+.informe th { background: #f1ecdd; }
+.esquemas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.esquemas figure { margin: 0; background: #fff; border: 1px solid #d9d3c1; border-radius: 10px; padding: 8px; }
+.esquemas svg { width: 100%; height: auto; display: block; }
+.esquemas figcaption { font-size: 14px; text-align: center; color: #4a5558; }
+.nota-alumno { border-left: 4px solid var(--warn); background: color-mix(in srgb, var(--warn) 10%, var(--surface)); padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: 16px; }
+.lista-control label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; font-size: 17px; }
+.lista-control input { width: 22px; height: 22px; flex: none; accent-color: var(--accent); margin-top: 2px; }
+@media print {
+  nav.secciones, .no-imprimir, footer { display: none !important; }
+  body { background: #fff; }
+  .informe { border: none; padding: 0; }
+}
+.resp { margin: 0; padding: 6px 12px; border-left: 4px solid #2f7d5b; background: #eef6f1; border-radius: 0 8px 8px 0; }
+.resp b { color: #1f5e43; }
+.proc { margin: 0; padding: 6px 12px; border-left: 4px solid #c9c2ad; background: #f7f4ea; border-radius: 0 8px 8px 0; font-family: "IBM Plex Mono", monospace; font-size: 15px; line-height: 1.7; white-space: pre-line; }
+.por-que { font-size: 15px; color: #4a5558; margin: 2px 0 0 16px; }
+.consigna { font-weight: 600; margin-top: 6px !important; }
+.pasos4 { display: grid; gap: 6px; }
+.pasos4 > div { display: grid; grid-template-columns: 150px 1fr; gap: 10px; border: 1px solid #d9d3c1; border-radius: 8px; padding: 8px 12px; background: #fff; }
+.pasos4 > div > b { color: #1f5e43; }
+.esq { max-width: 340px; background: #fff; border: 1px solid #d9d3c1; border-radius: 8px; padding: 6px; }
+.esq svg { width: 100%; height: auto; display: block; }
+@media (max-width: 640px) { .pasos4 > div { grid-template-columns: 1fr; } }
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="kicker">CIENCIAS NATURALES – QUÍMICA · 1.ER AÑO · INTENSIFICACIÓN Y COLOQUIOS</div>
+  <h1>TP N° 4: Propiedades de la materia: longitud · Modelo resuelto</h1>
+  <p class="lead">Así tiene que quedar el TP N° 4 en tu carpeta para el coloquio: cada consigna con su procedimiento y los problemas resueltos paso a paso.</p>
+</header>
+<nav class="secciones" aria-label="Partes">
+  <div class="fila">
+    <a href="../evaluacion-4/">← Evaluación N° 4</a>
+    <a href="../teoria-evaluacion-4/">Teoría</a>
+    <button type="button" id="tema">Tema oscuro</button>
+  </div>
+</nav>
+<main>
+<section class="bloque" id="como">
+  <div class="titulo"><span class="num">1</span><h2>Cómo presentarlo en la carpeta</h2></div>
+  <ul>
+    <li>Copia el número de cada consigna, la consigna y la respuesta, con el <strong>procedimiento completo</strong>.</li>
+    <li>En los problemas sigue los cuatro pasos de la guía: comprender, datos (con un esquema), resolver y comprobar. <strong>Despeja renglón por renglón</strong>, uno debajo del otro, y <strong>reemplaza los datos al final</strong>, con sus unidades.</li>
+    <li>Escribe el número y la unidad con un espacio entre los dos: <em>70 cm</em>.</li>
+  </ul>
+  <p class="no-imprimir"><button type="button" class="boton" onclick="print()">Imprimir el modelo</button></p>
+</section>
+<section class="bloque" id="tp">
+  <div class="titulo"><span class="num">2</span><h2>El TP resuelto</h2></div>
+  <article class="informe">
+    <h2>TPN°4 – Propiedades de la materia: longitud, superficie y volumen</h2>
+    <div class="encabezado">
+      <span><strong>Institución:</strong> Escuela Experimental PROA – Sede Marcos Juárez</span>
+      <span><strong>Asignatura:</strong> Ciencias Naturales Química</span>
+      <span><strong>Curso y fecha:</strong> <span class="completar">1.° año, división … · fecha</span></span>
+      <span><strong>Alumno/a:</strong> <span class="completar">apellido y nombre</span></span>
+    </div>
+    <h3>Materia y propiedades de la materia</h3>
+    <p class="consigna">1- Marca lo correcto.</p>
+    <p class="resp"><b>Respuesta:</b> En el SI se mide en kg → <strong>masa</strong> · en m³ → <strong>volumen</strong> · en m → <strong>longitud</strong> · se mide en L → <strong>capacidad</strong> · en m² → <strong>superficie</strong>.</p>
+    <p class="por-que">El litro es la unidad de capacidad; como 1 L = 1 dm³, en el curso usamos capacidad y volumen como sinónimos.</p>
+    <h3>2- Exprese las siguientes medidas en cm</h3>
+    <p class="consigna">5. a) 7 dm</p>
+    <p class="proc">Tabla de saltos: de dm a cm hay 1 salto hacia la derecha: la coma corre 1 lugar a la derecha (se multiplica por 10).
+7 dm = 70 cm</p>
+    <p class="resp"><b>Respuesta:</b> 70 cm</p>
+    <p class="consigna">6. b) 80 mm</p>
+    <p class="proc">Tabla de saltos: de mm a cm hay 1 salto hacia la izquierda: la coma corre 1 lugar a la izquierda (se divide por 10).
+80 mm = 8 cm</p>
+    <p class="resp"><b>Respuesta:</b> 8 cm</p>
+    <p class="consigna">7. c) 2 m</p>
+    <p class="proc">Tabla de saltos: de m a cm hay 2 saltos hacia la derecha: la coma corre 2 lugares a la derecha (se multiplica por 100).
+2 m = 200 cm</p>
+    <p class="resp"><b>Respuesta:</b> 200 cm</p>
+    <p class="consigna">8. d) 1,25 m</p>
+    <p class="proc">Tabla de saltos: de m a cm hay 2 saltos hacia la derecha: la coma corre 2 lugares a la derecha (se multiplica por 100).
+1,25 m = 125 cm</p>
+    <p class="resp"><b>Respuesta:</b> 125 cm</p>
+    <p class="consigna">9. e) 0,30 m</p>
+    <p class="proc">Tabla de saltos: de m a cm hay 2 saltos hacia la derecha: la coma corre 2 lugares a la derecha (se multiplica por 100).
+0,30 m = 30 cm</p>
+    <p class="resp"><b>Respuesta:</b> 30 cm</p>
+    <h3>3- Exprese las siguientes medidas en mm</h3>
+    <p class="consigna">10. a) 4 cm</p>
+    <p class="proc">Tabla de saltos: de cm a mm hay 1 salto hacia la derecha: la coma corre 1 lugar a la derecha (se multiplica por 10).
+4 cm = 40 mm</p>
+    <p class="resp"><b>Respuesta:</b> 40 mm</p>
+    <p class="consigna">11. b) 2 dm</p>
+    <p class="proc">Tabla de saltos: de dm a mm hay 2 saltos hacia la derecha: la coma corre 2 lugares a la derecha (se multiplica por 100).
+2 dm = 200 mm</p>
+    <p class="resp"><b>Respuesta:</b> 200 mm</p>
+    <p class="consigna">12. c) 30 cm</p>
+    <p class="proc">Tabla de saltos: de cm a mm hay 1 salto hacia la derecha: la coma corre 1 lugar a la derecha (se multiplica por 10).
+30 cm = 300 mm</p>
+    <p class="resp"><b>Respuesta:</b> 300 mm</p>
+    <p class="consigna">13. d) 1,5 m</p>
+    <p class="proc">Tabla de saltos: de m a mm hay 3 saltos hacia la derecha: la coma corre 3 lugares a la derecha (se multiplica por 1000).
+1,5 m = 1500 mm</p>
+    <p class="resp"><b>Respuesta:</b> 1500 mm</p>
+    <p class="consigna">14. e) 6,2 cm</p>
+    <p class="proc">Tabla de saltos: de cm a mm hay 1 salto hacia la derecha: la coma corre 1 lugar a la derecha (se multiplica por 10).
+6,2 cm = 62 mm</p>
+    <p class="resp"><b>Respuesta:</b> 62 mm</p>
+    <h3>4- Exprese las siguientes medidas en m</h3>
+    <p class="consigna">15. a) 80 dm</p>
+    <p class="proc">Tabla de saltos: de dm a m hay 1 salto hacia la izquierda: la coma corre 1 lugar a la izquierda (se divide por 10).
+80 dm = 8 m</p>
+    <p class="resp"><b>Respuesta:</b> 8 m</p>
+    <p class="consigna">16. b) 2000 mm</p>
+    <p class="proc">Tabla de saltos: de mm a m hay 3 saltos hacia la izquierda: la coma corre 3 lugares a la izquierda (se divide por 1000).
+2000 mm = 2 m</p>
+    <p class="resp"><b>Respuesta:</b> 2 m</p>
+    <p class="consigna">17. c) 400 cm</p>
+    <p class="proc">Tabla de saltos: de cm a m hay 2 saltos hacia la izquierda: la coma corre 2 lugares a la izquierda (se divide por 100).
+400 cm = 4 m</p>
+    <p class="resp"><b>Respuesta:</b> 4 m</p>
+    <p class="consigna">18. d) 3,25 hm</p>
+    <p class="proc">Tabla de saltos: de hm a m hay 2 saltos hacia la derecha: la coma corre 2 lugares a la derecha (se multiplica por 100).
+3,25 hm = 325 m</p>
+    <p class="resp"><b>Respuesta:</b> 325 m</p>
+    <p class="consigna">19. e) 25 mm</p>
+    <p class="proc">Tabla de saltos: de mm a m hay 3 saltos hacia la izquierda: la coma corre 3 lugares a la izquierda (se divide por 1000).
+25 mm = 0,025 m</p>
+    <p class="resp"><b>Respuesta:</b> 0,025 m</p>
+    <h3>5- Realice las operaciones y exprese el resultado en m</h3>
+    <p class="consigna">20. a) 2,6 km + 4,07 km</p>
+    <p class="proc">Paso cada medida a metros:
+2,6 km = 2600 m   (de km a m hay 3 saltos hacia la derecha: la coma corre 3 lugares a la derecha (se multiplica por 1000))
+4,07 km = 4070 m   (de km a m hay 3 saltos hacia la derecha: la coma corre 3 lugares a la derecha (se multiplica por 1000))
+2600 m + 4070 m = 6670 m</p>
+    <p class="resp"><b>Respuesta:</b> 6670 m</p>
+    <p class="consigna">21. b) 3,780 km + 2,45 hm</p>
+    <p class="proc">Paso cada medida a metros:
+3,780 km = 3780 m   (de km a m hay 3 saltos hacia la derecha: la coma corre 3 lugares a la derecha (se multiplica por 1000))
+2,45 hm = 245 m   (de hm a m hay 2 saltos hacia la derecha: la coma corre 2 lugares a la derecha (se multiplica por 100))
+3780 m + 245 m = 4025 m</p>
+    <p class="resp"><b>Respuesta:</b> 4025 m</p>
+    <p class="consigna">22. c) 4,305 km + 2,068 km</p>
+    <p class="proc">Paso cada medida a metros:
+4,305 km = 4305 m   (de km a m hay 3 saltos hacia la derecha: la coma corre 3 lugares a la derecha (se multiplica por 1000))
+2,068 km = 2068 m   (de km a m hay 3 saltos hacia la derecha: la coma corre 3 lugares a la derecha (se multiplica por 1000))
+4305 m + 2068 m = 6373 m</p>
+    <p class="resp"><b>Respuesta:</b> 6373 m</p>
+    <p class="consigna">23. d) 96 hm + 420 dam</p>
+    <p class="proc">Paso cada medida a metros:
+96 hm = 9600 m   (de hm a m hay 2 saltos hacia la derecha: la coma corre 2 lugares a la derecha (se multiplica por 100))
+420 dam = 4200 m   (de dam a m hay 1 salto hacia la derecha: la coma corre 1 lugar a la derecha (se multiplica por 10))
+9600 m + 4200 m = 13800 m</p>
+    <p class="resp"><b>Respuesta:</b> 13800 m</p>
+    <p class="consigna">24. e) 47,5 dam − 3,62 hm</p>
+    <p class="proc">Paso cada medida a metros:
+47,5 dam = 475 m   (de dam a m hay 1 salto hacia la derecha: la coma corre 1 lugar a la derecha (se multiplica por 10))
+3,62 hm = 362 m   (de hm a m hay 2 saltos hacia la derecha: la coma corre 2 lugares a la derecha (se multiplica por 100))
+475 m − 362 m = 113 m</p>
+    <p class="resp"><b>Respuesta:</b> 113 m</p>
+    <h3>Para pensar y calcular</h3>
+    <p class="nota-alumno no-imprimir">Los problemas se resuelven con la <strong>Guía para resolver problemas</strong>: comprender, datos con esquema, resolver (despejar renglón por renglón y reemplazar los datos al final) y comprobar.</p>
+    <p class="consigna">6- Una persona camina 120 pasos por minuto y sus pasos miden 75 cm.</p>
+    <p class="consigna">25. a) ¿Cuál es la distancia en m que esa persona recorre en un minuto?</p>
+    <div class="pasos4">
+      <div><b>1. Comprender</b><span>Busco la distancia (d) que recorre en 1 minuto, en metros.</span></div>
+      <div><b>2. Datos</b><span>n = 120 pasos · l = 75 cm = 0,75 m (2 saltos a la izquierda) · d = ?</span></div>
+      <div><b>3. Resolver</b><span class="proc" style="border:none;background:none;padding:0">d = n · l
+d = 120 · 0,75 m
+d = 90 m</span></div>
+      <div><b>4. Comprobar</b><span>La unidad es de longitud y 90 m en un minuto es razonable para una caminata. <strong>Respuesta: 90 m.</strong></span></div>
+    </div>
+    <p class="consigna">26. b) Si tarda 6 minutos en recorrer el contorno de un lote cuadrado, ¿cuál es el perímetro del lote en m?</p>
+    <div class="pasos4">
+      <div><b>1. Comprender</b><span>Busco el perímetro (P) del lote: el contorno que recorre en 6 minutos.</span></div>
+      <div><b>2. Datos</b><span><span class="esq" style="display:block;margin-bottom:6px"><svg viewBox="0 0 300 170" role="img"><rect x="90" y="25" width="120" height="120" fill="#e8f2e1" stroke="#1d2320" stroke-width="2"/><text x="150" y="90" text-anchor="middle" font-size="12" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">lote cuadrado</text><text x="150" y="18" text-anchor="middle" font-size="12" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">l = ?</text><text x="218" y="90" font-size="12" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">l</text><text x="150" y="162" text-anchor="middle" font-size="12" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">P = 4 · l</text></svg></span>t = 6 min · en 1 min recorre 90 m · P = ?</span></div>
+      <div><b>3. Resolver</b><span class="proc" style="border:none;background:none;padding:0">P = 6 · 90 m
+P = 540 m</span></div>
+      <div><b>4. Comprobar</b><span>Es mayor que lo que recorre en un minuto. <strong>Respuesta: 540 m.</strong></span></div>
+    </div>
+    <p class="consigna">27. c) ¿Cuánto mide cada lado del lote?</p>
+    <div class="pasos4">
+      <div><b>1. Comprender</b><span>Busco el lado (l) de un cuadrado del que conozco el perímetro.</span></div>
+      <div><b>2. Datos</b><span>P = 540 m · l = ?</span></div>
+      <div><b>3. Resolver</b><span class="proc" style="border:none;background:none;padding:0">P = 4 · l
+P / 4 = l
+l = P / 4
+l = 540 m / 4
+l = 135 m</span></div>
+      <div><b>4. Comprobar</b><span>Compruebo: 4 · 135 m = 540 m. <strong>Respuesta: 135 m.</strong></span></div>
+    </div>
+    <p class="consigna">7- Se quiere colocar a 1,35 m del suelo un cartel de precaución en el laboratorio. El cartel mide 40 cm de altura.</p>
+    <p class="consigna">28. a) ¿A qué altura en m se encuentra la parte superior del cartel?</p>
+    <div class="pasos4">
+      <div><b>1. Comprender</b><span>Busco la altura de la parte superior del cartel (h), en metros.</span></div>
+      <div><b>2. Datos</b><span><span class="esq" style="display:block;margin-bottom:6px"><svg viewBox="0 0 300 170" role="img"><line x1="40" y1="160" x2="260" y2="160" stroke="#1d2320" stroke-width="2"/><line x1="40" y1="10" x2="260" y2="10" stroke="#1d2320" stroke-width="2"/><text x="262" y="164" font-size="12" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">suelo</text><text x="262" y="14" font-size="12" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">techo</text><rect x="120" y="60" width="70" height="30" fill="#f6d55c" stroke="#1d2320"/><text x="155" y="80" text-anchor="middle" font-size="12" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">⚠</text><line x1="100" y1="160" x2="100" y2="90" stroke="#3d6fc7"/><text x="62" y="130" font-size="12" fill="#1d2320" font-family="IBM Plex Sans, sans-serif" fill="#3d6fc7">1,35 m</text><line x1="200" y1="90" x2="200" y2="60" stroke="#e0574f"/><text x="204" y="80" font-size="12" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">40 cm</text><line x1="220" y1="60" x2="220" y2="10" stroke="#2f7d5b"/><text x="224" y="40" font-size="12" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">x = ?</text><line x1="30" y1="160" x2="30" y2="10" stroke="#999" stroke-dasharray="3 3"/><text x="4" y="90" font-size="12" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">2,80 m</text></svg></span>h<sub>base</sub> = 1,35 m · a = 40 cm = 0,40 m · h = ?</span></div>
+      <div><b>3. Resolver</b><span class="proc" style="border:none;background:none;padding:0">h = h<sub>base</sub> + a
+h = 1,35 m + 0,40 m
+h = 1,75 m</span></div>
+      <div><b>4. Comprobar</b><span>Para sumar, las dos medidas están en metros. <strong>Respuesta: 1,75 m.</strong></span></div>
+    </div>
+    <p class="consigna">29. b) ¿A cuántos cm está del techo, si el techo se halla a 2,80 m del suelo?</p>
+    <div class="pasos4">
+      <div><b>1. Comprender</b><span>Busco la distancia (x) entre la parte superior del cartel y el techo, en centímetros.</span></div>
+      <div><b>2. Datos</b><span>h<sub>techo</sub> = 2,80 m · h = 1,75 m · x = ?</span></div>
+      <div><b>3. Resolver</b><span class="proc" style="border:none;background:none;padding:0">h + x = h<sub>techo</sub>
+x = h<sub>techo</sub> − h
+x = 2,80 m − 1,75 m
+x = 1,05 m
+x = 105 cm (2 saltos a la derecha)</span></div>
+      <div><b>4. Comprobar</b><span>Compruebo: 1,75 m + 1,05 m = 2,80 m. <strong>Respuesta: 105 cm.</strong></span></div>
+    </div>
+    <p class="consigna">8- Se necesita sellar con tres vueltas de cinta film stretch la boca de un Erlenmeyer. El diámetro de la boca es de 2,5 cm. (π = 3,14159)</p>
+    <p class="consigna">30. a) ¿Cuántos cm de cinta necesito para dar las tres vueltas?</p>
+    <div class="pasos4">
+      <div><b>1. Comprender</b><span>Busco el largo de cinta (L) para dar 3 vueltas alrededor de la boca, en cm. Una vuelta es el perímetro de la circunferencia.</span></div>
+      <div><b>2. Datos</b><span><span class="esq" style="display:block;margin-bottom:6px"><svg viewBox="0 0 300 170" role="img"><circle cx="150" cy="80" r="55" fill="#eef4f7" stroke="#1d2320" stroke-width="2"/><circle cx="150" cy="80" r="61" fill="none" stroke="#9b6fb0" stroke-width="2" stroke-dasharray="6 3"/><line x1="95" y1="80" x2="205" y2="80" stroke="#e0574f" stroke-width="2"/><text x="150" y="74" text-anchor="middle" font-size="12" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">D = 2,5 cm</text><text x="150" y="160" text-anchor="middle" font-size="12" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">boca del Erlenmeyer vista desde arriba</text></svg></span>D = 2,5 cm · π = 3,14159 · vueltas = 3 · L = ?</span></div>
+      <div><b>3. Resolver</b><span class="proc" style="border:none;background:none;padding:0">P = π · D
+L = 3 · P
+L = 3 · π · D
+L = 3 · 3,14159 · 2,5 cm
+L = 23,561925 cm
+L ≈ 23,56 cm</span></div>
+      <div><b>4. Comprobar</b><span>Una vuelta mide unos 7,85 cm; tres vueltas, unos 23,56 cm. <strong>Respuesta: 23,56 cm.</strong></span></div>
+    </div>
+    <p class="consigna">9- Un rectángulo tiene un perímetro de 36 cm. Uno de sus lados largos mide 12 cm. ¿Cuánto mide cada uno de los lados cortos?</p>
+    <p class="consigna">31.</p>
+    <div class="pasos4">
+      <div><b>1. Comprender</b><span>Busco el lado corto (c) de un rectángulo del que conozco el perímetro y el lado largo.</span></div>
+      <div><b>2. Datos</b><span><span class="esq" style="display:block;margin-bottom:6px"><svg viewBox="0 0 300 170" role="img"><rect x="60" y="45" width="180" height="80" fill="#fdf3e1" stroke="#1d2320" stroke-width="2"/><text x="150" y="38" text-anchor="middle" font-size="12" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">L = 12 cm</text><text x="150" y="142" text-anchor="middle" font-size="12" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">L = 12 cm</text><text x="52" y="90" text-anchor="end" font-size="12" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">c = ?</text><text x="248" y="90" font-size="12" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">c = ?</text><text x="150" y="90" text-anchor="middle" font-size="12" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">P = 36 cm</text></svg></span>P = 36 cm · L = 12 cm · c = ?</span></div>
+      <div><b>3. Resolver</b><span class="proc" style="border:none;background:none;padding:0">P = 2 · L + 2 · c
+P − 2 · L = 2 · c
+(P − 2 · L) / 2 = c
+c = (P − 2 · L) / 2
+c = (36 cm − 2 · 12 cm) / 2
+c = 12 cm / 2
+c = 6 cm</span></div>
+      <div><b>4. Comprobar</b><span>Compruebo: 12 cm + 12 cm + 6 cm + 6 cm = 36 cm. <strong>Respuesta: 6 cm.</strong></span></div>
+    </div>
+  </article>
+</section>
+</main>
+<footer>Ciencias Naturales – Química · 1.er año · Ing. Agr. Silvina C. Prieto</footer>
+<script>
+(() => {
+  const b = document.getElementById("tema"), raiz = document.documentElement;
+  let t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const ap = () => { raiz.dataset.theme = t; b.textContent = t === "dark" ? "Tema claro" : "Tema oscuro"; };
+  ap(); b.addEventListener("click", () => { t = t === "dark" ? "light" : "dark"; ap(); });
+})();
+</script>
+</body>
+</html>
