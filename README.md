@@ -30,7 +30,7 @@ La motricidad fina usa [`recursos/caligrafia.html`](recursos/caligrafia.html): a
 | 1 | [Autoevaluación: el método y la comunicación científica](evaluaciones/01-metodo-cientifico-autoevaluacion/) | Las 20 preguntas de la Evaluación N° 1 sobre el texto de BioCare, con corrección inmediata y resultado por aprendizaje (nota truncada, 7 en todos para aprobar). Práctica extra: unir con flechas, completar palabras y tabla de datos. La página no guarda datos. |
 | 6 | [Sustancias puras y mezclas](evaluaciones/06-sustancias-puras-y-mezclas/) | Clasificación de la materia, esquemas de partículas, tablero para dibujar mezclas, soluciones, coloides y suspensiones, comprensión lectora (la leche como sistema coloidal). La página no guarda datos: los alumnos capturan el resultado de cada parte. |
 | 6 (recuperatorio) | [Preparación para el recuperatorio](evaluaciones/06-recuperatorio-preparacion/) | Repaso de las ideas centrales, 10 preguntas rápidas y 10 consignas con esquemas de partículas (identificar y dibujar elementos, compuestos y mezclas) y 8 consignas de comprensión lectora sobre el capítulo 2 del libro. La página no guarda datos. |
-| 1 (práctica) | [Práctica: el método científico](evaluaciones/01-metodo-cientifico-practica/) | Preguntas sobre la materia, la balanza de globos, el método científico, el informe y Arquímedes. La teoría está en [coloquios/teoria-evaluacion-1](coloquios/teoria-evaluacion-1/). |
+| 1 (práctica) | [Práctica de la Evaluación N° 1](evaluaciones/01-metodo-cientifico-practica/) | Todos los ejercicios: materia, balanza de globos, método científico, informe, Arquímedes, el caso del agua y consignas para unir, completar y calcular. La teoría está en [coloquios/teoria-evaluacion-1](coloquios/teoria-evaluacion-1/). |
 
 ## Laboratorio
 
@@ -47,7 +47,7 @@ CNQ/
 │   └── a-laboratorio-materia-metodo/    Tema A: teoría, actividades, TP y evaluación
 ├── recursos/                        Estilos y scripts compartidos, y la hoja de caligrafía
 ├── evaluaciones/
-│   ├── 01-metodo-cientifico-practica/   Práctica del método científico
+│   ├── 01-metodo-cientifico-practica/   Práctica de la Evaluación N° 1
 │   ├── 06-sustancias-puras-y-mezclas/   Autoevaluación de la Evaluación N° 6
 │   └── 06-recuperatorio-preparacion/    Preparación para el recuperatorio
 └── clases/
@@ -72,7 +72,7 @@ Ing. Agr. Silvina Carla Prieto
 
 En la portada hay un botón por evaluación. Cada página reúne los trabajos prácticos resueltos para la carpeta y la práctica para recuperarla.
 
-- [Evaluación N° 1: el método científico y la materia](coloquios/evaluacion-1/): [teoría](coloquios/teoria-evaluacion-1/), [TP N° 1 resuelto](coloquios/tp1-el-aire-es-materia/), [TP N° 2 resuelto](coloquios/tp2-metodo-cientifico/), [práctica «¿El agua tiene masa?»](coloquios/practica-evaluacion-1/), [práctica «Los cubos de cobre y bronce»](coloquios/practica-evaluacion-1-cubos/) (preguntas del recuperatorio de la Evaluación N° 2), autoevaluación y guía.
+- [Evaluación N° 1: el método científico y la materia](coloquios/evaluacion-1/): [teoría](coloquios/teoria-evaluacion-1/), [TP N° 1 resuelto](coloquios/tp1-el-aire-es-materia/), [TP N° 2 resuelto](coloquios/tp2-metodo-cientifico/), [práctica «Los cubos de cobre y bronce»](coloquios/practica-evaluacion-1-cubos/) (preguntas del recuperatorio de la Evaluación N° 2), autoevaluación y guía.
 - [Evaluación N° 6: sustancias puras y mezclas](coloquios/evaluacion-6/): repaso de teoría, autoevaluación y preparación para el recuperatorio.
 
 Todas las autoevaluaciones muestran la consigna «De los errores se aprende…».

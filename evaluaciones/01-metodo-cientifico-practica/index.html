@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Práctica: el método científico</title>
+<title>Práctica de la Evaluación N° 1: el método científico y la materia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -85,17 +85,46 @@ textarea { font: inherit; font-size: 17px; width: 100%; min-height: 120px; paddi
 .lectura-texto h3 { margin-bottom: 8px; }
 .lectura-texto ul { padding-left: 22px; }
 .arbol { max-width: 640px; }
+/* Unir con flechas */
+.unir { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(40px, 120px) minmax(0, 1.6fr); gap: 0; align-items: start; }
+.unir .col { display: grid; gap: 10px; }
+.unir .col.der { grid-column: 3; }
+.unir svg.lineas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.punto { text-align: left; font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); cursor: pointer; min-height: 48px; }
+.col.izq .punto { font-weight: 600; }
+.punto[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 1px; }
+.punto.unido { border-color: var(--accent); }
+.punto.bien { border-color: var(--ok); box-shadow: inset 4px 0 0 var(--ok); }
+.punto.mal { border-color: var(--bad); box-shadow: inset 4px 0 0 var(--bad); }
+@media (max-width: 640px) { .unir { grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1.4fr); } .punto { font-size: 14px; padding: 8px; } }
+
+/* Completar */
+.banco { display: flex; flex-wrap: wrap; gap: 8px; }
+.banco span { border: 1px dashed var(--line); border-radius: 8px; padding: 4px 10px; font-size: 16px; background: var(--bg); }
+.completar { font-size: 18px; line-height: 2.2; }
+.completar input { font: inherit; font-size: 17px; width: 9.5em; padding: 2px 8px; border: none; border-bottom: 2px solid var(--muted); background: var(--bg); color: var(--ink); border-radius: 4px 4px 0 0; }
+.completar input.bien { border-bottom-color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, var(--bg)); }
+.completar input.mal { border-bottom-color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, var(--bg)); }
+.solucion { font-size: 14px; color: var(--ok); font-weight: 600; }
+
+/* Tabla de datos */
+.tabla-datos { border-collapse: collapse; }
+.tabla-datos th, .tabla-datos td { border: 1px solid var(--line); padding: 6px 10px; text-align: center; }
+.tabla-datos input { font: inherit; width: 5.5em; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); text-align: center; }
+.tabla-datos input.bien { border-color: var(--ok); box-shadow: 0 0 0 2px var(--ok); }
+.tabla-datos input.mal { border-color: var(--bad); box-shadow: 0 0 0 2px var(--bad); }
+.banco + .completar { margin-top: 4px; }
 </style>
 </head>
 <body>
 <header class="top">
   <div class="kicker">CIENCIAS NATURALES – QUÍMICA · 1.ER AÑO · PRÁCTICA</div>
-  <h1>Práctica: el método científico</h1>
-  <p class="lead">Preguntas nuevas sobre el TP N° 1 («¿El aire es materia?») y el TP N° 2 («El método científico»), y la historia de Arquímedes. Cada pregunta te dice al instante si acertaste y por qué. Antes de empezar, repasa la <a href="../../coloquios/teoria-evaluacion-1/">teoría de la Evaluación N° 1</a>.</p>
+  <h1>Práctica de la Evaluación N° 1: el método científico y la materia</h1>
+  <p class="lead">Todos los ejercicios para practicar en un solo lugar: la materia y la balanza de globos, el método científico, el informe, la historia de Arquímedes, un caso nuevo sobre el agua y consignas para unir, completar y calcular. Cada pregunta te dice al instante si acertaste y por qué. Antes de empezar, repasa la <a href="../../coloquios/teoria-evaluacion-1/">teoría de la Evaluación N° 1</a>.</p>
 </header>
 <nav class="secciones" aria-label="Partes"><div class="fila">
   <a href="../../index.html">← Todas las páginas</a><a href="../../coloquios/evaluacion-1/">← Evaluación N° 1 (coloquios)</a>
-  <a href="../../coloquios/teoria-evaluacion-1/">Teoría</a><a href="#parte1">Parte 1</a><a href="#parte2">Parte 2</a><a href="#parte3">Parte 3</a><a href="#parte4">Parte 4</a>
+  <a href="../../coloquios/teoria-evaluacion-1/">Teoría</a><a href="#parte1">Parte 1</a><a href="#parte2">Parte 2</a><a href="#parte3">Parte 3</a><a href="#parte4">Parte 4</a><a href="#parte5">Parte 5</a><a href="#parte6">Parte 6</a>
   <button type="button" id="tema">Tema oscuro</button>
 </div></nav>
 <main>
@@ -129,8 +158,63 @@ textarea { font: inherit; font-size: 17px; width: 100%; min-height: 120px; paddi
   <div class="idea"><strong>Lee el texto.</strong> El rey Hierón II le encargó a un orfebre una corona de oro puro. Cuando la recibió, sospechó que el orfebre había reemplazado parte del oro por plata, pero no quería fundir la corona para comprobarlo, así que le pidió ayuda a Arquímedes. La plata es menos densa que el oro: una corona con plata ocuparía más volumen que un lingote de oro puro de la misma masa. Arquímedes sumergió la corona y el lingote en recipientes llenos de agua hasta el borde y comparó cuánta agua se derramaba. La corona derramó más agua que el lingote. Concluyó que ocupaba más volumen y que, por lo tanto, contenía plata.</div>
   <div id="preguntas4"></div>
   <div class="resumen" id="resumen4"></div>
-  <p class="nota" style="margin-top:8px"><strong>De los errores se aprende:</strong> antes de volver a intentar, revisa cada respuesta en rojo y anota en tu carpeta en qué te equivocaste.</p>
 </section>
+<section class="bloque" id="parte5">
+  <div class="titulo"><span class="num">PARTE 5</span><h2>Un caso nuevo: ¿el agua tiene masa?</h2></div>
+  <details class="texto" open><summary style="cursor:pointer;font-weight:600">Lee el texto</summary>
+  <article class="lectura-texto">
+      <p>En una clase de Química, la profesora preguntó si el agua es materia. Tomás dudó: «Al agua siempre la medimos en litros o en mililitros; no sé si tiene masa». Para salir de la duda, el grupo de Tomás y Ana decidió investigar con el <strong>método científico</strong>, que puede comenzar con una observación o directamente con un problema. Escribieron el <strong>problema</strong> como una pregunta clara: «¿El agua tiene masa?».</p>
+      <p>Antes de experimentar hicieron la <strong>revisión de antecedentes</strong>: buscaron en la biblioteca qué dice la bibliografía. Encontraron que el agua es materia y que, a temperatura ambiente, 1 mL de agua tiene una masa de aproximadamente 1 g. Aunque ya conocían la respuesta, la profesora les propuso comprobarlo para aprender a usar la balanza y la probeta. A veces, en ciencia, se repite un experimento para comprobar un resultado o para practicar una técnica.</p>
+      <p>Luego formularon su <strong>hipótesis</strong>, una afirmación provisoria que responde al problema y se puede poner a prueba: «Si el agua es materia, entonces un vaso con agua tendrá más masa que el mismo vaso vacío».</p>
+      <p>Para ponerla a prueba diseñaron un <strong>experimento</strong>. Llevaron la balanza a cero, colocaron un vaso de precipitado vacío y seco, y anotaron su masa. Con una probeta midieron 100 mL de agua, la volcaron en el vaso y lo pesaron otra vez. Repitieron el procedimiento hasta tener 200 mL y 300 mL de agua en el vaso, siempre con el mismo vaso y la misma balanza.</p>
+      <p>Los <strong>datos</strong> que registraron fueron: vaso vacío, 98,5 g; con 100 mL de agua, 198,3 g; con 200 mL, 298,6 g; con 300 mL, 398,4 g. Para obtener los <strong>resultados</strong> analizaron esos datos: a cada masa le restaron la masa del vaso vacío, ordenaron las masas del agua en una tabla e hicieron un gráfico. Así vieron que 100 mL de agua tenían una masa de 99,8 g; 200 mL, de 200,1 g, y 300 mL, de 299,9 g.</p>
+      <p>Finalmente escribieron la <strong>conclusión</strong>: «La hipótesis fue correcta: el vaso con agua tuvo más masa que el vaso vacío. El agua tiene masa y, como la medimos en mililitros, también ocupa un lugar en el espacio: el agua es materia. Nuestros resultados coinciden con la bibliografía: 1 mL de agua tiene una masa de aproximadamente 1 g».</p>
+      <p>Para comunicar su trabajo escribieron un <strong>informe</strong> con título, encabezado, introducción (marco teórico, problema, objetivo e hipótesis), materiales y métodos, resultados, conclusión y bibliografía. Además, prepararon un <strong>afiche</strong> con el gráfico para explicarles el experimento a los chicos de otros cursos.</p>
+    </article>
+  </details>
+  <div id="preguntas5"></div>
+  <div class="resumen" id="resumen5"></div>
+</section>
+<section class="bloque" id="parte6">
+  <div class="titulo"><span class="num">PARTE 6</span><h2>Unir, completar y calcular</h2></div>
+  <p class="consigna" style="margin:0">Consignas para repasar de otras maneras.</p>
+
+  <div class="pregunta-bloque">
+    <div class="enunciado"><span class="nro">A.</span><span class="txt">Une con flechas cada parte del informe con lo que se escribe en ella.</span></div>
+    <div class="cuerpo">
+      <p class="nota">Toca una parte de la izquierda y después lo que le corresponde a la derecha. Para cambiar una flecha, toca otra vez la parte de la izquierda.</p>
+      <div class="unir" id="unir"></div>
+    </div>
+  </div>
+
+  <div class="pregunta-bloque">
+    <div class="enunciado"><span class="nro">B.</span><span class="txt">Completa con la palabra que falta.</span></div>
+    <div class="cuerpo">
+      <p class="nota">Usa las palabras del recuadro. Cada una se usa una sola vez.</p>
+      <div class="banco" id="banco"></div>
+      <div class="completar" id="completar"></div>
+    </div>
+  </div>
+
+  <div class="pregunta-bloque">
+    <div class="enunciado"><span class="nro">C.</span><span class="txt">De los datos a los resultados.</span></div>
+    <div class="cuerpo">
+      <div class="lectura-texto">Estos son los datos del grupo de Tomás y Ana. Calcula la masa del agua en cada caso: masa del vaso con agua − masa del vaso vacío (98,5 g).</div>
+      <div style="overflow-x:auto"><table class="tabla-datos" id="tablaDatos">
+        <thead><tr><th>Volumen de agua (mL)</th><th>Masa del vaso con agua (g)</th><th>Masa del agua (g)</th></tr></thead>
+        <tbody>
+          <tr><td>100</td><td>198,3</td><td><input inputmode="decimal" data-v="99.8" aria-label="Masa de 100 mL de agua"></td></tr>
+          <tr><td>200</td><td>298,6</td><td><input inputmode="decimal" data-v="200.1" aria-label="Masa de 200 mL de agua"></td></tr>
+          <tr><td>300</td><td>398,4</td><td><input inputmode="decimal" data-v="299.9" aria-label="Masa de 300 mL de agua"></td></tr>
+        </tbody>
+      </table></div>
+      <p class="nota">Escribe el número con coma decimal, por ejemplo 99,8.</p>
+      <div id="tablaPreguntas"></div>
+    </div>
+  </div>
+</section>
+<p class="nota" style="margin-top:8px"><strong>De los errores se aprende:</strong> antes de volver a intentar, revisa cada respuesta en rojo y anota en tu carpeta en qué te equivocaste.</p>
+
 <p class="nota">Ciencias Naturales – Química · 1.er año · Ing. Agr. Silvina C. Prieto. Esta página no guarda datos.</p>
 </main>
 <script>
@@ -331,7 +415,27 @@ const PREGUNTAS = [
     ] },
   { parte: 4, n: 14, tipo: "abierta", txt: "Si la corona hubiera derramado la misma cantidad de agua que el lingote, ¿qué habría concluido Arquímedes?", consigna: "Escribe tu respuesta y compárala con el modelo.",
     modelo: "Que la corona ocupaba el mismo volumen que el lingote de oro puro de la misma masa. Los resultados no apoyarían la hipótesis, que se rechazaría: no habría evidencia de que tuviera plata.",
-    criterios: ["Dije que la corona y el lingote ocupaban el mismo volumen.", "Dije que la hipótesis se rechazaría o que no habría evidencia de plata."] }
+    criterios: ["Dije que la corona y el lingote ocupaban el mismo volumen.", "Dije que la hipótesis se rechazaría o que no habría evidencia de plata."] },
+  {"parte": 5, "n": 15, "tipo": "unica", "txt": "¿Por qué dudaba Tomás de que el agua tuviera masa?", "consigna": "Marca solo una opción.", "ops": [{"t": "Porque el agua no se puede ver.", "ok": false, "e": "El agua se ve; no es eso lo que dice el texto."}, {"t": "Porque el agua es un gas.", "ok": false, "e": "El agua de la clase es un líquido."}, {"t": "Porque siempre la medían en litros o mililitros, es decir, por su volumen.", "ok": true, "e": "Así lo dice Tomás: estaba acostumbrado a medir el agua por su volumen, no por su masa."}, {"t": "Porque el agua no ocupa lugar.", "ok": false, "e": "El agua sí ocupa lugar: por eso se mide en mililitros."}, NSNC]},
+  {"parte": 5, "n": 16, "tipo": "unica", "txt": "Según el texto, ¿qué hicieron antes de experimentar?", "consigna": "Marca solo una opción.", "ops": [{"t": "Revisaron los antecedentes: buscaron en la bibliografía qué se sabe sobre el agua.", "ok": true, "e": "Es el paso que va después del problema y antes de la hipótesis."}, {"t": "Escribieron la conclusión.", "ok": false, "e": "La conclusión se escribe al final, con los resultados."}, {"t": "Pesaron el vaso con 300 mL de agua.", "ok": false, "e": "Eso fue parte del experimento."}, {"t": "Prepararon el afiche.", "ok": false, "e": "El afiche sirvió para comunicar el trabajo, al final."}, NSNC]},
+  {"parte": 5, "n": 17, "tipo": "unica", "txt": "¿Qué problema plantearon?", "consigna": "Marca solo una opción.", "ops": [{"t": "¿El vaso de precipitado es de vidrio?", "ok": false, "e": "No es la duda que querían investigar."}, {"t": "¿Cuántos mililitros entran en el vaso?", "ok": false, "e": "Esa pregunta es sobre el vaso, no sobre el agua."}, {"t": "¿La balanza funciona bien?", "ok": false, "e": "La balanza es el instrumento, no el problema."}, {"t": "¿El agua tiene masa?", "ok": true, "e": "Es la pregunta clara que escribieron a partir de la duda de Tomás."}, NSNC]},
+  {"parte": 5, "n": 18, "tipo": "unica", "txt": "Según el texto, ¿qué partes tiene el informe?", "consigna": "Marca solo una opción.", "ops": [{"t": "Solo los datos y el gráfico.", "ok": false, "e": "Los datos y el gráfico van en una sola parte: los resultados."}, {"t": "Título, encabezado, introducción, materiales y métodos, resultados, conclusión y bibliografía.", "ok": true, "e": "Son las partes que nombra el texto."}, {"t": "La hipótesis y la conclusión; los resultados van solo si la hipótesis es correcta.", "ok": false, "e": "Los resultados van siempre, se acepte o se rechace la hipótesis."}, {"t": "Una lista de materiales y un afiche.", "ok": false, "e": "El afiche es otra forma de comunicar, no una parte del informe."}, NSNC]},
+  {"parte": 5, "n": 19, "tipo": "unica", "txt": "Además del informe, ¿cómo comunicaron el trabajo?", "consigna": "Marca solo una opción.", "ops": [{"t": "Repitiendo el experimento.", "ok": false, "e": "Repetir no es comunicar."}, {"t": "Formulando otra hipótesis.", "ok": false, "e": "Formular una hipótesis es un paso de la investigación."}, {"t": "Con un afiche con el gráfico, para los chicos de otros cursos.", "ok": true, "e": "Es lo que dice el último párrafo."}, {"t": "No lo comunicaron.", "ok": false, "e": "Lo comunicaron con el informe y con el afiche."}, NSNC]},
+  {"parte": 5, "n": 20, "tipo": "unica", "txt": "¿Por qué hicieron el experimento si la bibliografía ya daba la respuesta?", "consigna": "Marca solo una opción.", "ops": [{"t": "Para comprobarlo y aprender a usar la balanza y la probeta.", "ok": true, "e": "En ciencia, a veces se repite un experimento para comprobar un resultado o para practicar una técnica."}, {"t": "Porque la bibliografía estaba equivocada.", "ok": false, "e": "Sus resultados coincidieron con la bibliografía."}, {"t": "Porque no encontraron ningún libro.", "ok": false, "e": "Sí encontraron: 1 mL de agua tiene una masa de aproximadamente 1 g."}, {"t": "Para cambiar los datos del libro.", "ok": false, "e": "Los datos nunca se cambian."}, NSNC]},
+  {"parte": 5, "n": 21, "tipo": "unica", "txt": "¿Qué es la revisión de antecedentes?", "consigna": "Marca solo una opción.", "ops": [{"t": "Repetir el experimento varias veces.", "ok": false, "e": "Eso es repetir, no revisar antecedentes."}, {"t": "Buscar en la bibliografía qué se sabe sobre el problema y qué investigaron otros.", "ok": true, "e": "Así se aprovecha lo que ya se sabe. En el informe aparece en el marco teórico y en la bibliografía."}, {"t": "Anotar los datos en una tabla.", "ok": false, "e": "Eso es parte de los resultados."}, {"t": "Escribir la conclusión del informe.", "ok": false, "e": "La conclusión va al final."}, NSNC]},
+  {"parte": 5, "n": 22, "tipo": "unica", "txt": "¿Qué son los datos de un experimento?", "consigna": "Marca solo una opción.", "ops": [{"t": "La explicación de lo que pasó.", "ok": false, "e": "Explicar es interpretar: va en la conclusión."}, {"t": "La pregunta que se quiere responder.", "ok": false, "e": "Eso es el problema."}, {"t": "Lo que se quiere lograr con el trabajo.", "ok": false, "e": "Eso es el objetivo."}, {"t": "Las mediciones y observaciones que se registran durante el experimento.", "ok": true, "e": "Por ejemplo, «vaso vacío, 98,5 g»."}, NSNC]},
+  {"parte": 5, "n": 23, "tipo": "unica", "txt": "¿Qué es el objetivo en un informe?", "consigna": "Marca solo una opción.", "ops": [{"t": "La lista de materiales.", "ok": false, "e": "Va en materiales y métodos."}, {"t": "La interpretación de los resultados.", "ok": false, "e": "Es la conclusión."}, {"t": "Lo que se quiere lograr o comprobar con el experimento.", "ok": true, "e": "Cierra la introducción: dice qué se quiere lograr."}, {"t": "Las fuentes consultadas.", "ok": false, "e": "Es la bibliografía."}, NSNC]},
+  {"parte": 5, "n": 24, "tipo": "unica", "txt": "Si los resultados del experimento coinciden con la hipótesis, decimos que la hipótesis fue…", "consigna": "Marca solo una opción.", "ops": [{"t": "Rechazada", "ok": false, "e": "Se rechaza cuando los resultados no coinciden."}, {"t": "Validada (correcta)", "ok": true, "e": "Los resultados la apoyan: la hipótesis se acepta."}, {"t": "Observada", "ok": false, "e": "Una hipótesis no se observa: se pone a prueba."}, {"t": "Medida", "ok": false, "e": "Se miden los datos, no la hipótesis."}, NSNC]},
+  {"parte": 5, "n": 25, "tipo": "unica", "txt": "Lo que se obtiene al registrar, ordenar y analizar los datos del experimento es…", "consigna": "Marca solo una opción.", "ops": [{"t": "El marco teórico", "ok": false, "e": "Es la información previa, de la bibliografía."}, {"t": "El problema", "ok": false, "e": "Es la pregunta inicial."}, {"t": "Los resultados", "ok": true, "e": "Al analizar los datos se obtienen los resultados."}, {"t": "El objetivo", "ok": false, "e": "Es lo que se quiere lograr."}, NSNC]},
+  {"parte": 5, "n": 26, "tipo": "unica", "txt": "«Notamos que al agua siempre la medimos por su volumen, en litros o en mililitros, y nunca la pesamos.» ¿Qué parte es?", "consigna": "Marca solo una opción.", "ops": [{"t": "Hipótesis", "ok": false, "e": "No responde a una pregunta: cuenta algo que notaron."}, {"t": "Observación", "ok": true, "e": "Cuenta algo que notaron y que da origen al problema."}, {"t": "Conclusión", "ok": false, "e": "No interpreta resultados."}, {"t": "Datos", "ok": false, "e": "No tiene mediciones."}, NSNC]},
+  {"parte": 5, "n": 27, "tipo": "unica", "txt": "«Si el agua es materia, entonces un vaso con agua tendrá más masa que el mismo vaso vacío.» ¿Qué parte es?", "consigna": "Marca solo una opción.", "ops": [{"t": "Problema", "ok": false, "e": "El problema es una pregunta."}, {"t": "Datos", "ok": false, "e": "No tiene mediciones."}, {"t": "Hipótesis", "ok": true, "e": "Es una afirmación «Si…, entonces…» que responde al problema y se pone a prueba."}, {"t": "Objetivo", "ok": false, "e": "El objetivo dice qué se quiere lograr."}, NSNC]},
+  {"parte": 5, "n": 28, "tipo": "unica", "txt": "«Se pesó el vaso vacío; después se agregaron 100, 200 y 300 mL de agua, medidos con la probeta, y se pesó el vaso cada vez, con la misma balanza.» ¿Qué parte es?", "consigna": "Marca solo una opción.", "ops": [{"t": "Experimento", "ok": true, "e": "Describe la prueba que diseñaron para poner a prueba la hipótesis."}, {"t": "Conclusión", "ok": false, "e": "No interpreta resultados."}, {"t": "Problema", "ok": false, "e": "No es una pregunta."}, {"t": "Marco teórico", "ok": false, "e": "No es información de la bibliografía."}, NSNC]},
+  {"parte": 5, "n": 29, "tipo": "unica", "txt": "«Según la bibliografía, el agua es materia y, a temperatura ambiente, 1 mL de agua tiene una masa de aproximadamente 1 g.» ¿Qué parte es?", "consigna": "Marca solo una opción.", "ops": [{"t": "Resultados", "ok": false, "e": "No son resultados de su experimento: es lo que ya se sabía."}, {"t": "Datos", "ok": false, "e": "No son mediciones del grupo."}, {"t": "Problema", "ok": false, "e": "No es una pregunta."}, {"t": "Marco teórico", "ok": true, "e": "Es información de la bibliografía: la revisión de antecedentes."}, NSNC]},
+  {"parte": 5, "n": 30, "tipo": "unica", "txt": "«Queremos comprobar si el agua tiene masa, usando la balanza y la probeta del laboratorio.» ¿Qué parte es?", "consigna": "Marca solo una opción.", "ops": [{"t": "Objetivo", "ok": true, "e": "«Queremos comprobar…»: dice lo que se quiere lograr."}, {"t": "Hipótesis", "ok": false, "e": "No es una posible respuesta al problema."}, {"t": "Conclusión", "ok": false, "e": "No interpreta resultados."}, {"t": "Materiales y métodos", "ok": false, "e": "Nombra instrumentos, pero dice para qué es el trabajo, no cómo se hizo."}, NSNC]},
+  {"parte": 5, "n": 31, "tipo": "unica", "txt": "«La hipótesis fue correcta: el agua tiene masa y ocupa lugar; por lo tanto, es materia.» ¿Qué parte es?", "consigna": "Marca solo una opción.", "ops": [{"t": "Resultados", "ok": false, "e": "Los resultados no dicen si la hipótesis fue correcta."}, {"t": "Marco teórico", "ok": false, "e": "No es información previa."}, {"t": "Conclusión", "ok": true, "e": "Dice si la hipótesis fue correcta y responde el problema."}, {"t": "Datos", "ok": false, "e": "No tiene mediciones."}, NSNC]},
+  {"parte": 5, "n": 32, "tipo": "unica", "txt": "«Al restar la masa del vaso, 100 mL de agua tenían una masa de 99,8 g; 200 mL, de 200,1 g, y 300 mL, de 299,9 g.» ¿Qué parte es?", "consigna": "Marca solo una opción.", "ops": [{"t": "Hipótesis", "ok": false, "e": "No es una posible respuesta: son números ya analizados."}, {"t": "Resultados", "ok": true, "e": "Son los datos analizados: a cada masa se le restó la del vaso."}, {"t": "Problema", "ok": false, "e": "No es una pregunta."}, {"t": "Objetivo", "ok": false, "e": "No dice qué se quiere lograr."}, NSNC]},
+  {"parte": 5, "n": 33, "tipo": "unica", "txt": "«Vaso vacío: 98,5 g. Vaso con 100 mL de agua: 198,3 g.» ¿Qué parte es?", "consigna": "Marca solo una opción.", "ops": [{"t": "Conclusión", "ok": false, "e": "No interpreta nada."}, {"t": "Problema", "ok": false, "e": "No es una pregunta."}, {"t": "Hipótesis", "ok": false, "e": "No es una afirmación para poner a prueba."}, {"t": "Datos", "ok": true, "e": "Son las mediciones tal como se registraron."}, NSNC]},
+  {"parte": 5, "n": 34, "tipo": "grilla", "txt": "Lee con mucha atención la definición de cada término. Luego marca si ese concepto «es materia» o «no es materia».", "consigna": "Marca solo una opción por fila.", "columnas": ["Es materia", "No es materia"], "filas": [{"t": "<strong>Agua de la canilla:</strong> Líquido transparente que sale de la canilla y que usamos para beber.", "c": 0, "e": "Tiene masa (1 mL tiene una masa de 1 g, aproximadamente) y ocupa lugar."}, {"t": "<strong>Sombra:</strong> Zona oscura que se forma detrás de un objeto cuando tapa la luz.", "c": 1, "e": "Es la falta de luz en un lugar: no tiene masa ni ocupa lugar."}, {"t": "<strong>Arena:</strong> Granos muy pequeños de roca que forman las playas y los médanos.", "c": 0, "e": "Aunque sean granos pequeños, tienen masa y ocupan lugar."}, {"t": "<strong>Calor:</strong> Energía que pasa de un cuerpo caliente a uno más frío.", "c": 1, "e": "Es energía, no materia: no tiene masa ni ocupa lugar."}]}
 ];
 
 /* ---------- Árbol de clasificación (pregunta 4) ---------- */
@@ -558,7 +662,7 @@ function armarDibujo(q, cuerpo) {
 function mostrar(dev, tipo, html) { dev.className = `devolucion ${tipo}`; dev.innerHTML = html; }
 
 /* ---------- Resúmenes por parte (para la captura de pantalla) ---------- */
-const TITULOS = { 1: "Parte 1 · La materia y la balanza de globos", 2: "Parte 2 · El método científico", 3: "Parte 3 · El informe de laboratorio", 4: "Parte 4 · El método en la historia de Arquímedes" };
+const TITULOS = { 1: "Parte 1 · La materia y la balanza de globos", 2: "Parte 2 · El método científico", 3: "Parte 3 · El informe de laboratorio", 4: "Parte 4 · El método en la historia de Arquímedes", 5: "Parte 5 · ¿El agua tiene masa?" };
 function actualizarResumen(parte) {
   const qs = PREGUNTAS.filter(q => q.parte === parte);
   let bien = 0, corregibles = 0, respondidas = 0;
@@ -578,19 +682,137 @@ function actualizarResumen(parte) {
   const nombre = $("#nombre").value.trim() || "(escribe tu nombre arriba)";
   const fecha = new Date().toLocaleDateString("es-AR", { day: "2-digit", month: "2-digit", year: "numeric" });
   $(`#resumen${parte}`).innerHTML = `<h3>Resultados · ${TITULOS[parte]}</h3>
-    <div class="cab"><span>${nombre}</span><span>${fecha} · Práctica: el método científico</span></div>
+    <div class="cab"><span>${nombre}</span><span>${fecha} · Práctica de la Evaluación N° 1</span></div>
     <div class="total">${bien} de ${corregibles} preguntas correctas${respondidas < corregibles ? ` · faltan ${corregibles - respondidas} por comprobar` : ""}</div>
     <table><tbody>${filas}</tbody></table>
     <p class="nota" style="margin:0">📸 Haz una captura de pantalla de este recuadro: esta página no guarda tus respuestas.</p>`;
 }
-[1, 2, 3, 4].forEach(p => {
+[1, 2, 3, 4, 5].forEach(p => {
   const cont = $(`#preguntas${p}`);
   PREGUNTAS.filter(q => q.parte === p).forEach(q => cont.appendChild(bloquePregunta(q)));
   actualizarResumen(p);
 });
-$("#nombre").addEventListener("input", () => [1, 2, 3, 4].forEach(actualizarResumen));
+$("#nombre").addEventListener("input", () => [1, 2, 3, 4, 5].forEach(actualizarResumen));
 
 
+/* ---------- Práctica extra A: unir con flechas ---------- */
+(() => {
+  const PARES = [
+    ["Título", "Indica en forma clara y exacta qué se investigó."],
+    ["Introducción", "Marco teórico, contexto, problema, hipótesis y objetivo."],
+    ["Materiales y métodos", "Los elementos usados y el paso a paso exacto, para que otro pueda repetir el experimento."],
+    ["Resultados", "Los datos y gráficos, de forma objetiva y sin explicaciones."],
+    ["Conclusión", "La interpretación de los resultados y si la hipótesis fue validada o rechazada."],
+    ["Bibliografía", "Las fuentes que se consultaron."]
+  ];
+  const orden = [3, 0, 5, 1, 4, 2]; // las definiciones aparecen mezcladas
+  const caja = $("#unir");
+  caja.innerHTML = `<div class="col izq">${PARES.map((p, i) => `<button type="button" class="punto" data-i="${i}" aria-pressed="false">${p[0]}</button>`).join("")}</div>
+    <div class="col der">${orden.map(j => `<button type="button" class="punto" data-j="${j}">${PARES[j][1]}</button>`).join("")}</div>
+    <svg class="lineas" aria-hidden="true"><defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="context-stroke"/></marker></defs></svg>`;
+  const svg = $("svg", caja), izq = $$(".col.izq .punto", caja), der = $$(".col.der .punto", caja);
+  const union = {}; let activo = null, corregido = false;
+  function dibujar() {
+    $$("line", svg).forEach(l => l.remove());
+    const r0 = caja.getBoundingClientRect();
+    Object.entries(union).forEach(([i, j]) => {
+      const a = izq[i].getBoundingClientRect(), b = der.find(d => +d.dataset.j === j).getBoundingClientRect();
+      const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      l.setAttribute("x1", a.right - r0.left + 2); l.setAttribute("y1", a.top + a.height / 2 - r0.top);
+      l.setAttribute("x2", b.left - r0.left - 2); l.setAttribute("y2", b.top + b.height / 2 - r0.top);
+      l.setAttribute("stroke", corregido ? (+i === j ? "var(--ok)" : "var(--bad)") : "var(--accent)");
+      l.setAttribute("stroke-width", "3"); l.setAttribute("marker-end", "url(#flecha)");
+      svg.appendChild(l);
+    });
+    izq.forEach((b, i) => b.classList.toggle("unido", i in union));
+    der.forEach(b => b.classList.toggle("unido", Object.values(union).includes(+b.dataset.j)));
+  }
+  izq.forEach((b, i) => b.addEventListener("click", () => {
+    if (corregido) return;
+    delete union[i]; activo = i;
+    izq.forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); dibujar();
+  }));
+  der.forEach(b => b.addEventListener("click", () => {
+    if (corregido || activo === null) return;
+    const j = +b.dataset.j;
+    Object.keys(union).forEach(k => { if (union[k] === j) delete union[k]; });
+    union[activo] = j; activo = null;
+    izq.forEach(x => x.setAttribute("aria-pressed", "false")); dibujar();
+  }));
+  addEventListener("resize", dibujar);
+  const cuerpo = caja.parentElement;
+  botones(cuerpo, dev => {
+    if (Object.keys(union).length < PARES.length) { mostrar(dev, "info", "Une las seis partes antes de comprobar."); return false; }
+    corregido = true;
+    let bien = 0;
+    izq.forEach((b, i) => { const ok = union[i] === i; if (ok) bien++; b.classList.add(ok ? "bien" : "mal"); });
+    dibujar();
+    mostrar(dev, bien === PARES.length ? "ok" : "mal", `<strong>${bien} de ${PARES.length} flechas correctas.</strong> ` + (bien === PARES.length ? "Conoces todas las partes del informe." : "Las flechas en rojo están mal: vuelve a leer la parte del texto sobre el informe."));
+  }, () => {
+    corregido = false; Object.keys(union).forEach(k => delete union[k]); activo = null;
+    izq.forEach(b => { b.classList.remove("bien", "mal"); b.setAttribute("aria-pressed", "false"); }); dibujar();
+  });
+})();
+
+/* ---------- Práctica extra B: completar con la palabra que falta ---------- */
+(() => {
+  const PARTES = [
+    "La ", ["materia"], " es todo lo que tiene masa y ocupa un lugar en el espacio. La ", ["masa"], " es la cantidad de materia de un cuerpo y se mide con la ",
+    ["balanza"], ". El lugar que ocupa un cuerpo en el espacio es su ", ["volumen"], ". Lo que puede contener un recipiente es su ", ["capacidad"],
+    ", y se mide en litros o mililitros. El agua y el aire son materia porque tienen masa y ocupan ", ["lugar"], " en el espacio."
+  ];
+
+  const palabras = PARTES.filter(Array.isArray).map(p => p[0]);
+  $("#banco").innerHTML = [...palabras].sort().map(p => `<span>${p}</span>`).join("");
+  const c = $("#completar");
+  c.innerHTML = PARTES.map(p => Array.isArray(p) ? `<input type="text" data-r="${p[0]}" autocomplete="off" aria-label="Palabra que falta">` : p).join("");
+  const sinTilde = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").trim().toLowerCase();
+  botones(c.parentElement, dev => {
+    const ins = $$("input", c);
+    if (ins.some(i => !i.value.trim())) { mostrar(dev, "info", "Completa todos los espacios antes de comprobar."); return false; }
+    let bien = 0, tildes = 0;
+    ins.forEach(i => {
+      const v = i.value.trim().toLowerCase(), r = i.dataset.r;
+      const ok = sinTilde(v) === sinTilde(r);
+      if (ok) bien++; if (ok && v !== r) tildes++;
+      i.classList.add(ok ? "bien" : "mal"); i.disabled = true;
+      if (!ok) i.insertAdjacentHTML("afterend", ` <span class="solucion">(${r})</span>`);
+    });
+    mostrar(dev, bien === ins.length ? "ok" : "mal", `<strong>${bien} de ${ins.length} palabras correctas.</strong>` + (tildes ? ` Revisa las tildes: ${tildes === 1 ? "una palabra" : tildes + " palabras"} sin tilde.` : "") + (bien < ins.length ? " En verde, la palabra correcta." : ""));
+  }, () => {
+    $$(".solucion", c).forEach(s => s.remove());
+    $$("input", c).forEach(i => { i.value = ""; i.disabled = false; i.classList.remove("bien", "mal"); });
+  });
+})();
+
+/* ---------- Práctica extra C: tabla de datos ---------- */
+(() => {
+  const t = $("#tablaDatos");
+  botones(t.parentElement.parentElement.querySelector("#tablaPreguntas"), dev => {
+    const ins = $$("input", t);
+    if (ins.some(i => !i.value.trim())) { mostrar(dev, "info", "Completa todas las celdas antes de comprobar."); return false; }
+    let bien = 0;
+    ins.forEach(i => { const ok = Math.abs(parseFloat(i.value.replace(",", ".")) - +i.dataset.v) < 0.01; if (ok) bien++; i.classList.add(ok ? "bien" : "mal"); i.disabled = true; });
+    mostrar(dev, bien === ins.length ? "ok" : "mal", `<strong>${bien} de ${ins.length} celdas correctas.</strong> 198,3 − 98,5 = 99,8 g · 298,6 − 98,5 = 200,1 g · 398,4 − 98,5 = 299,9 g. Analizar los datos dio el resultado: cada 100 mL de agua tienen una masa de unos 100 g, es decir, 1 mL tiene una masa de 1 g, aproximadamente.`);
+  }, () => { $$("input", t).forEach(i => { i.value = ""; i.disabled = false; i.classList.remove("bien", "mal"); }); });
+  quizTabla();
+  function quizTabla() {
+    const host = document.createElement("div"); host.style.marginTop = "14px";
+    $("#tablaPreguntas").appendChild(host);
+    const q = { n: "C2", pts: 0, txt: "La columna «Masa del agua», ¿en qué parte del informe va?", ok: 2, ops: [
+      { t: "Introducción", e: "En la introducción todavía no hay datos del experimento." },
+      { t: "Materiales y métodos", e: "Ahí se cuenta qué se usó y cómo; los números medidos van en otra parte." },
+      { t: "Resultados", e: "Los datos y gráficos van en los resultados, sin explicaciones." },
+      { t: "Conclusión", e: "En la conclusión se interpretan los datos, pero la tabla va antes, en los resultados." }] };
+    host.innerHTML = `<p style="font-weight:600;margin:0 0 8px">${q.txt}</p>`;
+    const lista = document.createElement("div"); lista.className = "opciones-lista"; host.appendChild(lista);
+    q.ops.forEach((o, i) => { const l = document.createElement("label"); l.className = "opcion"; l.innerHTML = `<input type="radio" name="qC2" value="${i}"><span>${o.t}<span class="exp oculto">${o.e}</span></span>`; lista.appendChild(l); });
+    lista.addEventListener("change", () => {
+      const sel = $$("input", lista).findIndex(x => x.checked);
+      $$(".opcion", lista).forEach((l, i) => { l.classList.remove("bien", "mal"); $(".exp", l).classList.add("oculto"); if (i === q.ok) { l.classList.add("bien"); $(".exp", l).classList.remove("oculto"); } else if (i === sel) { l.classList.add("mal"); $(".exp", l).classList.remove("oculto"); } });
+    });
+  }
+})();
 </script>
 </body>
 </html>
