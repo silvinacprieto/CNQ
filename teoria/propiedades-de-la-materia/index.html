@@ -348,6 +348,7 @@
   </div>
   <p><strong>La regla sirve para cualquier ecuación:</strong> si una variable está <strong>multiplicando</strong> (en el numerador), el resultado es <strong>directamente proporcional</strong> a ella; si está <strong>dividiendo</strong> (en el denominador), el resultado es <strong>inversamente proporcional</strong>.</p>
   <h4>Ahora tú: mira la ecuación y decide</h4>
+  <p class="pregunta">En la velocidad, v = e / t: e es la distancia recorrida (el espacio) y t, el tiempo. Usamos e para no confundirla con la d de densidad.</p>
   <div class="tarjetas" id="tarjetasProp2"></div>
   <div class="fila-botones">
     <button type="button" class="boton" id="corregirProp2">Comprobar</button>
@@ -679,9 +680,9 @@ const ITEMS_PROP2 = [
   { n: "m = d · V", t: "La masa y el volumen son:", r: ["dir"], p: "V está multiplicando: con la misma densidad, más volumen es más masa." },
   { n: "V = m / d", t: "El volumen y la densidad son:", r: ["inv"], p: "d está dividiendo: con la misma masa, un material más denso ocupa menos volumen." },
   { n: "P = m · g", t: "El peso y la masa son:", r: ["dir"], p: "m está multiplicando: más masa, más peso." },
-  { n: "A = b · h", t: "El área del rectángulo y la base son:", r: ["dir"], p: "b está multiplicando: si la base se duplica, el área se duplica." },
-  { n: "V = m / d", t: "El volumen y la masa son:", r: ["dir"], p: "m está en el numerador: con la misma densidad, más masa ocupa más volumen." },
-  { n: "h = A / b", t: "La altura del rectángulo y la base son:", r: ["inv"], p: "b está dividiendo: con la misma área, si la base es más larga, la altura es más corta." }
+  { n: "v = e / t", t: "La velocidad y la distancia recorrida son:", r: ["dir"], p: "e está en el numerador: en el mismo tiempo, si recorro más distancia, voy más rápido." },
+  { n: "v = e / t", t: "La velocidad y el tiempo son:", r: ["inv"], p: "t está en el denominador: para la misma distancia, si tardo más tiempo, voy más despacio." },
+  { n: "t = e / v", t: "El tiempo y la velocidad son:", r: ["inv"], p: "v está dividiendo: para recorrer la misma distancia, cuanto más rápido voy, menos tiempo tardo." }
 ];
 const PREG_PROP2 = [{ titulo: "", opciones: [{ texto: "Directamente proporcionales", valor: "dir" }, { texto: "Inversamente proporcionales", valor: "inv" }] }];
 armarTarjetas($("#tarjetasProp2"), ITEMS_PROP2, PREG_PROP2);
