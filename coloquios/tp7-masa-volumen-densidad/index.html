@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TPN°7 – Propiedades de la materia: masa, volumen y densidad · Modelo resuelto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../clases/01-materia-medicion-densidad/simuladores/estilo.css">
+<style>
+.informe { background: #fffdf7; color: #1d2320; border: 1px solid var(--line); border-radius: 12px; padding: 28px 32px; display: grid; gap: 14px; font-size: 18px; line-height: 1.6; }
+.informe h2 { font-family: var(--font-display); font-size: 26px; margin: 0; text-align: center; }
+.informe h3 { font-family: var(--font-display); font-size: 20px; margin: 10px 0 0; border-bottom: 2px solid #c9c2ad; padding-bottom: 4px; }
+.informe h4 { margin: 4px 0 0; font-size: 18px; }
+.informe p, .informe ul, .informe ol { margin: 0; }
+.informe .encabezado { border: 1px solid #c9c2ad; border-radius: 8px; padding: 10px 14px; display: grid; gap: 2px; font-size: 16px; }
+.informe .completar { color: #7a6f55; font-style: italic; }
+.informe table { border-collapse: collapse; width: 100%; font-size: 16px; }
+.informe th, .informe td { border: 1px solid #b9b19a; padding: 6px 10px; text-align: left; vertical-align: top; }
+.informe th { background: #f1ecdd; }
+.esquemas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.esquemas figure { margin: 0; background: #fff; border: 1px solid #d9d3c1; border-radius: 10px; padding: 8px; }
+.esquemas svg { width: 100%; height: auto; display: block; }
+.esquemas figcaption { font-size: 14px; text-align: center; color: #4a5558; }
+.nota-alumno { border-left: 4px solid var(--warn); background: color-mix(in srgb, var(--warn) 10%, var(--surface)); padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: 16px; }
+.lista-control label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; font-size: 17px; }
+.lista-control input { width: 22px; height: 22px; flex: none; accent-color: var(--accent); margin-top: 2px; }
+@media print {
+  nav.secciones, .no-imprimir, footer { display: none !important; }
+  body { background: #fff; }
+  .informe { border: none; padding: 0; }
+}
+.resp { margin: 0; padding: 6px 12px; border-left: 4px solid #2f7d5b; background: #eef6f1; border-radius: 0 8px 8px 0; }
+.resp b { color: #1f5e43; }
+.proc { margin: 0; padding: 6px 12px; border-left: 4px solid #c9c2ad; background: #f7f4ea; border-radius: 0 8px 8px 0; font-family: "IBM Plex Mono", monospace; font-size: 15px; line-height: 1.7; white-space: pre-line; }
+.por-que { font-size: 15px; color: #4a5558; margin: 2px 0 0 16px; }
+.consigna { font-weight: 600; margin-top: 6px !important; }
+.pasos4 { display: grid; gap: 6px; }
+.pasos4 > div { display: grid; grid-template-columns: 150px 1fr; gap: 10px; border: 1px solid #d9d3c1; border-radius: 8px; padding: 8px 12px; background: #fff; }
+.pasos4 > div > b { color: #1f5e43; }
+.esq { max-width: 340px; background: #fff; border: 1px solid #d9d3c1; border-radius: 8px; padding: 6px; }
+.esq svg { width: 100%; height: auto; display: block; }
+@media (max-width: 640px) { .pasos4 > div { grid-template-columns: 1fr; } }
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="kicker">CIENCIAS NATURALES – QUÍMICA · 1.ER AÑO · INTENSIFICACIÓN Y COLOQUIOS</div>
+  <h1>TP N° 7: Masa, volumen y densidad · Modelo resuelto</h1>
+  <p class="lead">Así tiene que quedar el TP N° 7 en tu carpeta para el coloquio: los despejes y cada problema con su procedimiento.</p>
+</header>
+<nav class="secciones" aria-label="Partes">
+  <div class="fila">
+    <a href="../evaluacion-4/">← Evaluación N° 4</a>
+    <a href="../../teoria/propiedades-de-la-materia/">Teoría</a>
+    <a href="../../herramientas/resolver-problemas/">Herramientas</a>
+    <button type="button" id="tema">Tema oscuro</button>
+  </div>
+</nav>
+<main>
+<section class="bloque" id="como">
+  <div class="titulo"><span class="num">1</span><h2>Cómo presentarlo en la carpeta</h2></div>
+  <ul>
+    <li>Copia el número de cada consigna, la consigna y la respuesta, con el <strong>procedimiento completo</strong>.</li>
+    <li>En los problemas sigue los cuatro pasos de la guía: comprender, datos (uno por renglón: nombre = valor unidad), resolver y comprobar. <strong>Despeja renglón por renglón</strong> y <strong>reemplaza los datos al final</strong>, con sus unidades.</li>
+    <li>Escribe siempre el resultado con su unidad: <strong>las unidades se calculan, no se inventan</strong>.</li>
+  </ul>
+  <p class="no-imprimir"><button type="button" class="boton" onclick="print()">Imprimir el modelo</button></p>
+</section>
+<section class="bloque" id="tp">
+  <div class="titulo"><span class="num">2</span><h2>El TP resuelto</h2></div>
+  <article class="informe">
+    <h2>TPN°7 – Propiedades de la materia: masa, volumen y densidad</h2>
+    <div class="encabezado">
+      <span><strong>Institución:</strong> Escuela Experimental PROA – Sede Marcos Juárez</span>
+      <span><strong>Asignatura:</strong> Ciencias Naturales Química</span>
+      <span><strong>Curso y fecha:</strong> <span class="completar">1.° año, división … · fecha</span></span>
+      <span><strong>Alumno/a:</strong> <span class="completar">apellido y nombre</span></span>
+    </div>
+<p class="nota-alumno no-imprimir">Los problemas se resuelven con la <a href="../../herramientas/resolver-problemas/#pasos">Guía para resolver problemas</a>: las preguntas ◆ las respondes pensando; en la carpeta escribes lo que piden las acciones ▶. Despeja renglón por renglón y reemplaza los datos al final, con sus unidades. Controla las unidades del resultado con el <a href="../../herramientas/resolver-problemas/#dimensional">análisis dimensional</a>.</p>
+    <h3>1- Despeja la variable indicada</h3>
+    <p class="consigna">4. a) Despeja d de v = d / t.</p>
+    <p class="proc">v = d / t
+v · t = d
+d = v · t</p>
+    <p class="resp"><b>Respuesta:</b> <strong>d = v · t</strong></p>
+    <p class="consigna">5. b) Despeja t de v = d / t.</p>
+    <p class="proc">v = d / t
+v · t = d
+t = d / v</p>
+    <p class="resp"><b>Respuesta:</b> <strong>t = d / v</strong></p>
+    <p class="consigna">6. c) Despeja x de y = x / a.</p>
+    <p class="proc">y = x / a
+y · a = x
+x = y · a</p>
+    <p class="resp"><b>Respuesta:</b> <strong>x = y · a</strong></p>
+    <p class="consigna">7. d) Despeja a de y = x / a.</p>
+    <p class="proc">y = x / a
+y · a = x
+a = x / y</p>
+    <p class="resp"><b>Respuesta:</b> <strong>a = x / y</strong></p>
+    <p class="consigna">8. e) Despeja m de d = m / V.</p>
+    <p class="proc">d = m / V
+d · V = m
+m = d · V</p>
+    <p class="resp"><b>Respuesta:</b> <strong>m = d · V</strong></p>
+    <p class="consigna">9. f) Despeja V de d = m / V.</p>
+    <p class="proc">d = m / V
+d · V = m
+V = m / d</p>
+    <p class="resp"><b>Respuesta:</b> <strong>V = m / d</strong></p>
+    <h3>2- Ejercicios y problemas</h3>
+    <p class="nota-alumno">En cada opción múltiple hay una respuesta con el número y la unidad correcta, otra con el número solo y otra con un error. <strong>Un número sin unidad no es una respuesta completa</strong>: la unidad sale de la cuenta.</p>
+    <p class="consigna">10. 2.1 Calcula la densidad de un cuerpo de masa 100 g y volumen 20 cm³.</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco la densidad (d) del cuerpo.</span></div>
+      <div><b>2. Datos</b><span>m = 100 g<br>V = 20 cm³<br>d = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">d = m / V
+d = 100 g / 20 cm³
+d = 5 g/cm³</span></div>
+      <div><b>4. Compruebo y respondo</b><span>Unidades: g / cm³ = g/cm³. <strong>Respuesta: 5 g/cm³.</strong></span></div>
+    </div>
+    <p class="consigna">11. 2.2 Calcula la densidad de un cuerpo de masa 2000 g y volumen 250 cm³.</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco la densidad (d) del cuerpo.</span></div>
+      <div><b>2. Datos</b><span>m = 2000 g<br>V = 250 cm³<br>d = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">d = m / V
+d = 2000 g / 250 cm³
+d = 8 g/cm³</span></div>
+      <div><b>4. Compruebo y respondo</b><span>Unidades: g / cm³ = g/cm³. <strong>Respuesta: 8 g/cm³.</strong></span></div>
+    </div>
+    <p class="consigna">12. 2.3 Calcula la densidad de un cuerpo de masa 0,080 g y volumen 0,5 cm³.</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco la densidad (d) del cuerpo.</span></div>
+      <div><b>2. Datos</b><span>m = 0,080 g<br>V = 0,5 cm³<br>d = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">d = m / V
+d = 0,080 g / 0,5 cm³
+d = 0,16 g/cm³</span></div>
+      <div><b>4. Compruebo y respondo</b><span>Unidades: g / cm³ = g/cm³. <strong>Respuesta: 0,16 g/cm³.</strong></span></div>
+    </div>
+    <p class="consigna">13. 2.4 Una muestra de 0,258 g de HDL tiene un volumen de 0,215 cm³. ¿Cuál es su densidad en g/cm³?</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco la densidad (d) del cuerpo.</span></div>
+      <div><b>2. Datos</b><span>m = 0,258 g<br>V = 0,215 cm³<br>d = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">d = m / V
+d = 0,258 g / 0,215 cm³
+d = 1,2 g/cm³</span></div>
+      <div><b>4. Compruebo y respondo</b><span>Unidades: g / cm³ = g/cm³. <strong>Respuesta: 1,2 g/cm³.</strong></span></div>
+    </div>
+    <p class="consigna">14. 2.5 Una muestra de 20,0 mL de una disolución salina tiene una masa de 24,0 g. ¿Cuál es su densidad?</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco la densidad (d) del cuerpo.</span></div>
+      <div><b>2. Datos</b><span>m = 24,0 g<br>V = 20,0 mL<br>d = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">d = m / V
+d = 24,0 g / 20,0 mL
+d = 1,2 g/cm³</span></div>
+      <div><b>4. Compruebo y respondo</b><span>Unidades: g / mL = g/mL. Como 1 mL = 1 cm³, 1,2 g/mL = 1,2 g/cm³. <strong>Respuesta: 1,2 g/cm³.</strong></span></div>
+    </div>
+    <p class="consigna">15. 2.6 El líquido de una batería tiene un volumen de 125 mL y una masa de 155 g. ¿Cuál es su densidad en g/cm³?</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco la densidad (d) del cuerpo.</span></div>
+      <div><b>2. Datos</b><span>m = 155 g<br>V = 125 mL<br>d = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">d = m / V
+d = 155 g / 125 mL
+d = 1,24 g/cm³</span></div>
+      <div><b>4. Compruebo y respondo</b><span>Unidades: g / mL = g/mL. Como 1 mL = 1 cm³, 1,24 g/mL = 1,24 g/cm³. <strong>Respuesta: 1,24 g/cm³.</strong></span></div>
+    </div>
+    <p class="consigna">16. 2.7 Una bala de cañón de hierro tiene un volumen de 115 cm³. ¿Cuál es su masa en kilogramos? (densidad del hierro: 7,6 g/cm³)</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco la masa (m) de la bala, en kg.</span></div>
+      <div><b>2. Datos</b><span>V = 115 cm³<br>d = 7,6 g/cm³<br>m = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">d = m / V
+d · V = m
+m = d · V
+m = 7,6 g/cm³ · 115 cm³
+m = 874 g
+m = 0,874 kg   (de g a kg, 3 saltos a la izquierda)</span></div>
+      <div><b>4. Compruebo y respondo</b><span>Unidades: g/cm³ · cm³ = g (los cm³ se simplifican). La consigna pide kg: "874 g" no responde lo pedido. <strong>Respuesta: 0,874 kg.</strong></span></div>
+    </div>
+    <p class="consigna">17. 2.8 ¿Qué volumen ocuparán 300 g de una sustancia cuya densidad es 2,7 g/cm³?</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco el volumen (V).</span></div>
+      <div><b>2. Datos</b><span>m = 300 g<br>d = 2,7 g/cm³<br>V = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">d = m / V
+d · V = m
+V = m / d
+V = 300 g / 2,7 g/cm³
+V = 111,1 cm³</span></div>
+      <div><b>4. Compruebo y respondo</b><span>Unidades: g ÷ g/cm³ = cm³. <strong>Respuesta: 111,1 cm³.</strong></span></div>
+    </div>
+    <p class="consigna">18. 2.9 Un líquido tiene una densidad de 0,758 g/mL y su masa es 62,25 g. ¿Cuál es su volumen?</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco el volumen (V) del líquido.</span></div>
+      <div><b>2. Datos</b><span>m = 62,25 g<br>d = 0,758 g/mL<br>V = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">V = m / d
+V = 62,25 g / 0,758 g/mL
+V = 82,12 mL = 82,12 cm³</span></div>
+      <div><b>4. Compruebo y respondo</b><span>Unidades: g ÷ g/mL = mL, y 1 mL = 1 cm³. <strong>Respuesta: 82,12 cm³.</strong></span></div>
+    </div>
+    <p class="consigna">19. 2.10 La densidad del agua es 1 kg/L. Calcula: a) el volumen ocupado por 0,450 kg de agua; b) la masa de 3,3 L de agua.</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco a) el volumen (V) y b) la masa (m) del agua.</span></div>
+      <div><b>2. Datos</b><span>d = 1 kg/L<br>a) m = 0,450 kg; V = ?<br>b) V = 3,3 L; m = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">a) V = m / d
+V = 0,450 kg / 1 kg/L
+V = 0,450 L
+
+b) m = d · V
+m = 1 kg/L · 3,3 L
+m = 3,3 kg</span></div>
+      <div><b>4. Compruebo y respondo</b><span><strong>Respuesta: a) 0,450 L; b) 3,3 kg.</strong></span></div>
+    </div>
+    <p class="consigna">20. 2.11 Una pileta rectangular está llena de aceite de oliva hasta 26,0 dm de altura; mide 500 cm de largo y 0,003 km de ancho. Densidad del aceite: 915 kg/m³. Calcula la masa del aceite.</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco la masa (m) del aceite. Primero necesito su volumen (V), y como la densidad está en kg/m³, paso las medidas a metros.</span></div>
+      <div><b>2. Datos</b><span>h = 26,0 dm = 2,6 m<br>l = 500 cm = 5 m<br>a = 0,003 km = 3 m<br>d = 915 kg/m³<br>m = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">V = l · a · h
+V = 5 m · 3 m · 2,6 m
+V = 39 m³
+
+m = d · V
+m = 915 kg/m³ · 39 m³
+m = 35 685 kg</span></div>
+      <div><b>4. Compruebo y respondo</b><span>Unidades: kg/m³ · m³ = kg. <strong>Respuesta: 35 685 kg.</strong></span></div>
+    </div>
+  </article>
+</section>
+</main>
+<footer>Ciencias Naturales – Química · 1.er año · Ing. Agr. Silvina C. Prieto</footer>
+<script>
+(() => {
+  const b = document.getElementById("tema"), raiz = document.documentElement;
+  let t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const ap = () => { raiz.dataset.theme = t; b.textContent = t === "dark" ? "Tema claro" : "Tema oscuro"; };
+  ap(); b.addEventListener("click", () => { t = t === "dark" ? "light" : "dark"; ap(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TPN°8 – Densidad: ejercicios y problemas · Modelo resuelto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../clases/01-materia-medicion-densidad/simuladores/estilo.css">
+<style>
+.informe { background: #fffdf7; color: #1d2320; border: 1px solid var(--line); border-radius: 12px; padding: 28px 32px; display: grid; gap: 14px; font-size: 18px; line-height: 1.6; }
+.informe h2 { font-family: var(--font-display); font-size: 26px; margin: 0; text-align: center; }
+.informe h3 { font-family: var(--font-display); font-size: 20px; margin: 10px 0 0; border-bottom: 2px solid #c9c2ad; padding-bottom: 4px; }
+.informe h4 { margin: 4px 0 0; font-size: 18px; }
+.informe p, .informe ul, .informe ol { margin: 0; }
+.informe .encabezado { border: 1px solid #c9c2ad; border-radius: 8px; padding: 10px 14px; display: grid; gap: 2px; font-size: 16px; }
+.informe .completar { color: #7a6f55; font-style: italic; }
+.informe table { border-collapse: collapse; width: 100%; font-size: 16px; }
+.informe th, .informe td { border: 1px solid #b9b19a; padding: 6px 10px; text-align: left; vertical-align: top; }
+.informe th { background: #f1ecdd; }
+.esquemas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.esquemas figure { margin: 0; background: #fff; border: 1px solid #d9d3c1; border-radius: 10px; padding: 8px; }
+.esquemas svg { width: 100%; height: auto; display: block; }
+.esquemas figcaption { font-size: 14px; text-align: center; color: #4a5558; }
+.nota-alumno { border-left: 4px solid var(--warn); background: color-mix(in srgb, var(--warn) 10%, var(--surface)); padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: 16px; }
+.lista-control label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; font-size: 17px; }
+.lista-control input { width: 22px; height: 22px; flex: none; accent-color: var(--accent); margin-top: 2px; }
+@media print {
+  nav.secciones, .no-imprimir, footer { display: none !important; }
+  body { background: #fff; }
+  .informe { border: none; padding: 0; }
+}
+.resp { margin: 0; padding: 6px 12px; border-left: 4px solid #2f7d5b; background: #eef6f1; border-radius: 0 8px 8px 0; }
+.resp b { color: #1f5e43; }
+.proc { margin: 0; padding: 6px 12px; border-left: 4px solid #c9c2ad; background: #f7f4ea; border-radius: 0 8px 8px 0; font-family: "IBM Plex Mono", monospace; font-size: 15px; line-height: 1.7; white-space: pre-line; }
+.por-que { font-size: 15px; color: #4a5558; margin: 2px 0 0 16px; }
+.consigna { font-weight: 600; margin-top: 6px !important; }
+.pasos4 { display: grid; gap: 6px; }
+.pasos4 > div { display: grid; grid-template-columns: 150px 1fr; gap: 10px; border: 1px solid #d9d3c1; border-radius: 8px; padding: 8px 12px; background: #fff; }
+.pasos4 > div > b { color: #1f5e43; }
+.esq { max-width: 340px; background: #fff; border: 1px solid #d9d3c1; border-radius: 8px; padding: 6px; }
+.esq svg { width: 100%; height: auto; display: block; }
+@media (max-width: 640px) { .pasos4 > div { grid-template-columns: 1fr; } }
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="kicker">CIENCIAS NATURALES – QUÍMICA · 1.ER AÑO · INTENSIFICACIÓN Y COLOQUIOS</div>
+  <h1>TP N° 8: Densidad, ejercicios y problemas · Modelo resuelto</h1>
+  <p class="lead">Así tiene que quedar el TP N° 8 en tu carpeta para el coloquio: los 21 problemas resueltos paso a paso.</p>
+</header>
+<nav class="secciones" aria-label="Partes">
+  <div class="fila">
+    <a href="../evaluacion-4/">← Evaluación N° 4</a>
+    <a href="../../teoria/propiedades-de-la-materia/">Teoría</a>
+    <a href="../../herramientas/resolver-problemas/">Herramientas</a>
+    <button type="button" id="tema">Tema oscuro</button>
+  </div>
+</nav>
+<main>
+<section class="bloque" id="como">
+  <div class="titulo"><span class="num">1</span><h2>Cómo presentarlo en la carpeta</h2></div>
+  <ul>
+    <li>Copia el número de cada consigna, la consigna y la respuesta, con el <strong>procedimiento completo</strong>.</li>
+    <li>En los problemas sigue los cuatro pasos de la guía: comprender, datos (uno por renglón: nombre = valor unidad), resolver y comprobar. <strong>Despeja renglón por renglón</strong> y <strong>reemplaza los datos al final</strong>, con sus unidades.</li>
+    <li>Escribe siempre el resultado con su unidad: <strong>las unidades se calculan, no se inventan</strong>.</li>
+  </ul>
+  <p class="no-imprimir"><button type="button" class="boton" onclick="print()">Imprimir el modelo</button></p>
+</section>
+<section class="bloque" id="tp">
+  <div class="titulo"><span class="num">2</span><h2>El TP resuelto</h2></div>
+  <article class="informe">
+    <h2>TPN°8 – Densidad: ejercicios y problemas</h2>
+    <div class="encabezado">
+      <span><strong>Institución:</strong> Escuela Experimental PROA – Sede Marcos Juárez</span>
+      <span><strong>Asignatura:</strong> Ciencias Naturales Química</span>
+      <span><strong>Curso y fecha:</strong> <span class="completar">1.° año, división … · fecha</span></span>
+      <span><strong>Alumno/a:</strong> <span class="completar">apellido y nombre</span></span>
+    </div>
+<p class="nota-alumno no-imprimir">Los problemas se resuelven con la <a href="../../herramientas/resolver-problemas/#pasos">Guía para resolver problemas</a>: las preguntas ◆ las respondes pensando; en la carpeta escribes lo que piden las acciones ▶. Despeja renglón por renglón y reemplaza los datos al final, con sus unidades. Controla las unidades del resultado con el <a href="../../herramientas/resolver-problemas/#dimensional">análisis dimensional</a>.</p>
+    <p class="consigna">1. En una balanza, una probeta con 50 mL de agua marca 175 g. Se introduce una piedra: el agua llega a 58 mL y la balanza marca 217 g. a) Volumen, b) masa y c) densidad de la piedra.</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco el volumen (V), la masa (m) y la densidad (d) de la piedra.</span></div>
+      <div><b>2. Datos</b><span>V<sub>inicial</sub> = 50 mL<br>V<sub>final</sub> = 58 mL<br>m<sub>inicial</sub> = 175 g<br>m<sub>final</sub> = 217 g</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">a) V = V<sub>final</sub> − V<sub>inicial</sub>
+V = 58 mL − 50 mL
+V = 8 mL = 8 cm³
+
+b) m = m<sub>final</sub> − m<sub>inicial</sub>
+m = 217 g − 175 g
+m = 42 g
+
+c) d = m / V
+d = 42 g / 8 cm³
+d = 5,25 g/cm³</span></div>
+      <div><b>4. Compruebo y respondo</b><span>El volumen se mide por desplazamiento de agua. <strong>Respuesta: a) 8 cm³; b) 42 g; c) 5,25 g/cm³.</strong></span></div>
+    </div>
+    <p class="consigna">2. Una bola de piedra marca 55 g en la balanza. En una probeta con 20 cm³ de agua, el nivel sube a 42 cm³. Calcula a) masa, b) volumen y c) densidad.</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco la masa (m), el volumen (V) y la densidad (d) de la bola.</span></div>
+      <div><b>2. Datos</b><span>m = 55 g<br>V<sub>inicial</sub> = 20 cm³<br>V<sub>final</sub> = 42 cm³</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">a) m = 55 g
+
+b) V = V<sub>final</sub> − V<sub>inicial</sub>
+V = 42 cm³ − 20 cm³
+V = 22 cm³
+
+c) d = m / V
+d = 55 g / 22 cm³
+d = 2,5 g/cm³</span></div>
+      <div><b>4. Compruebo y respondo</b><span><strong>Respuesta: a) 55 g; b) 22 cm³; c) 2,5 g/cm³.</strong></span></div>
+    </div>
+    <p class="consigna">3. Un objeto de 79 g se introduce en una probeta con 70 cm³ de agua; se hunde y el nivel sube a 80 cm³. Calcula el volumen y la densidad. ¿De qué sustancia está hecho?</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco el volumen (V) y la densidad (d) del objeto, y la comparo con la tabla de densidades.</span></div>
+      <div><b>2. Datos</b><span>m = 79 g<br>V<sub>inicial</sub> = 70 cm³<br>V<sub>final</sub> = 80 cm³</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">V = V<sub>final</sub> − V<sub>inicial</sub>
+V = 80 cm³ − 70 cm³
+V = 10 cm³
+
+d = m / V
+d = 79 g / 10 cm³
+d = 7,9 g/cm³</span></div>
+      <div><b>4. Compruebo y respondo</b><span>En la tabla, el hierro tiene 7,87 g/cm³. <strong>Respuesta: 10 cm³; 7,9 g/cm³; es de hierro.</strong></span></div>
+    </div>
+    <p class="consigna">4. Calcula la densidad de un cubo de 4 cm de lado que marca 172,8 g en la balanza. ¿De qué sustancia se trata?</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco la densidad (d) del cubo. Primero calculo su volumen (V).</span></div>
+      <div><b>2. Datos</b><span>a = 4 cm<br>m = 172,8 g<br>d = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">V = a³
+V = (4 cm)³
+V = 64 cm³
+
+d = m / V
+d = 172,8 g / 64 cm³
+d = 2,7 g/cm³</span></div>
+      <div><b>4. Compruebo y respondo</b><span>En la tabla, el aluminio tiene 2,70 g/cm³. <strong>Respuesta: 2,7 g/cm³; es aluminio.</strong></span></div>
+    </div>
+    <p class="consigna">5. Un prisma (caja) de lados 1 dm, 5 cm y 20 mm marca 890 g en la balanza. Calcula su densidad. ¿De qué sustancia se trata?</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco la densidad (d). Para calcular el volumen, paso los tres lados a cm.</span></div>
+      <div><b>2. Datos</b><span>l = 1 dm = 10 cm<br>a = 5 cm<br>h = 20 mm = 2 cm<br>m = 890 g<br>d = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">V = l · a · h
+V = 10 cm · 5 cm · 2 cm
+V = 100 cm³
+
+d = m / V
+d = 890 g / 100 cm³
+d = 8,9 g/cm³</span></div>
+      <div><b>4. Compruebo y respondo</b><span>En la tabla, el cobre tiene 8,96 g/cm³. <strong>Respuesta: 8,9 g/cm³; es cobre.</strong></span></div>
+    </div>
+    <p class="consigna">6. A gold ring has a mass of 10 g. How much space does it occupy? (density of gold: 19,3 g/cm³) <em>(Un anillo de oro tiene 10 g de masa. ¿Qué volumen ocupa?)</em></p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco el volumen (V) del anillo.</span></div>
+      <div><b>2. Datos</b><span>m = 10 g<br>d = 19,3 g/cm³<br>V = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">V = m / d
+V = 10 g / 19,3 g/cm³
+V = 0,518 cm³</span></div>
+      <div><b>4. Compruebo y respondo</b><span>Unidades: g ÷ g/cm³ = cm³. <strong>Respuesta: 0,518 cm³ (It occupies 0.518 cm³).</strong></span></div>
+    </div>
+    <p class="consigna">7. La densidad de la gasolina es 680 kg/m³. Exprésala en g/L y g/cm³.</p>
+    <p class="consigna"> </p>
+    <p class="proc">1 kg = 1000 g y 1 m³ = 1000 L:
+680 kg/m³ = 680 · 1000 g / 1000 L = 680 g/L
+1 L = 1000 cm³:
+680 g/L = 680 g / 1000 cm³ = 0,68 g/cm³</p>
+    <p class="resp"><b>Respuesta:</b> 680 g/L = 0,68 g/cm³</p>
+    <p class="consigna">8. La densidad de la sangre es 1,5 g/cm³. Exprésala en g/mL y kg/m³.</p>
+    <p class="consigna"> </p>
+    <p class="proc">1 cm³ = 1 mL:
+1,5 g/cm³ = 1,5 g/mL
+1 g = 0,001 kg y 1 cm³ = 0,000001 m³:
+1,5 g/cm³ = 1,5 · 0,001 kg / 0,000001 m³ = 1500 kg/m³</p>
+    <p class="resp"><b>Respuesta:</b> 1,5 g/mL = 1500 kg/m³</p>
+    <p class="por-que">Regla práctica: para pasar de g/cm³ a kg/m³ se multiplica por 1000.</p>
+    <p class="consigna">9. La densidad del aire es 1,3 kg/m³. ¿Qué masa de aire cabe en una habitación de 4 m × 3 m × 2,5 m?</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco la masa (m) de aire. Primero calculo el volumen (V) de la habitación.</span></div>
+      <div><b>2. Datos</b><span>l = 4 m<br>a = 3 m<br>h = 2,5 m<br>d = 1,3 kg/m³<br>m = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">V = l · a · h
+V = 4 m · 3 m · 2,5 m
+V = 30 m³
+
+m = d · V
+m = 1,3 kg/m³ · 30 m³
+m = 39 kg</span></div>
+      <div><b>4. Compruebo y respondo</b><span>¡El aire de una habitación tiene una masa de 39 kg! <strong>Respuesta: 39 kg.</strong></span></div>
+    </div>
+    <p class="consigna">10. Una esfera maciza de 3 cm de radio tiene una masa de 12,3 g. Calcula la densidad de su material.</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco la densidad (d). Primero calculo el volumen de la esfera (V) con su ecuación: V = 4/3 · π · r³.</span></div>
+      <div><b>2. Datos</b><span>r = 3 cm<br>m = 12,3 g<br>π = 3,14159<br>d = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">V = 4/3 · π · r³
+V = 4/3 · 3,14159 · (3 cm)³
+V = 4/3 · 3,14159 · 27 cm³
+V = 113,10 cm³
+
+d = m / V
+d = 12,3 g / 113,10 cm³
+d = 0,109 g/cm³</span></div>
+      <div><b>4. Compruebo y respondo</b><span>Es menos densa que el agua: es un material muy liviano para su tamaño, como el corcho. <strong>Respuesta: 0,109 g/cm³.</strong></span></div>
+    </div>
+    <p class="consigna">11. Un bidón de 5 litros se llena de agua. ¿Qué masa de agua contiene? ¿Y si se llena de mercurio? (agua: 1 g/cm³; mercurio: 13,6 g/cm³)</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco la masa de agua (m<sub>agua</sub>) y de mercurio (m<sub>Hg</sub>) en el mismo volumen.</span></div>
+      <div><b>2. Datos</b><span>V = 5 L = 5000 cm³<br>d<sub>agua</sub> = 1 g/cm³<br>d<sub>Hg</sub> = 13,6 g/cm³</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">m<sub>agua</sub> = d<sub>agua</sub> · V
+m<sub>agua</sub> = 1 g/cm³ · 5000 cm³
+m<sub>agua</sub> = 5000 g = 5 kg
+
+m<sub>Hg</sub> = d<sub>Hg</sub> · V
+m<sub>Hg</sub> = 13,6 g/cm³ · 5000 cm³
+m<sub>Hg</sub> = 68 000 g = 68 kg</span></div>
+      <div><b>4. Compruebo y respondo</b><span>En el mismo volumen, el mercurio tiene 13,6 veces más masa. <strong>Respuesta: 5 kg de agua; 68 kg de mercurio.</strong></span></div>
+    </div>
+    <p class="consigna">12. Completa la tabla.</p>
+    <p class="consigna"> </p>
+    <p class="proc">a) V = 5 L = 5000 cm³
+d = m / V = 3400 g / 5000 cm³ = 0,68 g/cm³
+
+c) V = m / d = 237 g / 7,9 g/cm³ = 30 cm³
+30 cm³ = 0,03 L</p>
+    <p class="resp"><b>Respuesta:</b> <br>a) m = 3400 g; V = 5 L; <strong>d = 0,68 g/cm³</strong><br>b) V = 1,5 L; <strong>faltan datos</strong>: con solo el volumen no se puede calcular ni la masa ni la densidad.<br>c) m = 237 g; d = 7,9 g/cm³; <strong>V = 30 cm³ = 0,03 L</strong></p>
+    <p class="consigna">13. Un trozo de tablón de 10 cm³ tiene una masa de 5 g. Determina a) la densidad de la madera; b) la masa de 1 cm³; c) la masa de otro trozo de 35 cm³ del mismo tablón.</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco la densidad (d) de la madera y la masa de distintos volúmenes.</span></div>
+      <div><b>2. Datos</b><span>V = 10 cm³<br>m = 5 g</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">a) d = m / V
+d = 5 g / 10 cm³
+d = 0,5 g/cm³
+
+b) m = d · V
+m = 0,5 g/cm³ · 1 cm³
+m = 0,5 g
+
+c) m = d · V
+m = 0,5 g/cm³ · 35 cm³
+m = 17,5 g</span></div>
+      <div><b>4. Compruebo y respondo</b><span>La densidad dice justamente la masa de 1 cm³. <strong>Respuesta: a) 0,5 g/cm³; b) 0,5 g; c) 17,5 g.</strong></span></div>
+    </div>
+    <p class="consigna">14. ¿Qué volumen de aire cabe en un aula de 7 m × 8 m × 3,5 m? ¿Qué masa de aire tiene? (aire: 1,3 kg/m³)</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco el volumen (V) del aula y la masa (m) de aire.</span></div>
+      <div><b>2. Datos</b><span>l = 7 m<br>a = 8 m<br>h = 3,5 m<br>d = 1,3 kg/m³</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">V = l · a · h
+V = 7 m · 8 m · 3,5 m
+V = 196 m³
+
+m = d · V
+m = 1,3 kg/m³ · 196 m³
+m = 254,8 kg</span></div>
+      <div><b>4. Compruebo y respondo</b><span><strong>Respuesta: 196 m³; 254,8 kg.</strong></span></div>
+    </div>
+    <p class="consigna">15. Se echan 30 g de acetona en una probeta cilíndrica de 2 cm de radio. ¿Qué altura alcanzará? (acetona: 0,79 g/cm³)</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco la altura (h) de la acetona. Primero calculo su volumen (V); después despejo h de la ecuación del volumen del cilindro.</span></div>
+      <div><b>2. Datos</b><span>m = 30 g<br>d = 0,79 g/cm³<br>r = 2 cm<br>π = 3,14159<br>h = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">V = m / d
+V = 30 g / 0,79 g/cm³
+V = 37,97 cm³
+
+V = π · r² · h
+V / (π · r²) = h
+h = V / (π · r²)
+h = 37,97 cm³ / (3,14159 · (2 cm)²)
+h = 37,97 cm³ / 12,57 cm²
+h = 3,02 cm</span></div>
+      <div><b>4. Compruebo y respondo</b><span>Unidades: cm³ ÷ cm² = cm, una longitud. <strong>Respuesta: unos 3,02 cm.</strong></span></div>
+    </div>
+    <p class="consigna">16. Para medir la densidad de una arena: probeta con agua 193,8 g; volumen del agua 62 cm³; probeta con agua y arena 275,4 g; volumen del agua con arena 92 cm³. Calcula la densidad de la arena.</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco la densidad (d) de la arena: su masa y su volumen salen de las diferencias.</span></div>
+      <div><b>2. Datos</b><span>m<sub>1</sub> = 193,8 g<br>V<sub>1</sub> = 62 cm³<br>m<sub>2</sub> = 275,4 g<br>V<sub>2</sub> = 92 cm³</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">m = m<sub>2</sub> − m<sub>1</sub>
+m = 275,4 g − 193,8 g
+m = 81,6 g
+
+V = V<sub>2</sub> − V<sub>1</sub>
+V = 92 cm³ − 62 cm³
+V = 30 cm³
+
+d = m / V
+d = 81,6 g / 30 cm³
+d = 2,72 g/cm³</span></div>
+      <div><b>4. Compruebo y respondo</b><span><strong>Respuesta: 2,72 g/cm³.</strong></span></div>
+    </div>
+    <p class="consigna">17. La densidad del oro es 19 300 kg/m³. Averigua la masa de un lingote de 20 cm × 15 cm × 10 cm.</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco la masa (m) del lingote. Paso la densidad a g/cm³ para trabajar con las medidas en cm.</span></div>
+      <div><b>2. Datos</b><span>l = 20 cm<br>a = 15 cm<br>h = 10 cm<br>d = 19 300 kg/m³ = 19,3 g/cm³ (÷ 1000)<br>m = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">V = l · a · h
+V = 20 cm · 15 cm · 10 cm
+V = 3000 cm³
+
+m = d · V
+m = 19,3 g/cm³ · 3000 cm³
+m = 57 900 g = 57,9 kg</span></div>
+      <div><b>4. Compruebo y respondo</b><span><strong>Respuesta: 57,9 kg.</strong></span></div>
+    </div>
+    <p class="consigna">18. Al sumergir un collar de 155 g en una probeta con agua, el volumen aumenta 9 mL. Si la densidad del oro es 19,3 g/cm³, ¿es de oro el collar?</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco la densidad (d) del collar y la comparo con la del oro.</span></div>
+      <div><b>2. Datos</b><span>m = 155 g<br>V = 9 mL = 9 cm³<br>d<sub>oro</sub> = 19,3 g/cm³</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">d = m / V
+d = 155 g / 9 cm³
+d = 17,22 g/cm³</span></div>
+      <div><b>4. Compruebo y respondo</b><span>17,22 g/cm³ es menor que 19,3 g/cm³: como la de la corona de Arquímedes, la densidad no coincide. <strong>Respuesta: no es de oro puro.</strong></span></div>
+    </div>
+    <p class="consigna">19. Un cuerpo de 40 g tiene una densidad de 1,24 g/mL y otro de 70 g, 0,96 g/mL. Si se introduce cada uno en un recipiente con agua, ¿en qué caso subirá más el nivel?</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco cuánto sube el agua con cada cuerpo. Primero veo si cada uno flota o se hunde.</span></div>
+      <div><b>2. Datos</b><span>m<sub>1</sub> = 40 g; d<sub>1</sub> = 1,24 g/mL<br>m<sub>2</sub> = 70 g; d<sub>2</sub> = 0,96 g/mL<br>d<sub>agua</sub> = 1 g/mL</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">Cuerpo 1: d<sub>1</sub> > d<sub>agua</sub> → se hunde entero.
+V<sub>1</sub> = m<sub>1</sub> / d<sub>1</sub>
+V<sub>1</sub> = 40 g / 1,24 g/mL
+V<sub>1</sub> = 32,26 mL
+
+Cuerpo 2: d<sub>2</sub> < d<sub>agua</sub> → flota.
+V<sub>2</sub> = m<sub>2</sub> / d<sub>2</sub>
+V<sub>2</sub> = 70 g / 0,96 g/mL
+V<sub>2</sub> = 72,92 mL</span></div>
+      <div><b>4. Compruebo y respondo</b><span>El cuerpo 2 flota, así que no se sumerge entero: desplaza 70 mL de agua (tanta agua como su propia masa), unos 73 mL si se lo empuja hasta el fondo. En cualquier caso, mucho más que los 32,26 mL del cuerpo 1. <strong>Respuesta: sube más con el cuerpo de 70 g.</strong></span></div>
+    </div>
+    <p class="consigna">20. Tenemos 150 g de dos sustancias A (6,3 g/mL) y B (4,9 g/mL). a) ¿Cuál pesa más? b) ¿Cuál ocupa más volumen? c) ¿Qué masa de A tiene el mismo volumen que 80 g de B? d) ¿Qué volumen de A tiene la misma masa que 600 mL de B?</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Comparo masas y volúmenes de A y B usando d = m / V y sus despejes.</span></div>
+      <div><b>2. Datos</b><span>m = 150 g de cada una<br>d<sub>A</sub> = 6,3 g/mL<br>d<sub>B</sub> = 4,9 g/mL</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">a) Las dos tienen 150 g: tienen la misma masa.
+
+b) V<sub>A</sub> = 150 g / 6,3 g/mL = 23,81 mL
+V<sub>B</sub> = 150 g / 4,9 g/mL = 30,61 mL
+
+c) V = 80 g / 4,9 g/mL = 16,33 mL
+m<sub>A</sub> = 6,3 g/mL · 16,33 mL = 102,86 g
+
+d) m<sub>B</sub> = 4,9 g/mL · 600 mL = 2940 g
+V<sub>A</sub> = 2940 g / 6,3 g/mL = 466,67 mL</span></div>
+      <div><b>4. Compruebo y respondo</b><span>Pregunta trampa: con la misma masa, pesan lo mismo. La menos densa (B) ocupa más lugar. <strong>Respuesta: a) ninguna, pesan lo mismo; b) B; c) 102,86 g; d) 466,67 mL.</strong></span></div>
+    </div>
+    <p class="consigna">21. La densidad de los garbanzos es 0,8 g/mL. Si se compran 6 kg, ¿se pueden guardar en un recipiente de 7 L?</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco el volumen (V) que ocupan los garbanzos y lo comparo con el recipiente.</span></div>
+      <div><b>2. Datos</b><span>m = 6 kg = 6000 g<br>d = 0,8 g/mL<br>V<sub>recipiente</sub> = 7 L</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">V = m / d
+V = 6000 g / 0,8 g/mL
+V = 7500 mL = 7,5 L</span></div>
+      <div><b>4. Compruebo y respondo</b><span>7,5 L es más que 7 L. <strong>Respuesta: no, no entran en el recipiente.</strong></span></div>
+    </div>
+  </article>
+</section>
+</main>
+<footer>Ciencias Naturales – Química · 1.er año · Ing. Agr. Silvina C. Prieto</footer>
+<script>
+(() => {
+  const b = document.getElementById("tema"), raiz = document.documentElement;
+  let t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const ap = () => { raiz.dataset.theme = t; b.textContent = t === "dark" ? "Tema claro" : "Tema oscuro"; };
+  ap(); b.addEventListener("click", () => { t = t === "dark" ? "light" : "dark"; ap(); });
+})();
+</script>
+</body>
+</html>

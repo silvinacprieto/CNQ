@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TPN°10 – Comprensión lectora: densidad · Modelo resuelto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../clases/01-materia-medicion-densidad/simuladores/estilo.css">
+<style>
+.informe { background: #fffdf7; color: #1d2320; border: 1px solid var(--line); border-radius: 12px; padding: 28px 32px; display: grid; gap: 14px; font-size: 18px; line-height: 1.6; }
+.informe h2 { font-family: var(--font-display); font-size: 26px; margin: 0; text-align: center; }
+.informe h3 { font-family: var(--font-display); font-size: 20px; margin: 10px 0 0; border-bottom: 2px solid #c9c2ad; padding-bottom: 4px; }
+.informe h4 { margin: 4px 0 0; font-size: 18px; }
+.informe p, .informe ul, .informe ol { margin: 0; }
+.informe .encabezado { border: 1px solid #c9c2ad; border-radius: 8px; padding: 10px 14px; display: grid; gap: 2px; font-size: 16px; }
+.informe .completar { color: #7a6f55; font-style: italic; }
+.informe table { border-collapse: collapse; width: 100%; font-size: 16px; }
+.informe th, .informe td { border: 1px solid #b9b19a; padding: 6px 10px; text-align: left; vertical-align: top; }
+.informe th { background: #f1ecdd; }
+.esquemas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.esquemas figure { margin: 0; background: #fff; border: 1px solid #d9d3c1; border-radius: 10px; padding: 8px; }
+.esquemas svg { width: 100%; height: auto; display: block; }
+.esquemas figcaption { font-size: 14px; text-align: center; color: #4a5558; }
+.nota-alumno { border-left: 4px solid var(--warn); background: color-mix(in srgb, var(--warn) 10%, var(--surface)); padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: 16px; }
+.lista-control label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; font-size: 17px; }
+.lista-control input { width: 22px; height: 22px; flex: none; accent-color: var(--accent); margin-top: 2px; }
+@media print {
+  nav.secciones, .no-imprimir, footer { display: none !important; }
+  body { background: #fff; }
+  .informe { border: none; padding: 0; }
+}
+.resp { margin: 0; padding: 6px 12px; border-left: 4px solid #2f7d5b; background: #eef6f1; border-radius: 0 8px 8px 0; }
+.resp b { color: #1f5e43; }
+.proc { margin: 0; padding: 6px 12px; border-left: 4px solid #c9c2ad; background: #f7f4ea; border-radius: 0 8px 8px 0; font-family: "IBM Plex Mono", monospace; font-size: 15px; line-height: 1.7; white-space: pre-line; }
+.por-que { font-size: 15px; color: #4a5558; margin: 2px 0 0 16px; }
+.consigna { font-weight: 600; margin-top: 6px !important; }
+.pasos4 { display: grid; gap: 6px; }
+.pasos4 > div { display: grid; grid-template-columns: 150px 1fr; gap: 10px; border: 1px solid #d9d3c1; border-radius: 8px; padding: 8px 12px; background: #fff; }
+.pasos4 > div > b { color: #1f5e43; }
+.esq { max-width: 340px; background: #fff; border: 1px solid #d9d3c1; border-radius: 8px; padding: 6px; }
+.esq svg { width: 100%; height: auto; display: block; }
+@media (max-width: 640px) { .pasos4 > div { grid-template-columns: 1fr; } }
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="kicker">CIENCIAS NATURALES – QUÍMICA · 1.ER AÑO · INTENSIFICACIÓN Y COLOQUIOS</div>
+  <h1>TP N° 10: Comprensión lectora sobre densidad · Modelo resuelto</h1>
+  <p class="lead">Así tiene que quedar el TP N° 10 en tu carpeta para el coloquio: cada pregunta con su respuesta correcta.</p>
+</header>
+<nav class="secciones" aria-label="Partes">
+  <div class="fila">
+    <a href="../evaluacion-4/">← Evaluación N° 4</a>
+    <a href="../../teoria/propiedades-de-la-materia/">Teoría</a>
+    <a href="../../herramientas/resolver-problemas/">Herramientas</a>
+    <button type="button" id="tema">Tema oscuro</button>
+  </div>
+</nav>
+<main>
+<section class="bloque" id="como">
+  <div class="titulo"><span class="num">1</span><h2>Cómo presentarlo en la carpeta</h2></div>
+  <ul>
+    <li>Copia el número de cada consigna, la consigna y la respuesta, con el <strong>procedimiento completo</strong>.</li>
+    <li>En los problemas sigue los cuatro pasos de la guía: comprender, datos (uno por renglón: nombre = valor unidad), resolver y comprobar. <strong>Despeja renglón por renglón</strong> y <strong>reemplaza los datos al final</strong>, con sus unidades.</li>
+    <li>Escribe siempre el resultado con su unidad: <strong>las unidades se calculan, no se inventan</strong>.</li>
+  </ul>
+  <p class="no-imprimir"><button type="button" class="boton" onclick="print()">Imprimir el modelo</button></p>
+</section>
+<section class="bloque" id="tp">
+  <div class="titulo"><span class="num">2</span><h2>El TP resuelto</h2></div>
+  <article class="informe">
+    <h2>TPN°10 – Comprensión lectora: densidad</h2>
+    <div class="encabezado">
+      <span><strong>Institución:</strong> Escuela Experimental PROA – Sede Marcos Juárez</span>
+      <span><strong>Asignatura:</strong> Ciencias Naturales Química</span>
+      <span><strong>Curso y fecha:</strong> <span class="completar">1.° año, división … · fecha</span></span>
+      <span><strong>Alumno/a:</strong> <span class="completar">apellido y nombre</span></span>
+    </div>
+<p class="nota-alumno no-imprimir">Los problemas se resuelven con la <a href="../../herramientas/resolver-problemas/#pasos">Guía para resolver problemas</a>: las preguntas ◆ las respondes pensando; en la carpeta escribes lo que piden las acciones ▶. Despeja renglón por renglón y reemplaza los datos al final, con sus unidades. Controla las unidades del resultado con el <a href="../../herramientas/resolver-problemas/#dimensional">análisis dimensional</a>.</p>
+    <p class="nota-alumno">Este TP se responde a partir del texto 1.11 «Densidad absoluta y densidad relativa (gravedad específica)» del libro de Química de Whitten y de los «Términos clave» de Whitten (pág. 35) y Timberlake (pág. 78). Copia en la carpeta cada pregunta con la respuesta correcta.</p>
+    <h3>Parte 1 – Texto 1.11</h3>
+    <p class="consigna">1. ¿Qué se entiende por densidad según el texto?</p>
+    <p class="resp"><b>Respuesta:</b> La masa por unidad de volumen de una muestra.</p>
+    <p class="consigna">2. ¿Cómo se calcula la densidad?</p>
+    <p class="resp"><b>Respuesta:</b> densidad = masa / volumen</p>
+    <p class="consigna">3. ¿Qué indica que la densidad del etanol es de 0,789 g/mL?</p>
+    <p class="resp"><b>Respuesta:</b> Que un mL de etanol tiene una masa menor que un gramo.</p>
+    <p class="por-que">La densidad dice la masa de 1 mL: 0,789 g, menos de 1 g. Por eso el etanol es menos denso que el agua.</p>
+    <p class="consigna">4. ¿Qué unidades se usan generalmente para la densidad de sólidos y líquidos?</p>
+    <p class="resp"><b>Respuesta:</b> Gramos por centímetro cúbico (g/cm³).</p>
+    <p class="consigna">5. ¿En qué unidades se expresa la densidad en el SI?</p>
+    <p class="resp"><b>Respuesta:</b> Kilogramos por metro cúbico (kg/m³).</p>
+    <p class="por-que">Son las unidades del SI de masa (kg) y de volumen (m³).</p>
+    <p class="consigna">6. ¿Cuál es la densidad del agua a 3,98 °C?</p>
+    <p class="resp"><b>Respuesta:</b> 1,000 g/cm³</p>
+    <p class="por-que">A esa temperatura el agua tiene su máxima densidad.</p>
+    <p class="consigna">7. Según el texto, ¿para qué es útil la propiedad de la densidad?</p>
+    <p class="resp"><b>Respuesta:</b> Para saber cómo una sustancia puede comportarse e interactuar con otras sustancias.</p>
+    <p class="consigna">8. ¿A qué condiciones se refieren los valores de la tabla 1.9?</p>
+    <p class="resp"><b>Respuesta:</b> Temperatura ambiente y una atmósfera de presión.</p>
+    <p class="consigna">9. ¿Cómo cambia la densidad de los gases, comparada con la de sólidos y líquidos, cuando varían la temperatura y la presión?</p>
+    <p class="resp"><b>Respuesta:</b> La densidad de los gases cambia notablemente.</p>
+    <p class="consigna">10. ¿Qué se puede inferir sobre la densidad del aire en distintas condiciones de temperatura y presión?</p>
+    <p class="resp"><b>Respuesta:</b> La densidad del aire cambia mucho con la temperatura y la presión.</p>
+    <p class="por-que">El aire es un gas; por eso el aire caliente, menos denso, sube.</p>
+    <p class="consigna">11. ¿Cuál es la sustancia más densa según la tabla 1.9?</p>
+    <p class="resp"><b>Respuesta:</b> Plomo.</p>
+    <p class="consigna">12. ¿Qué sustancia de la tabla 1.9 tiene una densidad menor que la del agua?</p>
+    <p class="resp"><b>Respuesta:</b> Oxígeno.</p>
+    <p class="por-que">Es un gas: sus partículas están muy separadas.</p>
+    <p class="consigna">13. Si un material tiene una densidad menor que la del agua, ¿qué se puede afirmar?</p>
+    <p class="resp"><b>Respuesta:</b> Flota en agua.</p>
+    <p class="consigna">14. ¿Cómo se define la densidad relativa (gravedad específica)?</p>
+    <p class="resp"><b>Respuesta:</b> Como la densidad de una sustancia en comparación con la densidad del agua.</p>
+    <h3>Parte 2 – ¿Qué significan estos términos en química?</h3>
+    <p class="consigna">1. Densidad</p>
+    <p class="resp"><b>Respuesta:</b> Relación entre la masa y el volumen de un cuerpo.</p>
+    <p class="consigna">2. Materia</p>
+    <p class="resp"><b>Respuesta:</b> Todo aquello que tiene masa y ocupa espacio.</p>
+    <p class="consigna">3. Volumen</p>
+    <p class="resp"><b>Respuesta:</b> La cantidad de espacio que ocupa un cuerpo.</p>
+    <p class="consigna">4. Temperatura</p>
+    <p class="resp"><b>Respuesta:</b> La medida de la energía cinética promedio de las partículas en una sustancia.</p>
+    <p class="por-que">Se relaciona con el modelo cinético-corpuscular: a mayor temperatura, mayor movimiento de las partículas.</p>
+    <p class="consigna">5. Presión atmosférica</p>
+    <p class="resp"><b>Respuesta:</b> La fuerza ejercida por la atmósfera sobre una superficie.</p>
+    <p class="consigna">7. Sustancia</p>
+    <p class="resp"><b>Respuesta:</b> Un tipo de materia con propiedades uniformes.</p>
+    <p class="por-que">“Una combinación de dos o más elementos” describe a un compuesto, que es un tipo de sustancia, no a todas.</p>
+    <h3>Parte 3 – ¿A qué término corresponde cada definición?</h3>
+    <p class="consigna">1. Masa por unidad de volumen de una muestra.</p>
+    <p class="resp"><b>Respuesta:</b> Densidad.</p>
+    <p class="consigna">2. Volumen de un cubo que tiene lados de 1 cm.</p>
+    <p class="resp"><b>Respuesta:</b> Centímetro cúbico.</p>
+    <p class="consigna">3. Relación entre la densidad de una sustancia y la densidad del agua a la misma temperatura.</p>
+    <p class="resp"><b>Respuesta:</b> Gravedad específica (también llamada densidad relativa).</p>
+    <p class="por-que">Las dos opciones nombran lo mismo; el glosario de Whitten la llama gravedad específica.</p>
+    <p class="consigna">4. Cantidad de materia en un objeto, generalmente medida en gramos o kilogramos.</p>
+    <p class="resp"><b>Respuesta:</b> Masa.</p>
+    <p class="consigna">5. Cantidad de espacio ocupado por una sustancia.</p>
+    <p class="resp"><b>Respuesta:</b> Volumen.</p>
+    <p class="consigna">6. Propiedad que es independiente de la cantidad de materia en una muestra.</p>
+    <p class="resp"><b>Respuesta:</b> Propiedad intensiva.</p>
+    <p class="por-que">Su valor es el mismo, haya poca o mucha materia.</p>
+  </article>
+</section>
+</main>
+<footer>Ciencias Naturales – Química · 1.er año · Ing. Agr. Silvina C. Prieto</footer>
+<script>
+(() => {
+  const b = document.getElementById("tema"), raiz = document.documentElement;
+  let t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const ap = () => { raiz.dataset.theme = t; b.textContent = t === "dark" ? "Tema claro" : "Tema oscuro"; };
+  ap(); b.addEventListener("click", () => { t = t === "dark" ? "light" : "dark"; ap(); });
+})();
+</script>
+</body>
+</html>

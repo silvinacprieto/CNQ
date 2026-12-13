@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TPN°5 – Ejercitación: longitud, perímetro y conversión de unidades · Modelo resuelto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../clases/01-materia-medicion-densidad/simuladores/estilo.css">
+<style>
+.informe { background: #fffdf7; color: #1d2320; border: 1px solid var(--line); border-radius: 12px; padding: 28px 32px; display: grid; gap: 14px; font-size: 18px; line-height: 1.6; }
+.informe h2 { font-family: var(--font-display); font-size: 26px; margin: 0; text-align: center; }
+.informe h3 { font-family: var(--font-display); font-size: 20px; margin: 10px 0 0; border-bottom: 2px solid #c9c2ad; padding-bottom: 4px; }
+.informe h4 { margin: 4px 0 0; font-size: 18px; }
+.informe p, .informe ul, .informe ol { margin: 0; }
+.informe .encabezado { border: 1px solid #c9c2ad; border-radius: 8px; padding: 10px 14px; display: grid; gap: 2px; font-size: 16px; }
+.informe .completar { color: #7a6f55; font-style: italic; }
+.informe table { border-collapse: collapse; width: 100%; font-size: 16px; }
+.informe th, .informe td { border: 1px solid #b9b19a; padding: 6px 10px; text-align: left; vertical-align: top; }
+.informe th { background: #f1ecdd; }
+.esquemas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.esquemas figure { margin: 0; background: #fff; border: 1px solid #d9d3c1; border-radius: 10px; padding: 8px; }
+.esquemas svg { width: 100%; height: auto; display: block; }
+.esquemas figcaption { font-size: 14px; text-align: center; color: #4a5558; }
+.nota-alumno { border-left: 4px solid var(--warn); background: color-mix(in srgb, var(--warn) 10%, var(--surface)); padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: 16px; }
+.lista-control label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; font-size: 17px; }
+.lista-control input { width: 22px; height: 22px; flex: none; accent-color: var(--accent); margin-top: 2px; }
+@media print {
+  nav.secciones, .no-imprimir, footer { display: none !important; }
+  body { background: #fff; }
+  .informe { border: none; padding: 0; }
+}
+.resp { margin: 0; padding: 6px 12px; border-left: 4px solid #2f7d5b; background: #eef6f1; border-radius: 0 8px 8px 0; }
+.resp b { color: #1f5e43; }
+.proc { margin: 0; padding: 6px 12px; border-left: 4px solid #c9c2ad; background: #f7f4ea; border-radius: 0 8px 8px 0; font-family: "IBM Plex Mono", monospace; font-size: 15px; line-height: 1.7; white-space: pre-line; }
+.por-que { font-size: 15px; color: #4a5558; margin: 2px 0 0 16px; }
+.consigna { font-weight: 600; margin-top: 6px !important; }
+.pasos4 { display: grid; gap: 6px; }
+.pasos4 > div { display: grid; grid-template-columns: 150px 1fr; gap: 10px; border: 1px solid #d9d3c1; border-radius: 8px; padding: 8px 12px; background: #fff; }
+.pasos4 > div > b { color: #1f5e43; }
+.esq { max-width: 340px; background: #fff; border: 1px solid #d9d3c1; border-radius: 8px; padding: 6px; }
+.esq svg { width: 100%; height: auto; display: block; }
+@media (max-width: 640px) { .pasos4 > div { grid-template-columns: 1fr; } }
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="kicker">CIENCIAS NATURALES – QUÍMICA · 1.ER AÑO · INTENSIFICACIÓN Y COLOQUIOS</div>
+  <h1>TP N° 5: Longitud, perímetro y conversión de unidades · Modelo resuelto</h1>
+  <p class="lead">Así tiene que quedar el TP N° 5 en tu carpeta para el coloquio: cada problema resuelto paso a paso.</p>
+</header>
+<nav class="secciones" aria-label="Partes">
+  <div class="fila">
+    <a href="../evaluacion-4/">← Evaluación N° 4</a>
+    <a href="../../teoria/propiedades-de-la-materia/">Teoría</a>
+    <a href="../../herramientas/resolver-problemas/">Herramientas</a>
+    <button type="button" id="tema">Tema oscuro</button>
+  </div>
+</nav>
+<main>
+<section class="bloque" id="como">
+  <div class="titulo"><span class="num">1</span><h2>Cómo presentarlo en la carpeta</h2></div>
+  <ul>
+    <li>Copia el número de cada consigna, la consigna y la respuesta, con el <strong>procedimiento completo</strong>.</li>
+    <li>En los problemas sigue los cuatro pasos de la guía: comprender, datos (uno por renglón: nombre = valor unidad), resolver y comprobar. <strong>Despeja renglón por renglón</strong> y <strong>reemplaza los datos al final</strong>, con sus unidades.</li>
+    <li>Escribe siempre el resultado con su unidad: <strong>las unidades se calculan, no se inventan</strong>.</li>
+  </ul>
+  <p class="no-imprimir"><button type="button" class="boton" onclick="print()">Imprimir el modelo</button></p>
+</section>
+<section class="bloque" id="tp">
+  <div class="titulo"><span class="num">2</span><h2>El TP resuelto</h2></div>
+  <article class="informe">
+    <h2>TPN°5 – Ejercitación: longitud, perímetro y conversión de unidades</h2>
+    <div class="encabezado">
+      <span><strong>Institución:</strong> Escuela Experimental PROA – Sede Marcos Juárez</span>
+      <span><strong>Asignatura:</strong> Ciencias Naturales Química</span>
+      <span><strong>Curso y fecha:</strong> <span class="completar">1.° año, división … · fecha</span></span>
+      <span><strong>Alumno/a:</strong> <span class="completar">apellido y nombre</span></span>
+    </div>
+<p class="nota-alumno no-imprimir">Los problemas se resuelven con la <a href="../../herramientas/resolver-problemas/#pasos">Guía para resolver problemas</a>: las preguntas ◆ las respondes pensando; en la carpeta escribes lo que piden las acciones ▶. Despeja renglón por renglón y reemplaza los datos al final, con sus unidades. Controla las unidades del resultado con el <a href="../../herramientas/resolver-problemas/#dimensional">análisis dimensional</a>.</p>
+    <h3>Problema 1: longitud de raíces de soja</h3>
+    <p class="consigna">a) Convertí las tres medidas a centímetros.</p>
+    <p class="consigna"> Raíz A = 45 mm; raíz B = 0,062 m; raíz C = 5,8 cm</p>
+    <p class="proc">A: 45 mm = 4,5 cm   (de mm a cm, 1 salto a la izquierda: ÷ 10)
+B: 0,062 m = 6,2 cm   (de m a cm, 2 saltos a la derecha: · 100)
+C: 5,8 cm (ya está en cm)</p>
+    <p class="resp"><b>Respuesta:</b> A = 4,5 cm; B = 6,2 cm; C = 5,8 cm</p>
+    <p class="consigna">b) ¿Cuál es la raíz más larga? ¿Y la más corta?</p>
+    <p class="resp"><b>Respuesta:</b> la más larga es la <strong>B (6,2 cm)</strong> y la más corta, la <strong>A (4,5 cm)</strong>.</p>
+    <p class="por-que">Para comparar, las tres medidas tienen que estar en la misma unidad.</p>
+    <p class="consigna">c) ¿Cuánto mide en metros la diferencia entre la raíz más larga y la más corta?</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco la diferencia (Δl) entre la raíz B y la raíz A, en metros.</span></div>
+      <div><b>2. Datos</b><span>l<sub>B</sub> = 6,2 cm<br>l<sub>A</sub> = 4,5 cm<br>Δl = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">Δl = l<sub>B</sub> − l<sub>A</sub>
+Δl = 6,2 cm − 4,5 cm
+Δl = 1,7 cm
+Δl = 0,017 m   (de cm a m, 2 saltos a la izquierda)</span></div>
+      <div><b>4. Compruebo y respondo</b><span><strong>Respuesta: 0,017 m.</strong></span></div>
+    </div>
+    <h3>Problema 2: placa de Petri</h3>
+    <p class="consigna">a) ¿Cuántos cm de parafilm® se necesitan para sellar una placa? (π = 3,14159)</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco el largo de cinta (L) para dar 2 vueltas al borde de la placa. Una vuelta es el perímetro de la circunferencia (C).</span></div>
+      <div><b>2. Datos</b><span>D = 9 cm<br>π = 3,14159<br>vueltas = 2<br>L = ?<br>Dato intermedio: r = D / 2 = 9 cm / 2 = 4,5 cm</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">C = 2 · π · r
+L = 2 · C
+L = 2 · 2 · π · r
+L = 2 · 2 · 3,14159 · 4,5 cm
+L = 56,54862 cm
+L ≈ 56,55 cm</span></div>
+      <div><b>4. Compruebo y respondo</b><span>Una vuelta mide unos 28,27 cm; dos vueltas, el doble. <strong>Respuesta: 56,55 cm.</strong></span></div>
+    </div>
+    <p class="consigna">b) Si tienes un rollo de parafilm® de 1,2 m, ¿cuántas placas puedes sellar completamente?</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco cuántas placas (n) puedo sellar con el rollo.</span></div>
+      <div><b>2. Datos</b><span>L<sub>rollo</sub> = 1,2 m = 120 cm<br>L<sub>placa</sub> = 56,55 cm<br>n = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">n = L<sub>rollo</sub> / L<sub>placa</sub>
+n = 120 cm / 56,55 cm
+n = 2,12</span></div>
+      <div><b>4. Compruebo y respondo</b><span>Las unidades se simplifican: el resultado es un número de placas. Solo cuentan las placas completas. <strong>Respuesta: 2 placas.</strong></span></div>
+    </div>
+    <p class="consigna">c) ¿Cuántos cm de parafilm® sobran?</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco la cinta que sobra (S) después de sellar 2 placas.</span></div>
+      <div><b>2. Datos</b><span>L<sub>rollo</sub> = 120 cm<br>L<sub>placa</sub> = 56,55 cm<br>n = 2<br>S = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">S = L<sub>rollo</sub> − n · L<sub>placa</sub>
+S = 120 cm − 2 · 56,55 cm
+S = 120 cm − 113,10 cm
+S = 6,90 cm</span></div>
+      <div><b>4. Compruebo y respondo</b><span>No alcanza para una tercera placa (harían falta 56,55 cm). <strong>Respuesta: sobran 6,90 cm.</strong></span></div>
+    </div>
+    <h3>Problema 3: invernáculo rectangular</h3>
+    <p class="consigna">a) Expresa ambas medidas en metros.</p>
+    <p class="proc">largo: 8,5 m (ya está en m)
+ancho: 350 cm = 3,5 m   (de cm a m, 2 saltos a la izquierda)</p>
+    <p class="resp"><b>Respuesta:</b> largo = 8,5 m; ancho = 3,5 m</p>
+    <p class="consigna">b) Calcula el perímetro del invernáculo en metros.</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco el perímetro (P) del rectángulo.</span></div>
+      <div><b>2. Datos</b><span>b = 8,5 m<br>h = 3,5 m<br>P = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">P = 2 · (b + h)
+P = 2 · (8,5 m + 3,5 m)
+P = 2 · 12 m
+P = 24 m</span></div>
+      <div><b>4. Compruebo y respondo</b><span><strong>Respuesta: 24 m.</strong></span></div>
+    </div>
+    <p class="consigna">c) Si la malla se vende en rollos de 500 cm, ¿cuántos rollos completos se necesitan? ¿Sobra malla? ¿Cuánta, en cm?</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco cuántos rollos (n) cubren el perímetro y cuánta malla sobra (S).</span></div>
+      <div><b>2. Datos</b><span>P = 24 m<br>L<sub>rollo</sub> = 500 cm = 5 m<br>n = ?<br>S = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">n = P / L<sub>rollo</sub>
+n = 24 m / 5 m
+n = 4,8 → hacen falta 5 rollos
+
+S = n · L<sub>rollo</sub> − P
+S = 5 · 5 m − 24 m
+S = 1 m
+S = 100 cm</span></div>
+      <div><b>4. Compruebo y respondo</b><span>Con 4 rollos (20 m) no alcanza, por eso se compran 5. <strong>Respuesta: 5 rollos; sobran 100 cm de malla.</strong></span></div>
+    </div>
+    <h3>Problema 5: lote de cultivo cuadrado</h3>
+    <p class="consigna">a) ¿Cuánto mide cada lado del lote en metros?</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco el lado (l) de un cuadrado del que conozco el perímetro.</span></div>
+      <div><b>2. Datos</b><span>P = 0,48 km = 480 m   (3 saltos a la derecha)<br>l = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">P = 4 · l
+P / 4 = l
+l = P / 4
+l = 480 m / 4
+l = 120 m</span></div>
+      <div><b>4. Compruebo y respondo</b><span>Compruebo: 4 · 120 m = 480 m. <strong>Respuesta: 120 m.</strong></span></div>
+    </div>
+    <p class="consigna">b) El sistema de riego se vende en rollos de 25 m. ¿Cuántos rollos se necesitan?</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco cuántos rollos (n) cubren el perímetro.</span></div>
+      <div><b>2. Datos</b><span>P = 480 m<br>L<sub>rollo</sub> = 25 m<br>n = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">n = P / L<sub>rollo</sub>
+n = 480 m / 25 m
+n = 19,2 → hacen falta 20 rollos</span></div>
+      <div><b>4. Compruebo y respondo</b><span>Con 19 rollos (475 m) no alcanza. <strong>Respuesta: 20 rollos.</strong></span></div>
+    </div>
+    <p class="consigna">c) Si cada rollo cuesta $4.800, ¿cuánto cuesta el sistema de riego?</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco el costo total (costo).</span></div>
+      <div><b>2. Datos</b><span>n = 20 rollos<br>precio = $4.800 por rollo<br>costo = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">costo = n · precio
+costo = 20 · $4.800
+costo = $96.000</span></div>
+      <div><b>4. Compruebo y respondo</b><span><strong>Respuesta: $96.000.</strong></span></div>
+    </div>
+    <h3>Problema 6: tanque de fermentación – o-ring</h3>
+    <p class="consigna">a) ¿Cuál es el diámetro del o-ring que se debe comprar, expresado en cm?</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco el diámetro (D) de una circunferencia de la que conozco el perímetro (C).</span></div>
+      <div><b>2. Datos</b><span>C = 125,66 cm<br>π = 3,14159<br>D = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">C = π · D
+C / π = D
+D = C / π
+D = 125,66 cm / 3,14159
+D = 39,9989 cm
+D ≈ 40 cm</span></div>
+      <div><b>4. Compruebo y respondo</b><span>Compruebo: 3,14159 · 40 cm = 125,66 cm. Como D = 2 · r, la ecuación C = 2 · π · r también se puede escribir C = π · D. <strong>Respuesta: 40 cm.</strong></span></div>
+    </div>
+    <p class="consigna">b) Expresa ese diámetro en mm.</p>
+    <p class="proc">40 cm = 400 mm   (de cm a mm, 1 salto a la derecha: · 10)</p>
+    <p class="resp"><b>Respuesta:</b> 400 mm</p>
+    <h3>Problema 7: burletes del laboratorio</h3>
+    <p class="consigna">a) Plantea una ecuación y calcula cuánto mide cada lado de la ventana en metros.</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco el lado corto (a) y el lado largo (b) de una ventana rectangular. El largo es el doble del corto: b = 2 · a.</span></div>
+      <div><b>2. Datos</b><span>P = 4,8 m<br>b = 2 · a<br>a = ?<br>b = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">P = 2 · (b + a)
+P = 2 · (2 · a + a)
+P = 2 · 3 · a
+P = 6 · a
+P / 6 = a
+a = P / 6
+a = 4,8 m / 6
+a = 0,8 m
+
+b = 2 · a
+b = 2 · 0,8 m
+b = 1,6 m</span></div>
+      <div><b>4. Compruebo y respondo</b><span>Compruebo: 2 · (1,6 m + 0,8 m) = 4,8 m. <strong>Respuesta: lado corto 0,8 m; lado largo 1,6 m.</strong></span></div>
+    </div>
+    <p class="consigna">b) Expresa ambas medidas en cm.</p>
+    <p class="proc">0,8 m = 80 cm; 1,6 m = 160 cm   (de m a cm, 2 saltos a la derecha)</p>
+    <p class="resp"><b>Respuesta:</b> 80 cm y 160 cm</p>
+    <p class="consigna">c) Los burletes se venden en rollos de 2,5 m. ¿Cuántos rollos se necesitan para una sola ventana? ¿Cuántos cm sobran?</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco cuántos rollos (n) cubren el perímetro de una ventana y cuánto burlete sobra (S).</span></div>
+      <div><b>2. Datos</b><span>P = 4,8 m<br>L<sub>rollo</sub> = 2,5 m<br>n = ?<br>S = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">n = P / L<sub>rollo</sub>
+n = 4,8 m / 2,5 m
+n = 1,92 → hacen falta 2 rollos
+
+S = n · L<sub>rollo</sub> − P
+S = 2 · 2,5 m − 4,8 m
+S = 0,2 m
+S = 20 cm</span></div>
+      <div><b>4. Compruebo y respondo</b><span><strong>Respuesta: 2 rollos; sobran 20 cm.</strong></span></div>
+    </div>
+    <p class="consigna">d) Si el laboratorio tiene 6 ventanas iguales, ¿cuántos rollos hay que comprar en total?</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco el total de rollos (n<sub>total</sub>) para 6 ventanas.</span></div>
+      <div><b>2. Datos</b><span>ventanas = 6<br>n = 2 rollos por ventana<br>n<sub>total</sub> = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">n<sub>total</sub> = 6 · n
+n<sub>total</sub> = 6 · 2 rollos
+n<sub>total</sub> = 12 rollos</span></div>
+      <div><b>4. Compruebo y respondo</b><span>Otra forma: el burlete total es 6 · 4,8 m = 28,8 m, y 28,8 m / 2,5 m = 11,52, así que también hacen falta 12 rollos. <strong>Respuesta: 12 rollos.</strong></span></div>
+    </div>
+    <h3>Problema 8: compra de cable eléctrico por internet</h3>
+    <p class="consigna">a) Expresa la longitud de cada rollo en metros.</p>
+    <p class="proc">fino: 1000 dm = 100 m   (de dm a m, 1 salto a la izquierda)
+grueso: 0,05 hm = 5 m   (de hm a m, 2 saltos a la derecha)</p>
+    <p class="resp"><b>Respuesta:</b> cable fino: 100 m; cable grueso: 5 m</p>
+    <p class="consigna">b) ¿Cuánto pesa cada rollo en gramos? Expresa el resultado en kg.</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco la masa (m) de cada rollo: la masa de 1 metro por la cantidad de metros.</span></div>
+      <div><b>2. Datos</b><span>fino: L = 100 m<br>fino: 1,8 dag por metro = 18 g por metro<br>grueso: L = 5 m<br>grueso: 450 dg por metro = 45 g por metro<br>m<sub>fino</sub> = ?<br>m<sub>grueso</sub> = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">m<sub>fino</sub> = 100 · 18 g
+m<sub>fino</sub> = 1800 g
+m<sub>fino</sub> = 1,8 kg
+
+m<sub>grueso</sub> = 5 · 45 g
+m<sub>grueso</sub> = 225 g
+m<sub>grueso</sub> = 0,225 kg</span></div>
+      <div><b>4. Compruebo y respondo</b><span>En rigor, la balanza mide la <strong>masa</strong> del rollo; en la vida diaria decimos "cuánto pesa". <strong>Respuesta: rollo fino 1800 g = 1,8 kg; rollo grueso 225 g = 0,225 kg.</strong></span></div>
+    </div>
+    <p class="consigna">c) Si la familia compra 2 rollos de cable fino y 1 rollo de cable grueso, ¿cuánto pesaría el paquete total en kg?</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco la masa total del paquete (m<sub>total</sub>).</span></div>
+      <div><b>2. Datos</b><span>m<sub>fino</sub> = 1,8 kg<br>m<sub>grueso</sub> = 0,225 kg<br>m<sub>total</sub> = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">m<sub>total</sub> = 2 · m<sub>fino</sub> + m<sub>grueso</sub>
+m<sub>total</sub> = 2 · 1,8 kg + 0,225 kg
+m<sub>total</sub> = 3,6 kg + 0,225 kg
+m<sub>total</sub> = 3,825 kg</span></div>
+      <div><b>4. Compruebo y respondo</b><span><strong>Respuesta: 3,825 kg.</strong></span></div>
+    </div>
+    <p class="consigna">d) ¿Supera el límite de envío del servicio de entrega? ¿Cuántos dag sobran o faltan?</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Comparo la masa del paquete con el límite y busco la diferencia (Δm) en dag.</span></div>
+      <div><b>2. Datos</b><span>límite = 5 kg<br>m<sub>total</sub> = 3,825 kg<br>Δm = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">Δm = límite − m<sub>total</sub>
+Δm = 5 kg − 3,825 kg
+Δm = 1,175 kg
+Δm = 117,5 dag   (de kg a dag, 2 saltos a la derecha)</span></div>
+      <div><b>4. Compruebo y respondo</b><span><strong>Respuesta: no supera el límite; sobran 117,5 dag.</strong></span></div>
+    </div>
+    <h3>Problema 9: ensayo a campo con plantas de genética mejorada</h3>
+    <p class="consigna">a) Expresa las dimensiones del lote en metros.</p>
+    <p class="proc">largo: 0,12 hm = 12 m   (de hm a m, 2 saltos a la derecha)
+ancho: 800 cm = 8 m   (de cm a m, 2 saltos a la izquierda)</p>
+    <p class="resp"><b>Respuesta:</b> largo = 12 m; ancho = 8 m</p>
+    <p class="consigna">b) ¿Cuántas líneas de siembra entran en el ancho del lote?</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco la cantidad de líneas (n<sub>líneas</sub>): cuántas separaciones entran en el ancho.</span></div>
+      <div><b>2. Datos</b><span>ancho = 8 m<br>separación entre líneas = 500 mm = 0,5 m<br>n<sub>líneas</sub> = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">n<sub>líneas</sub> = ancho / separación
+n<sub>líneas</sub> = 8 m / 0,5 m
+n<sub>líneas</sub> = 16</span></div>
+      <div><b>4. Compruebo y respondo</b><span>Las unidades se simplifican: es una cantidad de líneas. <strong>Respuesta: 16 líneas.</strong></span></div>
+    </div>
+    <p class="consigna">c) ¿Cuántos golpes entran en cada línea?</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco la cantidad de golpes por línea (n<sub>golpes</sub>).</span></div>
+      <div><b>2. Datos</b><span>largo = 12 m<br>distancia entre golpes = 250 mm = 0,25 m<br>n<sub>golpes</sub> = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">n<sub>golpes</sub> = largo / distancia
+n<sub>golpes</sub> = 12 m / 0,25 m
+n<sub>golpes</sub> = 48</span></div>
+      <div><b>4. Compruebo y respondo</b><span><strong>Respuesta: 48 golpes por línea.</strong></span></div>
+    </div>
+    <p class="consigna">d) ¿Cuántos gramos de semilla se necesitan para sembrar una parcela completa?</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco las semillas de una parcela (N) y su masa (m<sub>parcela</sub>).</span></div>
+      <div><b>2. Datos</b><span>n<sub>líneas</sub> = 16<br>n<sub>golpes</sub> = 48<br>2 semillas por golpe<br>1000 semillas = 3,2 hg = 320 g → 1 semilla = 0,32 g<br>m<sub>parcela</sub> = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">N = n<sub>líneas</sub> · n<sub>golpes</sub> · 2
+N = 16 · 48 · 2
+N = 1536 semillas
+
+m<sub>parcela</sub> = N · 0,32 g
+m<sub>parcela</sub> = 1536 · 0,32 g
+m<sub>parcela</sub> = 491,52 g</span></div>
+      <div><b>4. Compruebo y respondo</b><span><strong>Respuesta: 1536 semillas, que tienen una masa de 491,52 g.</strong></span></div>
+    </div>
+    <p class="consigna">e) Expresa el peso de 1000 semillas en gramos. Luego calcula cuántas semillas hay disponibles en total.</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco la masa de 1000 semillas en gramos y la cantidad de semillas disponibles (N<sub>disp</sub>).</span></div>
+      <div><b>2. Datos</b><span>1000 semillas = 3,2 hg<br>m<sub>disp</sub> = 15 hg<br>N<sub>disp</sub> = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">3,2 hg = 320 g   (de hg a g, 2 saltos a la derecha)
+m<sub>disp</sub> = 15 hg = 1500 g
+
+N<sub>disp</sub> = m<sub>disp</sub> / masa de 1 semilla
+N<sub>disp</sub> = 1500 g / 0,32 g
+N<sub>disp</sub> = 4687,5 → 4687 semillas enteras</span></div>
+      <div><b>4. Compruebo y respondo</b><span><strong>Respuesta: 1000 semillas = 320 g; hay unas 4687 semillas disponibles.</strong></span></div>
+    </div>
+    <p class="consigna">f) ¿Cuántas semillas se necesitan para las 3 repeticiones completas?</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco las semillas para 3 parcelas (N<sub>3</sub>).</span></div>
+      <div><b>2. Datos</b><span>N = 1536 semillas por parcela<br>N<sub>3</sub> = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">N<sub>3</sub> = 3 · N
+N<sub>3</sub> = 3 · 1536
+N<sub>3</sub> = 4608 semillas</span></div>
+      <div><b>4. Compruebo y respondo</b><span><strong>Respuesta: 4608 semillas.</strong></span></div>
+    </div>
+    <p class="consigna">g) ¿Alcanzan las semillas para las 3 repeticiones? ¿Cuántas sobran? Expresa esa cantidad en gramos y luego en dag.</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Comparo las semillas disponibles con las necesarias y busco las que sobran (S).</span></div>
+      <div><b>2. Datos</b><span>N<sub>disp</sub> = 4687 semillas<br>N<sub>3</sub> = 4608 semillas<br>1 semilla = 0,32 g<br>S = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">S = N<sub>disp</sub> − N<sub>3</sub>
+S = 4687 − 4608
+S = 79 semillas
+
+m<sub>S</sub> = 79 · 0,32 g
+m<sub>S</sub> = 25,28 g
+m<sub>S</sub> = 2,528 dag   (de g a dag, 1 salto a la izquierda)</span></div>
+      <div><b>4. Compruebo y respondo</b><span><strong>Respuesta: sí alcanzan; sobran 79 semillas, que son 25,28 g = 2,528 dag.</strong></span></div>
+    </div>
+  </article>
+</section>
+</main>
+<footer>Ciencias Naturales – Química · 1.er año · Ing. Agr. Silvina C. Prieto</footer>
+<script>
+(() => {
+  const b = document.getElementById("tema"), raiz = document.documentElement;
+  let t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const ap = () => { raiz.dataset.theme = t; b.textContent = t === "dark" ? "Tema claro" : "Tema oscuro"; };
+  ap(); b.addEventListener("click", () => { t = t === "dark" ? "light" : "dark"; ap(); });
+})();
+</script>
+</body>
+</html>

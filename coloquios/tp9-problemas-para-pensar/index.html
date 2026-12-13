@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TPN°9 – Problemas para pensar sobre densidad, masa y volumen · Modelo resuelto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../clases/01-materia-medicion-densidad/simuladores/estilo.css">
+<style>
+.informe { background: #fffdf7; color: #1d2320; border: 1px solid var(--line); border-radius: 12px; padding: 28px 32px; display: grid; gap: 14px; font-size: 18px; line-height: 1.6; }
+.informe h2 { font-family: var(--font-display); font-size: 26px; margin: 0; text-align: center; }
+.informe h3 { font-family: var(--font-display); font-size: 20px; margin: 10px 0 0; border-bottom: 2px solid #c9c2ad; padding-bottom: 4px; }
+.informe h4 { margin: 4px 0 0; font-size: 18px; }
+.informe p, .informe ul, .informe ol { margin: 0; }
+.informe .encabezado { border: 1px solid #c9c2ad; border-radius: 8px; padding: 10px 14px; display: grid; gap: 2px; font-size: 16px; }
+.informe .completar { color: #7a6f55; font-style: italic; }
+.informe table { border-collapse: collapse; width: 100%; font-size: 16px; }
+.informe th, .informe td { border: 1px solid #b9b19a; padding: 6px 10px; text-align: left; vertical-align: top; }
+.informe th { background: #f1ecdd; }
+.esquemas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.esquemas figure { margin: 0; background: #fff; border: 1px solid #d9d3c1; border-radius: 10px; padding: 8px; }
+.esquemas svg { width: 100%; height: auto; display: block; }
+.esquemas figcaption { font-size: 14px; text-align: center; color: #4a5558; }
+.nota-alumno { border-left: 4px solid var(--warn); background: color-mix(in srgb, var(--warn) 10%, var(--surface)); padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: 16px; }
+.lista-control label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; font-size: 17px; }
+.lista-control input { width: 22px; height: 22px; flex: none; accent-color: var(--accent); margin-top: 2px; }
+@media print {
+  nav.secciones, .no-imprimir, footer { display: none !important; }
+  body { background: #fff; }
+  .informe { border: none; padding: 0; }
+}
+.resp { margin: 0; padding: 6px 12px; border-left: 4px solid #2f7d5b; background: #eef6f1; border-radius: 0 8px 8px 0; }
+.resp b { color: #1f5e43; }
+.proc { margin: 0; padding: 6px 12px; border-left: 4px solid #c9c2ad; background: #f7f4ea; border-radius: 0 8px 8px 0; font-family: "IBM Plex Mono", monospace; font-size: 15px; line-height: 1.7; white-space: pre-line; }
+.por-que { font-size: 15px; color: #4a5558; margin: 2px 0 0 16px; }
+.consigna { font-weight: 600; margin-top: 6px !important; }
+.pasos4 { display: grid; gap: 6px; }
+.pasos4 > div { display: grid; grid-template-columns: 150px 1fr; gap: 10px; border: 1px solid #d9d3c1; border-radius: 8px; padding: 8px 12px; background: #fff; }
+.pasos4 > div > b { color: #1f5e43; }
+.esq { max-width: 340px; background: #fff; border: 1px solid #d9d3c1; border-radius: 8px; padding: 6px; }
+.esq svg { width: 100%; height: auto; display: block; }
+@media (max-width: 640px) { .pasos4 > div { grid-template-columns: 1fr; } }
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="kicker">CIENCIAS NATURALES – QUÍMICA · 1.ER AÑO · INTENSIFICACIÓN Y COLOQUIOS</div>
+  <h1>TP N° 9: Problemas para pensar · Modelo resuelto</h1>
+  <p class="lead">Así tiene que quedar el TP N° 9 en tu carpeta para el coloquio: cuatro problemas en los que hay que pensar qué calcular primero.</p>
+</header>
+<nav class="secciones" aria-label="Partes">
+  <div class="fila">
+    <a href="../evaluacion-4/">← Evaluación N° 4</a>
+    <a href="../../teoria/propiedades-de-la-materia/">Teoría</a>
+    <a href="../../herramientas/resolver-problemas/">Herramientas</a>
+    <button type="button" id="tema">Tema oscuro</button>
+  </div>
+</nav>
+<main>
+<section class="bloque" id="como">
+  <div class="titulo"><span class="num">1</span><h2>Cómo presentarlo en la carpeta</h2></div>
+  <ul>
+    <li>Copia el número de cada consigna, la consigna y la respuesta, con el <strong>procedimiento completo</strong>.</li>
+    <li>En los problemas sigue los cuatro pasos de la guía: comprender, datos (uno por renglón: nombre = valor unidad), resolver y comprobar. <strong>Despeja renglón por renglón</strong> y <strong>reemplaza los datos al final</strong>, con sus unidades.</li>
+    <li>Escribe siempre el resultado con su unidad: <strong>las unidades se calculan, no se inventan</strong>.</li>
+  </ul>
+  <p class="no-imprimir"><button type="button" class="boton" onclick="print()">Imprimir el modelo</button></p>
+</section>
+<section class="bloque" id="tp">
+  <div class="titulo"><span class="num">2</span><h2>El TP resuelto</h2></div>
+  <article class="informe">
+    <h2>TPN°9 – Problemas para pensar sobre densidad, masa y volumen</h2>
+    <div class="encabezado">
+      <span><strong>Institución:</strong> Escuela Experimental PROA – Sede Marcos Juárez</span>
+      <span><strong>Asignatura:</strong> Ciencias Naturales Química</span>
+      <span><strong>Curso y fecha:</strong> <span class="completar">1.° año, división … · fecha</span></span>
+      <span><strong>Alumno/a:</strong> <span class="completar">apellido y nombre</span></span>
+    </div>
+<p class="nota-alumno no-imprimir">Los problemas se resuelven con la <a href="../../herramientas/resolver-problemas/#pasos">Guía para resolver problemas</a>: las preguntas ◆ las respondes pensando; en la carpeta escribes lo que piden las acciones ▶. Despeja renglón por renglón y reemplaza los datos al final, con sus unidades. Controla las unidades del resultado con el <a href="../../herramientas/resolver-problemas/#dimensional">análisis dimensional</a>.</p>
+    <p class="consigna">1- Tableta antiácida: una tableta de 1328 mg reaccionó con 40,00 mL de ácido clorhídrico (1,140 g/mL); se liberó dióxido de carbono y la solución resultante pesó 46,699 g. Calcula los litros de dióxido de carbono liberado (densidad: 1,81 g/L).</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco el volumen (V) de dióxido de carbono. Su masa es la que "falta" al final: lo que había antes menos lo que quedó.</span></div>
+      <div><b>2. Datos</b><span>m<sub>tableta</sub> = 1328 mg = 1,328 g<br>V<sub>ácido</sub> = 40,00 mL<br>d<sub>ácido</sub> = 1,140 g/mL<br>m<sub>final</sub> = 46,699 g<br>d<sub>CO₂</sub> = 1,81 g/L<br>V = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">m<sub>ácido</sub> = d<sub>ácido</sub> · V<sub>ácido</sub>
+m<sub>ácido</sub> = 1,140 g/mL · 40,00 mL
+m<sub>ácido</sub> = 45,6 g
+
+m<sub>inicial</sub> = 45,6 g + 1,328 g = 46,928 g
+m<sub>CO₂</sub> = m<sub>inicial</sub> − m<sub>final</sub>
+m<sub>CO₂</sub> = 46,928 g − 46,699 g
+m<sub>CO₂</sub> = 0,229 g
+
+V = m<sub>CO₂</sub> / d<sub>CO₂</sub>
+V = 0,229 g / 1,81 g/L
+V = 0,127 L</span></div>
+      <div><b>4. Compruebo y respondo</b><span>La masa no desaparece: la que falta se fue como gas. <strong>Respuesta: unos 0,127 L de dióxido de carbono.</strong></span></div>
+    </div>
+    <p class="consigna">2- Botella con agua en el freezer: una botella de 250 mL tiene 242 mL de agua a 20 °C (0,998 g/cm³) y se lleva al freezer a −5 °C (hielo: 0,916 g/cm³). ¿Qué volumen ocupará? ¿Se romperá la botella?</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco el volumen (V<sub>hielo</sub>) que ocupa la misma masa de agua cuando se congela. La masa no cambia al congelarse.</span></div>
+      <div><b>2. Datos</b><span>V<sub>agua</sub> = 242 mL = 242 cm³<br>d<sub>agua</sub> = 0,998 g/cm³<br>d<sub>hielo</sub> = 0,916 g/cm³<br>V<sub>botella</sub> = 250 mL<br>V<sub>hielo</sub> = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">m = d<sub>agua</sub> · V<sub>agua</sub>
+m = 0,998 g/cm³ · 242 cm³
+m = 241,516 g
+
+V<sub>hielo</sub> = m / d<sub>hielo</sub>
+V<sub>hielo</sub> = 241,516 g / 0,916 g/cm³
+V<sub>hielo</sub> = 263,66 cm³</span></div>
+      <div><b>4. Compruebo y respondo</b><span>263,66 mL es más que los 250 mL de la botella. Es la excepción del agua: el hielo es menos denso que el agua líquida, así que la misma masa ocupa más lugar. <strong>Respuesta: unos 263,7 mL; la botella se rompe.</strong></span></div>
+    </div>
+    <p class="consigna">3- Densidad de una pelota de metal: una probeta se llena con aceite mineral hasta 40,00 mL; su masa pasa de 124,966 g a 159,446 g. Después, una pelota de 18,713 g se coloca en la probeta y se completa con aceite hasta 40,00 mL; la masa de la pelota y el aceite es 50,952 g. Calcula la densidad de la pelota con dos decimales.</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco la densidad (d) de la pelota. Su masa es dato; su volumen es el lugar que le "quita" al aceite en los 40,00 mL. Para eso necesito la densidad del aceite.</span></div>
+      <div><b>2. Datos</b><span>m<sub>probeta</sub> = 124,966 g<br>m<sub>probeta + aceite</sub> = 159,446 g<br>V<sub>total</sub> = 40,00 mL<br>m<sub>pelota</sub> = 18,713 g<br>m<sub>pelota + aceite</sub> = 50,952 g</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">m<sub>aceite</sub> = 159,446 g − 124,966 g = 34,48 g
+d<sub>aceite</sub> = 34,48 g / 40,00 mL = 0,862 g/mL
+
+m<sub>aceite 2</sub> = 50,952 g − 18,713 g = 32,239 g
+V<sub>aceite 2</sub> = 32,239 g / 0,862 g/mL = 37,400 mL
+
+V<sub>pelota</sub> = 40,00 mL − 37,400 mL = 2,600 mL
+
+d = m<sub>pelota</sub> / V<sub>pelota</sub>
+d = 18,713 g / 2,600 mL
+d = 7,20 g/mL</span></div>
+      <div><b>4. Compruebo y respondo</b><span><strong>Respuesta: 7,20 g/mL (= 7,20 g/cm³).</strong></span></div>
+    </div>
+    <p class="consigna">4- Espesor de una lámina de aluminio: la lámina tiene un área total de 0,0929 cm² y una masa de 3,636 g. ¿Cuál es su espesor en mm? (densidad del Al = 2,699 g/cm³)</p>
+    <div class="pasos4">
+      <div><b>1. Busco</b><span>Busco el espesor (e) de la lámina. La lámina es un prisma muy delgado: V = A · e. Primero calculo su volumen con la densidad.</span></div>
+      <div><b>2. Datos</b><span>A = 0,0929 cm²<br>m = 3,636 g<br>d = 2,699 g/cm³<br>e = ?</span></div>
+      <div><b>3. Resuelvo</b><span class="proc" style="border:none;background:none;padding:0">V = m / d
+V = 3,636 g / 2,699 g/cm³
+V = 1,347 cm³
+
+V = A · e
+V / A = e
+e = V / A
+e = 1,347 cm³ / 0,0929 cm²
+e = 14,5 cm
+e = 145 mm</span></div>
+      <div><b>4. Compruebo y respondo</b><span>Unidades: cm³ ÷ cm² = cm. Pero ¿es razonable un "espesor" de 14,5 cm para una lámina de 0,0929 cm² de área? No: sería una barra, no una lámina. Este es un buen ejemplo del paso 4 de la guía: siempre hay que preguntarse si el resultado tiene sentido. <strong>Respuesta con los datos dados: 145 mm.</strong></span></div>
+    </div>
+  </article>
+</section>
+</main>
+<footer>Ciencias Naturales – Química · 1.er año · Ing. Agr. Silvina C. Prieto</footer>
+<script>
+(() => {
+  const b = document.getElementById("tema"), raiz = document.documentElement;
+  let t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const ap = () => { raiz.dataset.theme = t; b.textContent = t === "dark" ? "Tema claro" : "Tema oscuro"; };
+  ap(); b.addEventListener("click", () => { t = t === "dark" ? "light" : "dark"; ap(); });
+})();
+</script>
+</body>
+</html>
