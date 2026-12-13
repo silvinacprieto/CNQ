@@ -165,19 +165,32 @@
 </svg></div>
   <ul>
     <li><strong>Extensiva (general)</strong> si <strong>su valor</strong> (la medida) cambia cuando cambia la cantidad de materia: más material, más masa y más volumen. Ejemplos: masa, volumen, longitud. No sirve para diferenciar una sustancia de otra. <strong>Intensiva (específica)</strong> si <strong>su valor</strong> es el mismo, haya poca o mucha materia: un cubito de hielo y un bloque de hielo se funden los dos a 0 °C. Ejemplos: densidad, temperatura de fusión, color, brillo. Permite diferenciar sustancias.</li>
-    <li><strong>Cuantitativa</strong> si se mide con un número y una unidad (es una magnitud): masa, volumen, densidad. <strong>Cualitativa</strong> si se describe con palabras o con los sentidos: sabor, olor, suavidad, brillo.</li>
+    <li><strong>Cuantitativa</strong> si se mide con un número y una unidad (es una magnitud): masa, volumen, densidad. <strong>Cualitativa</strong> si la describimos con palabras o con los sentidos: sabor, olor, suavidad, brillo, dureza al rayado.</li>
     <li><strong>Física</strong> si se observa sin que cambie la sustancia; <strong>química</strong> si aparece cuando la sustancia reacciona y se forman sustancias nuevas, como la combustibilidad o la oxidación. Todas las propiedades químicas son intensivas.</li>
   </ul>
   <div class="tabla-wrap"><table>
     <thead><tr><th></th><th>Cuantitativa</th><th>Cualitativa</th></tr></thead>
     <tbody>
       <tr><th>Extensiva</th><td>masa, volumen, longitud de un alambre</td><td>no hay: para saber «cuánto» hay que medir</td></tr>
-      <tr><th>Intensiva</th><td>densidad, temperatura de fusión, temperatura de ebullición, solubilidad</td><td>color, olor, brillo, estado a temperatura ambiente, combustibilidad</td></tr>
+      <tr><th>Intensiva</th><td>densidad, temperatura de fusión, temperatura de ebullición, solubilidad</td><td>color, olor, brillo, dureza (al rayado), estado a temperatura ambiente, combustibilidad</td></tr>
     </tbody>
   </table></div>
+  <div class="idea">
+    <strong>¿Y no se pueden medir?</strong>
+    <p>Una propiedad es <strong>cualitativa</strong> cuando la describimos con palabras o con los sentidos. Pero la ciencia fue inventando escalas e instrumentos para medir muchas de ellas, y así una propiedad que se describía con palabras puede pasar a ser <strong>cuantitativa</strong>:</p>
+    <ul>
+      <li><strong>Dureza:</strong> la escala de Mohs ordena diez minerales, del talco (1) al diamante (10), según cuál raya a cuál; solo ordena, no mide cuánto. Los ensayos Brinell, Rockwell y Vickers sí la miden con número y unidad. Para saber más: <a href="https://riunet.upv.es/bitstream/10251/105177/1/Moreno%3bIba%c3%b1ez%20-%20La%20Escala%20de%20Mohs%20Dureza%20de%20los%20Minerales.pdf" target="_blank" rel="noopener">La escala de Mohs (Universitat Politècnica de València)</a>; <a href="https://www.uaeh.edu.mx/divulgacion-ciencia/dureza-material/index.html" target="_blank" rel="noopener">¿Cómo se mide la dureza de un material? (UAEH)</a>.</li>
+      <li><strong>Color:</strong> el color del suelo se determina comparándolo con las tablas Munsell, que lo describen con tres parámetros (matiz, luminosidad y croma); también hay colorímetros. Para saber más: <a href="https://riunet.upv.es/bitstream/handle/10251/8008/Color%20del%20suelo.pdf?sequence=1" target="_blank" rel="noopener">El color del suelo (Universitat Politècnica de València)</a>.</li>
+      <li><strong>Brillo:</strong> el brillo de una superficie (una pintura, un plástico) se mide con un brillómetro, en unidades de brillo (GU). Para saber más: <a href="https://www.interempresas.net/Pintura/240738-Por-que-es-importante-la-medicion-del-brillo.html" target="_blank" rel="noopener">¿Por qué es importante la medición del brillo? (Interempresas)</a>.</li>
+      <li><strong>Olor:</strong> la olfatometría mide la concentración de olor en unidades de olor por metro cúbico, con un grupo de personas entrenadas que huelen la muestra cada vez más diluida. Se usa para controlar los olores de plantas de tratamiento, criaderos y compostaje. Para saber más: <a href="https://www.interempresas.net/Agua/301831-Normativa-analisis-y-soluciones-a-los-malos-olores.html" target="_blank" rel="noopener">Normativa, análisis y soluciones a los malos olores (Interempresas)</a>.</li>
+      <li><strong>Sabor picante:</strong> la escala Scoville mide el picor de los ajíes; hoy se calcula midiendo la capsaicina en el laboratorio. Para saber más: <a href="https://www.xataka.com/medicina-y-salud/wilbur-scoville-la-persona-mas-picante-del-mundo" target="_blank" rel="noopener">Wilbur Scoville, la persona más «picante» del mundo (Xataka)</a>.</li>
+    </ul>
+    <p>En clase, cuando las observamos con los sentidos, las seguimos clasificando como cualitativas.</p>
+  </div>
+
 
   <h3>Clasifica estas propiedades</h3>
-  <p class="pregunta">Cada propiedad se clasifica de tres maneras: si su valor cambia o no con la cantidad de materia (extensiva o intensiva), si se puede medir con un número y una unidad (cuantitativa) o no (cualitativa), y si se manifiesta sin cambiar la sustancia (física) o cuando reacciona (química).</p>
+  <p class="pregunta">Cada propiedad se clasifica de tres maneras: si su valor cambia o no con la cantidad de materia (extensiva o intensiva), si la medimos con un número y una unidad (cuantitativa) o la describimos con palabras o con los sentidos (cualitativa), y si se manifiesta sin cambiar la sustancia (física) o cuando reacciona (química).</p>
   <div class="tarjetas" id="tarjetasProp"></div>
   <div class="fila-botones">
     <button type="button" class="boton" id="corregirProp">Comprobar</button>
@@ -405,11 +418,12 @@ const ITEMS_PROP = [
   { n: "Temperatura de fusión", r: ["int", "cuant", "fis"], p: "El hielo se funde a 0 °C, sea un cubito o un bloque." },
   { n: "Temperatura de ebullición", r: ["int", "cuant", "fis"], p: "El agua pura hierve a unos 100 °C, sea una taza o una olla." },
   { n: "Solubilidad en agua", r: ["int", "cuant", "fis"], p: "Se mide en gramos de sustancia por 100 g de agua: a 25 °C se disuelven 36,5 g de sal de mesa, sea cual sea la cantidad de agua." },
-  { n: "Color", r: ["int", "cual", "fis"], p: "Una gota y un litro de aceite tienen el mismo color. Se describe, no se mide con una unidad." },
-  { n: "Olor", r: ["int", "cual", "fis"], p: "Es una característica de la sustancia, no de la cantidad." },
-  { n: "Brillo", r: ["int", "cual", "fis"], p: "Un trozo chico o grande de aluminio brilla igual." },
-  { n: "Suavidad", r: ["int", "cual", "fis"], p: "Se describe al tacto; no tiene unidad de medida." },
-  { n: "Sabor", r: ["int", "cual", "fis"], p: "Es cualitativa. En el laboratorio nunca se prueba una sustancia." },
+  { n: "Color", r: ["int", "cual", "fis"], p: "Una gota y un litro de aceite tienen el mismo color. En el aula lo describimos con palabras; con tablas de color (Munsell) o con un colorímetro también se puede medir." },
+  { n: "Olor", r: ["int", "cual", "fis"], p: "Es una característica de la sustancia, no de la cantidad. En el aula lo describimos con el olfato; en laboratorios especiales se mide en unidades de olor (olfatometría)." },
+  { n: "Brillo", r: ["int", "cual", "fis"], p: "Un trozo chico o grande de aluminio brilla igual. Lo describimos con la vista; el brillo de una superficie también se mide con un brillómetro, en unidades de brillo (GU)." },
+  { n: "Dureza", r: ["int", "cual", "fis"], p: "Un clavo chico y una viga de acero son igual de duros. En el aula la comparamos rayando: el material más duro raya al más blando (escala de Mohs, que ordena pero no mide cuánto). Con un durómetro (ensayos Vickers o Brinell) se mide con número y unidad y pasa a ser cuantitativa." },
+  { n: "Suavidad", r: ["int", "cual", "fis"], p: "En el aula la describimos al tacto. Es lo contrario de la dureza: en gomas y plásticos se mide con un durómetro (escala Shore)." },
+  { n: "Sabor", r: ["int", "cual", "fis"], p: "La describimos con el gusto, pero en el laboratorio nunca se prueba una sustancia. El picante de los ajíes se mide en unidades Scoville." },
   { n: "Estado a temperatura ambiente", r: ["int", "cual", "fis"], p: "El mercurio es líquido a temperatura ambiente, sea una gota o un frasco. Se describe con palabras: sólido, líquido o gas." },
   { n: "Combustibilidad (arde en presencia de oxígeno)", r: ["int", "cual", "quim"], p: "La madera arde, sea una astilla o un tronco. Al arder se forman sustancias nuevas: es una propiedad química." },
   { n: "Oxidación del hierro", r: ["int", "cual", "quim"], p: "El hierro se combina con el oxígeno del aire húmedo y forma óxido de hierro. Es una propiedad química del hierro, no de su cantidad." },
@@ -417,7 +431,7 @@ const ITEMS_PROP = [
 ];
 const PREG_PROP = [
   { titulo: "¿Su valor cambia con la cantidad de materia?", opciones: [{ texto: "Sí: extensiva", valor: "ext" }, { texto: "No: intensiva", valor: "int" }] },
-  { titulo: "¿Se mide con número y unidad?", opciones: [{ texto: "Sí: cuantitativa", valor: "cuant" }, { texto: "No: cualitativa", valor: "cual" }] },
+  { titulo: "¿La medimos con número y unidad o la describimos con palabras?", opciones: [{ texto: "Número y unidad: cuantitativa", valor: "cuant" }, { texto: "Palabras: cualitativa", valor: "cual" }] },
   { titulo: "¿La sustancia cambia al manifestarla?", opciones: [{ texto: "No: física", valor: "fis" }, { texto: "Sí: química", valor: "quim" }] }
 ];
 armarTarjetas($("#tarjetasProp"), ITEMS_PROP, PREG_PROP);
