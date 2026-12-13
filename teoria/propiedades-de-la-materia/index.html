@@ -300,6 +300,31 @@
   <p>Se expresa en g/cm³ (o g/mL) y en el SI en kg/m³. Es una <strong>propiedad intensiva</strong>: su valor es el mismo, haya poca o mucha cantidad de material. Si cortas un bloque de cobre por la mitad, la masa y el volumen se reducen a la mitad, pero la densidad sigue siendo la misma. Por eso la densidad sirve para <strong>identificar materiales</strong>, como hizo Arquímedes con la corona.</p>
   <p>Como la densidad se obtiene dividiendo la masa por el volumen, si a algo se le puede calcular la densidad, tiene masa y ocupa un lugar: es materia.</p>
   <p>Despejando la misma ecuación se calcula la masa (m = d · V) o el volumen (V = m / d): el despeje está en <a href="../../herramientas/resolver-problemas/#despeje">herramientas</a>.</p>
+  <h3>¿Cómo cambia la densidad?</h3>
+  <p>La densidad depende de dos cosas: de la masa y del volumen. Probemos cambiando una sola por vez.</p>
+  <div class="grid2 igual">
+    <div class="controles">
+      <strong>1. La masa queda igual (20 g) y cambia el volumen</strong>
+      <div class="control">
+        <label for="simV">Volumen <output id="simVOut"></output></label>
+        <input type="range" id="simV" min="2" max="20" step="1" value="2">
+      </div>
+      <div class="dibujo" aria-hidden="true"><svg class="sans" id="svgSimV" viewBox="0 0 300 220"></svg></div>
+      <div class="formula" id="formSimV"></div>
+      <p class="idea">Con la misma masa, <strong>cuanto más volumen, menos densidad</strong>: si el volumen se duplica, la densidad se reduce a la mitad. Decimos que la densidad es <strong>inversamente proporcional</strong> al volumen.</p>
+    </div>
+    <div class="controles">
+      <strong>2. El volumen queda igual (1 cm³) y cambia la masa</strong>
+      <div class="control">
+        <label for="simM">Masa <output id="simMOut"></output></label>
+        <input type="range" id="simM" min="1" max="20" step="1" value="2">
+      </div>
+      <div class="dibujo" aria-hidden="true"><svg class="sans" id="svgSimM" viewBox="0 0 300 220"></svg></div>
+      <div class="formula" id="formSimM"></div>
+      <p class="idea">En el mismo volumen, <strong>cuanta más masa, más densidad</strong>: si la masa se duplica, la densidad también se duplica. Decimos que la densidad es <strong>directamente proporcional</strong> a la masa.</p>
+    </div>
+  </div>
+
   <table class="tabla">
     <thead><tr><th>Material</th><th>Densidad (g/cm³)</th><th>Material</th><th>Densidad (g/cm³)</th></tr></thead>
     <tbody>
@@ -357,27 +382,19 @@
 </svg></div>
 
   <h3>La densidad según el modelo cinético-corpuscular</h3>
-  <p>Con este modelo podemos explicar la densidad. Si tomamos el mismo volumen de dos materiales, tendrá más masa (y será más denso) el que tenga:</p>
-  <ul>
-    <li><strong>más partículas en ese lugar</strong>, porque están más juntas (menos espacio vacío entre ellas), o</li>
-    <li><strong>partículas con más masa</strong> cada una.</li>
-  </ul>
-  <p>Por eso los gases son mucho menos densos que los líquidos y los sólidos: sus partículas están muy separadas, y en el mismo lugar hay muy pocas. Y por eso, al calentar un material, sus partículas se mueven más, se separan, el material ocupa más volumen y su densidad baja: el aire caliente es menos denso que el frío y sube, como en un globo aerostático.</p>
-  <p class="pregunta">Las dos cajas tienen el mismo volumen: 1 cm³. La densidad depende de dos cosas: <strong>cuántas partículas entran en ese lugar</strong> y <strong>cuánta masa tiene cada partícula</strong>. Compara dos materiales.</p>
-  <div class="cajas">
-    <div class="caja-part">
-      <div class="chips" id="chipsPartA" role="group" aria-label="Material de la caja izquierda"></div>
-      <div class="dibujo" aria-hidden="true"><svg class="sans" id="svgPartA" viewBox="0 0 300 300"></svg></div>
-      <div class="lecturas" id="datosPartA"></div>
-    </div>
-    <div class="caja-part">
-      <div class="chips" id="chipsPartB" role="group" aria-label="Material de la caja derecha"></div>
-      <div class="dibujo" aria-hidden="true"><svg class="sans" id="svgPartB" viewBox="0 0 300 300"></svg></div>
-      <div class="lecturas" id="datosPartB"></div>
-    </div>
-  </div>
-  <p class="idea" id="partComparacion"></p>
-  <p class="nota">Cada caja es <strong>1 cm³</strong>. Las partículas son tantas que no se pueden dibujar una por una (en 1 cm³ de hierro hay unas 85 000 trillones), así que <strong>cada círculo representa un grupo de 3 000 trillones de partículas</strong> (3 × 10²¹), y el número de adentro es la masa de ese grupo, en gramos. Multiplicando cuántos círculos hay por la masa de cada uno se obtiene la masa del cm³, y dividiendo por 1 cm³, la densidad. El dibujo es plano y simplificado: en un material real las partículas están en tres dimensiones.</p>
+  <p>Con el modelo podemos imaginar la densidad. Si comparamos dos cuerpos del <strong>mismo volumen</strong>, el más denso es el que tiene <strong>más partículas en ese lugar</strong> (o partículas con más masa): tiene <strong>mucha masa en poco espacio</strong>.</p>
+  <div class="dibujo"><svg class="sans" viewBox="0 0 720 300" role="img" aria-label="Dos cubos del mismo volumen: el más denso tiene muchas partículas, el menos denso tiene pocas">
+  <text x="190" y="26" text-anchor="middle" font-size="17" font-weight="600" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">Más denso</text>
+  <rect x="80" y="40" width="220" height="200" rx="4" fill="#fafaf7" stroke="#1d2320" stroke-width="2.5"/><circle cx="270" cy="210" r="11" fill="#4f7fa8" stroke="#1d2320"/><circle cx="112" cy="75" r="11" fill="#4f7fa8" stroke="#1d2320"/><circle cx="249" cy="177" r="11" fill="#4f7fa8" stroke="#1d2320"/><circle cx="220" cy="110" r="11" fill="#4f7fa8" stroke="#1d2320"/><circle cx="209" cy="157" r="11" fill="#4f7fa8" stroke="#1d2320"/><circle cx="204" cy="87" r="11" fill="#4f7fa8" stroke="#1d2320"/><circle cx="178" cy="123" r="11" fill="#4f7fa8" stroke="#1d2320"/><circle cx="229" cy="217" r="11" fill="#4f7fa8" stroke="#1d2320"/><circle cx="269" cy="147" r="11" fill="#4f7fa8" stroke="#1d2320"/><circle cx="169" cy="201" r="11" fill="#4f7fa8" stroke="#1d2320"/><circle cx="144" cy="66" r="11" fill="#4f7fa8" stroke="#1d2320"/><circle cx="192" cy="218" r="11" fill="#4f7fa8" stroke="#1d2320"/><circle cx="271" cy="87" r="11" fill="#4f7fa8" stroke="#1d2320"/><circle cx="229" cy="138" r="11" fill="#4f7fa8" stroke="#1d2320"/><circle cx="141" cy="113" r="11" fill="#4f7fa8" stroke="#1d2320"/><circle cx="233" cy="71" r="11" fill="#4f7fa8" stroke="#1d2320"/><circle cx="142" cy="199" r="11" fill="#4f7fa8" stroke="#1d2320"/><circle cx="121" cy="143" r="11" fill="#4f7fa8" stroke="#1d2320"/><circle cx="176" cy="174" r="11" fill="#4f7fa8" stroke="#1d2320"/><circle cx="108" cy="119" r="11" fill="#4f7fa8" stroke="#1d2320"/><circle cx="132" cy="167" r="11" fill="#4f7fa8" stroke="#1d2320"/><circle cx="117" cy="211" r="11" fill="#4f7fa8" stroke="#1d2320"/><circle cx="106" cy="176" r="11" fill="#4f7fa8" stroke="#1d2320"/><circle cx="170" cy="69" r="11" fill="#4f7fa8" stroke="#1d2320"/>
+  <text x="190" y="266" text-anchor="middle" font-size="14" fill="#444" font-family="IBM Plex Sans, sans-serif">muchas partículas en el mismo lugar:</text>
+  <text x="190" y="286" text-anchor="middle" font-size="14" fill="#444" font-family="IBM Plex Sans, sans-serif">mucha masa en poco espacio</text>
+  <text x="530" y="26" text-anchor="middle" font-size="17" font-weight="600" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">Menos denso</text>
+  <rect x="420" y="40" width="220" height="200" rx="4" fill="#fafaf7" stroke="#1d2320" stroke-width="2.5"/><circle cx="470" cy="90" r="11" fill="#4f7fa8" stroke="#1d2320"/><circle cx="590" cy="80" r="11" fill="#4f7fa8" stroke="#1d2320"/><circle cx="530" cy="140" r="11" fill="#4f7fa8" stroke="#1d2320"/><circle cx="460" cy="195" r="11" fill="#4f7fa8" stroke="#1d2320"/><circle cx="600" cy="190" r="11" fill="#4f7fa8" stroke="#1d2320"/><circle cx="545" cy="215" r="11" fill="#4f7fa8" stroke="#1d2320"/>
+  <text x="530" y="266" text-anchor="middle" font-size="14" fill="#444" font-family="IBM Plex Sans, sans-serif">pocas partículas en el mismo lugar:</text>
+  <text x="530" y="286" text-anchor="middle" font-size="14" fill="#444" font-family="IBM Plex Sans, sans-serif">poca masa en el mismo espacio</text>
+</svg></div>
+  <p>Por eso los gases son mucho menos densos que los líquidos y los sólidos: sus partículas están muy separadas y en el mismo lugar hay muy pocas. Y por eso, al calentar un material, sus partículas se mueven más, se separan, el material ocupa más volumen y su densidad baja: el aire caliente es menos denso que el frío y sube, como en un globo aerostático.</p>
+  <div class="idea"><strong>Denso no es lo mismo que pesado.</strong> Un kilo de plumas y un kilo de plomo tienen la misma masa, pero el plomo es mucho más denso: esa masa ocupa muy poco lugar. Y un tronco grande de madera puede tener mucha masa y aun así flotar en el agua, porque es poco denso: su masa está repartida en mucho volumen.</div>
   <p class="nota">El agua es una excepción interesante: en el hielo las partículas quedan ordenadas dejando más espacio vacío que en el agua líquida. Por eso el hielo es menos denso que el agua y flota.</p>
   <p class="simul">Para saber más, en los libros abiertos de OpenStax (en español): <a href="https://openstax.org/books/qu%C3%ADmica-2ed/pages/1-4-mediciones" target="_blank" rel="noopener">Química 2ed, sección 1.4 «Mediciones»</a>; <a href="https://openstax.org/books/qu%C3%ADmica-2ed/pages/9-5-la-teoria-cinetico-molecular" target="_blank" rel="noopener">Química 2ed, sección 9.5 «La teoría cinético-molecular»</a>; <a href="https://openstax.org/books/qu%C3%ADmica-2ed/pages/1-6-tratamiento-matematico-de-los-resultados-de-las-mediciones" target="_blank" rel="noopener">Química 2ed, sección 1.6 «Tratamiento matemático de los resultados de las mediciones»</a>.</p>
 </section>
@@ -582,95 +599,34 @@ $("#corregirCamb").addEventListener("click", () => corregir($("#tarjetasCamb"), 
 $("#reiniciarCamb").addEventListener("click", () => { armarTarjetas($("#tarjetasCamb"), ITEMS_CAMB, PREG_CAMB); $("#puntajeCamb").textContent = ""; });
 
 
-/* ---------- 3 · Partículas ---------- */
-// n: partículas por cm³ (en unidades de 10²² ); mp: masa de cada partícula comparada con la del hidrógeno.
-// d ≈ n · mp / 60,2. Los valores reproducen las densidades de la tabla.
-const PART = {
-  aire: { nombre: "Aire", n: 0.0025, mp: 29, estado: "gas" },
-  agua: { nombre: "Agua", n: 3.34, mp: 18, estado: "líquido" },
-  aluminio: { nombre: "Aluminio", n: 6.03, mp: 27, estado: "sólido" },
-  hierro: { nombre: "Hierro", n: 8.49, mp: 56, estado: "sólido" },
-  plomo: { nombre: "Plomo", n: 3.30, mp: 207, estado: "sólido" },
-  oro: { nombre: "Oro", n: 5.90, mp: 197, estado: "sólido" }
-};
-let partA = "agua", partB = "plomo";
-grupoChips($("#chipsPartA"), Object.entries(PART).map(([k, p]) => ({ texto: p.nombre, valor: k })), partA, v => { partA = v; dibujarParticulas(); });
-grupoChips($("#chipsPartB"), Object.entries(PART).map(([k, p]) => ({ texto: p.nombre, valor: k })), partB, v => { partB = v; dibujarParticulas(); });
-// La caja es 1 cm³. Cada círculo es un grupo de 3 × 10²¹ partículas (1/200 de mol):
-// su masa en gramos es la masa de la partícula ÷ 200. Así, masa de la caja = círculos · masa de cada círculo = densidad.
-const enCaja = k => PART[k].estado === "gas" ? 0 : Math.round(PART[k].n * 3.3216);
-const masaGrupo = k => PART[k].mp / 200;
-const MAX_TOTAL = Math.max(...Object.keys(PART).map(k => enCaja(k) * masaGrupo(k)));
-function cajaParticulas(k) {
-  const p = PART[k], L = 260, x0 = 30, y0 = 14, N = enCaja(k);
-  const cols = Math.max(1, Math.ceil(Math.sqrt(N))), filas = Math.max(1, Math.ceil(N / cols));
-  const ch = L / filas;
-  const oscuro = Math.min(1, Math.log(p.mp) / Math.log(210));
-  const tono = `hsl(210, 35%, ${80 - 48 * oscuro}%)`;
-  const letra = oscuro > 0.6 ? "#fff" : "#1d2320";
-  let s = `<rect x="${x0}" y="${y0}" width="${L}" height="${L}" fill="#fafaf7" stroke="#1d2320" stroke-width="2.5"/>`;
-  s += `<text x="${x0 + L / 2}" y="${y0 + L + 20}" text-anchor="middle" font-size="14" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">1 cm</text>`;
-  s += `<text x="${x0 - 8}" y="${y0 + L / 2}" text-anchor="middle" font-size="14" fill="#1d2320" font-family="IBM Plex Sans, sans-serif" transform="rotate(-90 ${x0 - 8} ${y0 + L / 2})">1 cm</text>`;
-  const r = 17, fs = 10.5;
-  const part = (cx, cy) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${tono}" stroke="#1d2320" stroke-width=".8"/><text x="${cx}" y="${cy + 3.5}" text-anchor="middle" font-size="${fs}" fill="${letra}" font-family="IBM Plex Sans, sans-serif">${fmt(masaGrupo(k), 3)}</text>`;
-  if (p.estado === "gas") {
-    s += `<text x="${x0 + L / 2}" y="${y0 + L / 2 - 8}" text-anchor="middle" font-size="14" fill="#555" font-family="IBM Plex Sans, sans-serif">Casi vacío: no llega</text><text x="${x0 + L / 2}" y="${y0 + L / 2 + 12}" text-anchor="middle" font-size="14" fill="#555" font-family="IBM Plex Sans, sans-serif">ni a un círculo (0,008)</text>`;
-  } else {
-    let semilla = 7, n = 0;
-    const azar = () => { semilla = (semilla * 9301 + 49297) % 233280; return semilla / 233280; };
-    for (let i = 0; i < filas && n < N; i++) {
-      const enFila = Math.min(cols, N - n), cwFila = L / enFila;
-      for (let j = 0; j < enFila; j++, n++) {
-        let cx = x0 + cwFila * (j + 0.5), cy = y0 + ch * (i + 0.5);
-        if (p.estado === "líquido") { cx += (azar() - 0.5) * 8; cy += (azar() - 0.5) * 8; }
-        s += part(cx, cy);
-      }
-    }
-  }
-  return { svg: s, N };
-}
-function dibujarParticulas() {
-  [["A", partA], ["B", partB]].forEach(([lado, k]) => {
-    const p = PART[k], { svg, N } = cajaParticulas(k);
-    $(`#svgPart${lado}`).innerHTML = svg;
-    const mg = masaGrupo(k), total = N * mg, d = MATERIALES[k].d;
-    $(`#datosPart${lado}`).innerHTML = p.estado === "gas"
-      ? `<div class="lectura" style="grid-column:1/-1"><div class="k">Masa de 1 cm³ de aire</div><div class="v">${fmtLibre(d, 4)} g</div></div>
-         <div class="barra-masa"><span style="width:0.5%"></span></div>
-         <div class="nota" style="grid-column:1/-1">d = m / V = ${fmtLibre(d, 4)} g ÷ 1 cm³ = ${fmtLibre(d, 4)} g/cm³</div>`
-      : `<div class="lectura"><div class="k">Círculos en 1 cm³</div><div class="v">${N}</div></div>
-         <div class="lectura"><div class="k">Masa de cada círculo</div><div class="v">${fmt(mg, 3)} g</div></div>
-         <div class="lectura destacada"><div class="k">Masa del cm³</div><div class="v">${fmt(total, 2)} g</div></div>
-         <div class="barra-masa"><span style="width:${100 * total / MAX_TOTAL}%"></span></div>
-         <div class="formula" style="grid-column:1/-1">m = ${N} · ${fmt(mg, 3)} g = ${fmt(total, 2)} g<br>d = m / V = ${fmt(total, 2)} g ÷ 1 cm³ = <span class="res">${fmt(total, 2)} g/cm³</span></div>
-         <div class="nota" style="grid-column:1/-1">Densidad en la tabla: ${fmt(d, 2)} g/cm³${Math.abs(total - d) > 0.005 ? " (la pequeña diferencia viene de redondear la cantidad de círculos)" : ""}.</div>`;
-  });
-  const a = PART[partA], b = PART[partB];
-  let txt = "";
-  if (partA === partB) txt = "Es el mismo material: misma cantidad de partículas y misma masa de cada una.";
-  else if (a.estado === "gas" || b.estado === "gas") txt = `En un gas las partículas están muy separadas: en el mismo lugar entran unas mil veces menos que en un líquido o un sólido. Por eso su densidad es tan baja. (En el dibujo hay una sola partícula de aire; para que sea justo, por cada una tendría que haber unas 1300 de agua.)`;
-  else {
-    const nA = a.nombre.toLowerCase(), nB = b.nombre.toLowerCase();
-    const rn = b.n / a.n, rm = b.mp / a.mp, rd = MATERIALES[partB].d / MATERIALES[partA].d;
-    const cuantas = Math.abs(rn - 1) < 0.15
-      ? `El ${nA} y el ${nB} tienen casi la misma cantidad de partículas por cm³.`
-      : (rn > 1 ? `En el ${nB} entran más partículas por cm³ que en el ${nA} (unas ${fmt(rn, 1)} veces más): están más juntas.`
-                : `En el ${nA} entran más partículas por cm³ que en el ${nB} (unas ${fmt(1 / rn, 1)} veces más): están más juntas.`);
-    const masa = Math.abs(rm - 1) < 0.15
-      ? `Sus partículas tienen casi la misma masa.`
-      : (rm > 1 ? `Pero cada partícula de ${nB} tiene unas ${fmt(rm, 1)} veces más masa que una de ${nA}.`
-                : `Pero cada partícula de ${nA} tiene unas ${fmt(1 / rm, 1)} veces más masa que una de ${nB}.`);
-    const fin = rd >= 1
-      ? `Por eso el ${nB} es unas ${fmt(rd, 1)} veces más denso que el ${nA}.`
-      : `Por eso el ${nA} es unas ${fmt(1 / rd, 1)} veces más denso que el ${nB}.`;
-    const mismoLado = (rn > 1) === (rm > 1);
-    const conector = Math.abs(rn - 1) < 0.15 ? "Pero cada" : (mismoLado ? "Además, cada" : "Pero cada");
-    txt = `${cuantas} ${masa} ${fin}`.replace(/Pero cada/, conector);
-  }
-  $("#partComparacion").textContent = txt;
-}
-dibujarParticulas();
 
+/* ¿Cómo cambia la densidad? (masa constante / volumen constante) */
+function cuboSVG(lado, puntos) {
+  const L = lado, x = 150 - L / 2 - L * 0.15, y = 200 - L, d = L * 0.3;
+  let s = `<polygon points="${x},${y} ${x + d},${y - d * 0.6} ${x + d + L},${y - d * 0.6} ${x + L},${y}" fill="#d6e4ef" stroke="#1d2320" stroke-width="1.5"/>`;
+  s += `<polygon points="${x + L},${y} ${x + L + d},${y - d * 0.6} ${x + L + d},${y + L - d * 0.6} ${x + L},${y + L}" fill="#bcd2e3" stroke="#1d2320" stroke-width="1.5"/>`;
+  s += `<rect x="${x}" y="${y}" width="${L}" height="${L}" fill="#eaf2f8" stroke="#1d2320" stroke-width="1.5"/>`;
+  const cols = Math.ceil(Math.sqrt(puntos)), filas = Math.ceil(puntos / cols);
+  for (let k = 0; k < puntos; k++) {
+    const i = Math.floor(k / cols), enFila = Math.min(cols, puntos - i * cols), j = k - i * cols;
+    s += `<circle cx="${x + L * (j + 0.5) / enFila}" cy="${y + L * (i + 0.5) / filas}" r="${Math.min(5, L / cols / 3)}" fill="#2f5f8a"/>`;
+  }
+  return s;
+}
+function simVol() {
+  const V = Number($("#simV").value), m = 20, d = m / V;
+  $("#simVOut").textContent = `${V} cm³`;
+  $("#svgSimV").innerHTML = cuboSVG(60 * Math.cbrt(V / 2), 20) + `<text x="150" y="20" text-anchor="middle" font-size="15" fill="#1d2320">m = 20 g (20 puntos)</text>`;
+  $("#formSimV").innerHTML = `d = m / V<br>d = 20 g ÷ ${V} cm³<br>d = <span class="res">${fmt(d, 2)} g/cm³</span>`;
+}
+function simMasa() {
+  const m = Number($("#simM").value), V = 1, d = m / V;
+  $("#simMOut").textContent = `${m} g`;
+  $("#svgSimM").innerHTML = cuboSVG(110, m) + `<text x="150" y="20" text-anchor="middle" font-size="15" fill="#1d2320">V = 1 cm³ (cada punto, 1 g)</text>`;
+  $("#formSimM").innerHTML = `d = m / V<br>d = ${m} g ÷ 1 cm³<br>d = <span class="res">${fmt(d, 2)} g/cm³</span>`;
+}
+$("#simV").addEventListener("input", simVol); $("#simM").addEventListener("input", simMasa);
+simVol(); simMasa();
 /* ---------- 4 · Flota ---------- */
 const OBJ_F = {
   corcho: MATERIALES.corcho, pino: MATERIALES.pino, parafina: MATERIALES.parafina, hielo: MATERIALES.hielo,
