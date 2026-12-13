@@ -793,7 +793,7 @@ $("#nombre").addEventListener("input", () => [1, 2, 3, 4, 5].forEach(actualizarR
     if (ins.some(i => !i.value.trim())) { mostrar(dev, "info", "Completa todas las celdas antes de comprobar."); return false; }
     let bien = 0;
     ins.forEach(i => { const ok = Math.abs(parseFloat(i.value.replace(",", ".")) - +i.dataset.v) < 0.01; if (ok) bien++; i.classList.add(ok ? "bien" : "mal"); i.disabled = true; });
-    mostrar(dev, bien === ins.length ? "ok" : "mal", `<strong>${bien} de ${ins.length} celdas correctas.</strong> 198,3 − 98,5 = 99,8 g · 298,6 − 98,5 = 200,1 g · 398,4 − 98,5 = 299,9 g. Analizar los datos dio el resultado: cada 100 mL de agua tienen una masa de unos 100 g, es decir, 1 mL tiene una masa de 1 g, aproximadamente.`);
+    mostrar(dev, bien === ins.length ? "ok" : "mal", `<strong>${bien} de ${ins.length} celdas correctas.</strong> 198,3 − 98,5 = 99,8 g; 298,6 − 98,5 = 200,1 g; 398,4 − 98,5 = 299,9 g. Analizar los datos dio el resultado: cada 100 mL de agua tienen una masa de unos 100 g, es decir, 1 mL tiene una masa de 1 g, aproximadamente.`);
   }, () => { $$("input", t).forEach(i => { i.value = ""; i.disabled = false; i.classList.remove("bien", "mal"); }); });
   quizTabla();
   function quizTabla() {

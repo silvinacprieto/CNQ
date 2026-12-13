@@ -510,7 +510,7 @@ function esqSuelo(m) {
   s += `<ellipse cx="${cx}" cy="${y0}" rx="${D / 2}" ry="${e}" fill="#a07e5a" stroke="#333" stroke-width="1.5"/>`;
   s += `<line x1="${cx - D / 2}" x2="${cx + D / 2}" y1="${y0}" y2="${y0}" stroke="#fff" stroke-width="2"/>`;
   s += T(cx - 34, y0 - e - 6, "D = 5 cm") + T(cx + D / 2 + 8, y0 + H / 2, "h = 5 cm");
-  s += T(250, 70, `m = ${m} g`) + T(250, 98, "D = 5 cm · h = 5 cm") + TI(250, 126, "d ap = ?");
+  s += T(250, 70, `m = ${m} g`) + T(250, 98, "D = 5 cm; h = 5 cm") + TI(250, 126, "d ap = ?");
   return `<svg viewBox="0 0 460 190" role="img" aria-label="Esquema del cilindro de suelo">${s}</svg>`;
 }
 function esqCorona(vr) {
@@ -541,7 +541,7 @@ function armarProblemas() {
       pasos: [
         [P("¿Qué me pide? El volumen del bulón."), A("Busco: V (en cm³)")],
         [A("Hago un esquema con los datos."), ESQ(esqBulon(m)),
-         P("¿Las unidades combinan? Sí: g y g/cm³."), A(`m = ${fmt(m, 2)} g · d = 7,87 g/cm³`)],
+         P("¿Las unidades combinan? Sí: g y g/cm³."), A(`m = ${fmt(m, 2)} g; d = 7,87 g/cm³`)],
         [P("¿Qué relación hay? d = m / V. Busco V: tengo que despejarla."), A("Despejo, un renglón debajo del otro:"),
          EQ("d = m / V", "d · V = m", "V = m / d"),
          A("Recién ahora reemplazo los datos:"),
@@ -579,7 +579,7 @@ function armarProblemas() {
       pasos: [
         [P("¿Qué me pide? La masa del cubo."), A("Busco: m (en g)")],
         [A("Hago un esquema con los datos."), ESQ(esqCubo(a)),
-         P("¿Tengo todos los datos? Falta el volumen: lo calculo con la arista."), A(`a = ${fmtLibre(a, 1)} cm · d = 2,70 g/cm³`)],
+         P("¿Tengo todos los datos? Falta el volumen: lo calculo con la arista."), A(`a = ${fmtLibre(a, 1)} cm; d = 2,70 g/cm³`)],
         [A("Calculo el dato intermedio y lo agrego a los datos:"),
          EQ("V = A<sub>b</sub> · h = a · a · a", `V = ${fmtLibre(a, 1)} cm · ${fmtLibre(a, 1)} cm · ${fmtLibre(a, 1)} cm`, `V = ${fmtLibre(V, 3)} cm³`),
          P("¿Qué relación hay? d = m / V. Busco m: tengo que despejarla."), A("Despejo, un renglón debajo del otro:"),
@@ -594,7 +594,7 @@ function armarProblemas() {
       pasos: [
         [P("¿Qué me pide? La densidad aparente y cómo está el suelo."), A("Busco: d<sub>ap</sub> (en g/cm³)")],
         [A("Hago un esquema con los datos."), ESQ(esqSuelo(m)),
-         P("¿Tengo todos los datos? Falta el volumen, y antes el radio."), A(`D = 5 cm · h = 5 cm · m = ${m} g`)],
+         P("¿Tengo todos los datos? Falta el volumen, y antes el radio."), A(`D = 5 cm; h = 5 cm; m = ${m} g`)],
         [A("Calculo los datos intermedios y los agrego a los datos:"),
          EQ("r = D ÷ 2", "r = 5 cm ÷ 2", "r = 2,5 cm"),
          EQ("V = A<sub>b</sub> · h = π · r² · h", "V = 3,14 · 2,5 cm · 2,5 cm · 5 cm", `V = ${fmtLibre(V, 3)} cm³`),
@@ -607,7 +607,7 @@ function armarProblemas() {
       pasos: [
         [P("¿Qué me pide? Saber si la corona es de oro puro."), A("Busco: d de la corona (en g/mL), para compararla con la del oro")],
         [A("Hago un esquema con los datos."), ESQ(esqCorona(Vr)),
-         P("¿El agua derramada es un dato útil? Sí: es el volumen de la corona."), A(`m = 1000 g · V = ${fmt(Vr, 1)} mL · d<sub>oro</sub> = 19,3 g/mL`)],
+         P("¿El agua derramada es un dato útil? Sí: es el volumen de la corona."), A(`m = 1000 g; V = ${fmt(Vr, 1)} mL; d<sub>oro</sub> = 19,3 g/mL`)],
         [P("¿Hay que despejar? No: d ya está sola."), A("Reemplazo los datos:"),
          EQ("d = m / V", `d = 1000 g / ${fmt(Vr, 1)} mL`, `d = ${fmt(d, 1)} g/mL`)],
         [P("¿Es razonable? Está entre la plata (10,5) y el oro (19,3): tiene sentido para una mezcla."), A(`Respuesta: la densidad es ${fmt(d, 1)} g/mL, menor que la del oro. La corona no es de oro puro.`)]
