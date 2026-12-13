@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La materia y el método científico · Teoría</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../clases/01-materia-medicion-densidad/simuladores/estilo.css">
+<style>
+.teoria { display: grid; gap: 12px; font-size: 18px; line-height: 1.6; }
+.teoria p, .teoria ul, .teoria ol { margin: 0; }
+.teoria h3 { font-family: var(--font-display); font-size: 21px; margin: 10px 0 0; }
+.definicion { border-left: 6px solid var(--accent); background: var(--bg); padding: 12px 16px; border-radius: 0 10px 10px 0; font-size: 19px; font-weight: 600; }
+.recuadro { border: 1px solid var(--line); background: var(--bg); border-radius: 12px; padding: 12px 16px; }
+.recuadro.atencion { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 10%, var(--surface)); }
+.tabla { border-collapse: collapse; width: 100%; font-size: 16px; }
+.tabla th, .tabla td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+.tabla th { background: var(--bg); }
+.pasos { display: grid; gap: 8px; counter-reset: paso; padding: 0; list-style: none; }
+.pasos li { counter-increment: paso; display: grid; grid-template-columns: 44px 1fr; gap: 10px; align-items: start; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+.pasos li::before { content: counter(paso); font-family: var(--font-mono); font-size: 22px; color: var(--accent); text-align: center; }
+.pasos li b { display: block; font-size: 19px; }
+.ejemplo { font-size: 16px; color: var(--muted); display: block; margin-top: 2px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="kicker">CIENCIAS NATURALES – QUÍMICA · 1.ER AÑO · TEORÍA</div>
+  <h1>La materia y el método científico</h1>
+  <p class="lead">La teoría que vemos en clase sobre la materia, el método científico y el informe de laboratorio.</p>
+</header>
+
+<nav class="secciones" aria-label="Partes">
+  <div class="fila">
+    <a href="../../index.html">← Todas las páginas</a>
+    <a href="#materia">1 · La materia</a>
+    <a href="#metodo">2 · El método científico</a>
+    <a href="#informe">3 · El informe</a>
+    <a href="#ejemplos">4 · Ejemplos</a>
+    <a href="#resumen">5 · Resumen</a>
+    <button type="button" id="tema">Tema oscuro</button>
+  </div>
+</nav>
+
+<main>
+<section class="bloque teoria" id="materia">
+  <div class="titulo"><span class="num">1</span><h2>La materia</h2></div>
+  <p class="definicion">Materia es todo aquello que tiene masa y ocupa un lugar en el espacio (volumen).</p>
+  <p>Para que algo sea materia tiene que cumplir <strong>los dos requisitos a la vez</strong>:</p>
+  <ul>
+    <li><strong>Tener masa:</strong> la masa es la cantidad de materia de un cuerpo. Se mide con la <strong>balanza</strong>. Su unidad en el SI y en el SIMELA es el kilogramo (kg); también se usa el gramo (g).</li>
+    <li><strong>Tener volumen:</strong> el volumen es el lugar que ocupa un cuerpo en el espacio. Su unidad en el SI y en el SIMELA es el metro cúbico (m³); también se usan el decímetro cúbico (dm³) y el centímetro cúbico (cm³).</li>
+  </ul>
+  <h3>Las unidades: SI y SIMELA</h3>
+  <p>El <strong>Sistema Internacional de Unidades (SI)</strong> es el que se usa en casi todo el mundo. En la Argentina, el sistema legal es el <strong>SIMELA</strong> (Sistema Métrico Legal Argentino), que toma las unidades del SI.</p>
+  <h3>Volumen y capacidad</h3>
+  <ul>
+    <li><strong>Volumen:</strong> el lugar que <strong>ocupa</strong> un cuerpo. Se mide en m³, dm³ o cm³.</li>
+    <li><strong>Capacidad:</strong> lo que <strong>puede contener</strong> un recipiente. Se mide en litros (L) o mililitros (mL).</li>
+  </ul>
+  <p class="definicion">1 dm³ = 1 L<br>1 cm³ = 1 mL</p>
+  <p>No son lo mismo, pero como sus unidades son equivalentes, en el curso los usamos como sinónimos.</p>
+  <h3>Masa y peso no son lo mismo</h3>
+  <p>La masa es la cantidad de materia y no cambia de un lugar a otro. El peso es la fuerza con la que la Tierra atrae a un cuerpo. En la Luna, un astronauta tiene la misma masa, pero pesa unas seis veces menos.</p>
+  <h3>¿Es materia o no?</h3>
+  <table class="tabla">
+    <thead><tr><th>Es materia</th><th>No es materia</th></tr></thead>
+    <tbody>
+      <tr><td>Los sólidos: una persona, la lapicera, el pizarrón, la arena.</td><td>Las formas de energía: la luz, el calor, el sonido.</td></tr>
+      <tr><td>Los líquidos: el agua (aunque la midamos en litros, también tiene masa).</td><td>Las magnitudes que se miden: la temperatura.</td></tr>
+      <tr><td>Los gases: el aire, el vapor de agua, el humo.</td><td>Las ideas, los sentimientos y las virtudes: la templanza, la paciencia.</td></tr>
+      <tr><td>Lo microscópico: una espora, una bacteria.</td><td>La sombra (es la falta de luz).</td></tr>
+    </tbody>
+  </table>
+  <div class="recuadro"><strong>El aire es materia.</strong> Aunque es invisible, tiene masa y ocupa lugar. Lo comprobamos en el TP N° 1 con la balanza de globos. Se usan dos globos idénticos, con cinta e hilos iguales, y se ajusta la regla hasta que quede horizontal: así se controlan las variables y se muestra que los dos globos tienen la misma masa al empezar. Después se pincha un globo: baja el lado del globo que todavía tiene aire. El aire tiene masa.</div>
+</section>
+
+<section class="bloque teoria" id="metodo">
+  <div class="titulo"><span class="num">2</span><h2>El método científico</h2></div>
+  <p class="definicion">El método científico es un protocolo lógico y ordenado de pasos para investigar y responder preguntas sobre el mundo de manera sistemática.</p>
+  <p>No es una receta rígida: es una forma de trabajo que permite hacer preguntas, proponer explicaciones y comprobarlas con evidencias. Sus pasos son:</p>
+  <ol class="pasos">
+    <li><span><b>Problema</b>Surge de una observación o de una duda, y siempre se escribe como una <strong>pregunta clara</strong> que se puede investigar.<span class="ejemplo">Ejemplo: ¿el aire es materia?</span></span></li>
+    <li><span><b>Revisión de antecedentes</b>Se busca en la bibliografía qué se sabe sobre el problema y qué investigaron otros científicos. En el informe aparece en el marco teórico y en la bibliografía.<span class="ejemplo">Ejemplo: en BioCare, la investigación bibliográfica confirmó que el <em>Trichoderma</em> produce más esporas en medios ricos en hidratos de carbono.</span></span></li>
+    <li><span><b>Hipótesis</b>Una <strong>afirmación firme y provisoria</strong> que intenta responder al problema y que se puede poner a prueba con un experimento. Se escribe <strong>antes</strong> de experimentar; muchas veces con la forma «Si…, entonces…».<span class="ejemplo">Ejemplo: si el aire es materia, entonces un globo inflado tendrá más masa que uno igual desinflado.</span></span></li>
+    <li><span><b>Experimento</b>La prueba que se diseña para poner a prueba la hipótesis, con materiales y pasos claros y en <strong>condiciones controladas</strong>: lo único que cambia es lo que se quiere estudiar.<span class="ejemplo">Ejemplo: dos globos iguales, con la misma cinta y a la misma distancia del centro de la regla; solo se pincha uno.</span></span></li>
+    <li><span><b>Datos y resultados</b>Los <strong>datos</strong> son lo que se mide o se observa durante el experimento, tal como sale: las mediciones crudas. Los <strong>resultados</strong> se obtienen al registrar, ordenar y analizar esos datos, por ejemplo en una tabla, un gráfico o con un cálculo.<span class="ejemplo">Ejemplo: datos, «vaso vacío 98,5 g, vaso con 100 mL de agua 198,3 g»; resultado, «100 mL de agua tienen una masa de 99,8 g».</span></span></li>
+    <li><span><b>Conclusión</b>Se interpretan los resultados para responder el problema y decir si la hipótesis fue <strong>validada o rechazada</strong>. Si los resultados contradicen la hipótesis, se rechaza o se modifica para seguir investigando. Una hipótesis rechazada no es un fracaso: también es conocimiento. Los datos nunca se cambian para que coincidan.<span class="ejemplo">Ejemplo: la hipótesis fue correcta: el aire tiene masa y ocupa lugar, por lo tanto es materia.</span></span></li>
+  </ol>
+  <h3>Observar no es lo mismo que interpretar</h3>
+  <p>Una <strong>observación</strong> es lo que se registra con los sentidos o con un instrumento: «la regla se inclinó hacia un lado». Una <strong>interpretación</strong> es lo que pensamos que eso significa: «el globo inflado tiene más masa». Primero se observa y se registra; la interpretación va en la conclusión.</p>
+  <h3>Los sentidos no alcanzan: hay que medir</h3>
+  <p>Para que los datos sean rigurosos se usan instrumentos de medición. Con la vista y el tacto, dos cubos de cobre y de bronce parecen iguales; con la balanza se ve que tienen distinta masa.</p>
+  <h3>La comunicación: la regla de oro de la ciencia</h3>
+  <p>Los científicos comunican lo que investigaron para que otros puedan leerlo, repetir el experimento y comprobarlo. Así el conocimiento crece poco a poco: la ciencia es <strong>acumulativa</strong>. Además del informe, se puede comunicar con gráficos, presentaciones orales, afiches o un artículo corto para la revista PRoActividades.</p>
+  <div class="recuadro atencion"><strong>No hagamos experimentos innecesarios.</strong> Un experimento cuesta dinero, materiales y tiempo. Si se revisan los antecedentes antes, muchas veces se encuentra la respuesta sin experimentar. A veces sí se repite un experimento de otro investigador, para comprobar sus resultados o para aprender una técnica, pero se decide sabiendo lo que ya se conoce.</div>
+</section>
+
+<section class="bloque teoria" id="informe">
+  <div class="titulo"><span class="num">3</span><h2>El informe de laboratorio</h2></div>
+  <p>El informe tiene que permitir que cualquier persona que lo lea sepa con exactitud en qué condiciones se hizo la actividad y a qué conclusiones se llegó. Tiene secciones bien diferenciadas:</p>
+  <table class="tabla">
+    <thead><tr><th>Sección</th><th>Qué va</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Título</strong></td><td>Claro, indica exactamente qué se investigó.</td></tr>
+      <tr><td><strong>Encabezado</strong></td><td>Institución, asignatura, curso y fecha, y autores (primero quien entrega).</td></tr>
+      <tr><td><strong>Introducción</strong></td><td><strong>Marco teórico</strong> (la información previa, de la bibliografía), <strong>problema</strong> (como pregunta), <strong>objetivo</strong> (lo que se quiere lograr o comprobar) e <strong>hipótesis</strong> (lo que se creía antes del experimento).</td></tr>
+      <tr><td><strong>Materiales y métodos</strong></td><td>Todos los elementos usados y el paso a paso exacto, con tus palabras y en <strong>tiempo pasado</strong>, para que otro pueda repetirlo.</td></tr>
+      <tr><td><strong>Resultados</strong></td><td>Las observaciones y los datos ordenados y analizados (tablas, gráficos, cálculos), de forma objetiva y <strong>sin explicaciones</strong>.</td></tr>
+      <tr><td><strong>Conclusión</strong></td><td>La respuesta al problema basada en los resultados, y si la hipótesis fue correcta o incorrecta.</td></tr>
+      <tr><td><strong>Bibliografía</strong></td><td>Las fuentes consultadas.</td></tr>
+    </tbody>
+  </table>
+  <h3>Errores frecuentes</h3>
+  <ul>
+    <li>Escribir la hipótesis al final, cuando ya se conocen los resultados: así no se comprueba nada.</li>
+    <li>Contar los materiales y métodos en presente o en futuro en lugar de pasado.</li>
+    <li>Poner explicaciones u opiniones en los resultados: van en la conclusión.</li>
+    <li>Olvidar materiales y métodos: sin esa parte, nadie puede repetir el experimento.</li>
+    <li>Dejar en el informe el texto de ayuda en azul del modelo.</li>
+  </ul>
+</section>
+
+<section class="bloque teoria" id="ejemplos">
+  <div class="titulo"><span class="num">4</span><h2>El método científico en los casos que trabajamos</h2></div>
+  <div style="overflow-x:auto"><table class="tabla">
+    <thead><tr><th>Paso</th><th>El aire (TP N° 1)</th><th>BioCare</th><th>La corona de Arquímedes</th></tr></thead>
+    <tbody>
+      <tr><th>Problema</th><td>¿El aire es materia?</td><td>¿Un medio rico en hidratos de carbono, como el arroz, aumenta la producción de esporas de <em>Trichoderma</em>?</td><td>¿La corona del rey es de oro puro?</td></tr>
+      <tr><th>Hipótesis</th><td>Si el aire es materia, el globo inflado tendrá más masa que el desinflado.</td><td>El arroz, al ser rico en hidratos de carbono, aumenta la producción de esporas.</td><td>Una corona con plata mezclada tiene mayor volumen que un lingote de oro puro de la misma masa.</td></tr>
+      <tr><th>Experimento</th><td>La balanza de globos: se pincha uno de los dos globos.</td><td>Dos medios de cultivo en condiciones controladas, uno con arroz; se espera una semana.</td><td>Se sumergen en agua la corona y un lingote de oro de la misma masa.</td></tr>
+      <tr><th>Datos y resultados</th><td>La regla bajó del lado del globo inflado.</td><td>Se cuentan las esporas por cm³; el gráfico muestra más esporas con arroz.</td><td>La corona derramó más agua que el lingote.</td></tr>
+      <tr><th>Conclusión</th><td>El aire tiene masa y ocupa lugar: es materia.</td><td>La hipótesis fue correcta: el arroz aumenta la producción de esporas.</td><td>La corona ocupaba más volumen: estaba mezclada con plata.</td></tr>
+    </tbody>
+  </table></div>
+  <p>La historia completa de Arquímedes está en la <a href="../../evaluaciones/01-metodo-cientifico-practica/#parte4">Práctica: la materia y el método científico, parte 4</a>. Para practicar con todos estos casos, vuelve a la <a href="../../coloquios/evaluacion-1/#practica">página de la Evaluación N° 1</a>.</p>
+</section>
+<section class="bloque teoria" id="resumen">
+  <div class="titulo"><span class="num">5</span><h2>Ideas que debes dominar</h2></div>
+  <p>El resumen de todo lo anterior. Si puedes explicar cada punto con tus palabras, estás listo para el coloquio.</p>
+  <ul>
+    <li><strong>La materia</strong> es todo lo que tiene masa y ocupa un lugar en el espacio. La masa se mide con la balanza, en kg (SI y SIMELA) o g. El volumen se mide en m³, dm³ o cm³; la capacidad, en L o mL (1 dm³ = 1 L; 1 cm³ = 1 mL).</li>
+    <li><strong>Masa y peso</strong> no son lo mismo: la masa no cambia de un lugar a otro; el peso depende de la atracción de la Tierra.</li>
+    <li><strong>No es materia</strong> lo que no tiene masa ni volumen: la luz, el calor, el sonido, la temperatura, las ideas y las virtudes.</li>
+    <li><strong>El aire es materia</strong>: la balanza de globos mostró que tiene masa, y ocupa lugar dentro del globo.</li>
+    <li><strong>El método científico</strong> es un protocolo ordenado de pasos: problema, revisión de antecedentes, hipótesis, experimento, datos y resultados, y conclusión. Después se comunica.</li>
+    <li><strong>El problema</strong> es una pregunta clara; <strong>la hipótesis</strong>, una afirmación provisoria que se escribe antes de experimentar y se pone a prueba.</li>
+    <li><strong>El experimento</strong> se hace en condiciones controladas: solo cambia lo que se quiere estudiar.</li>
+    <li><strong>Los datos</strong> son las mediciones crudas; <strong>los resultados</strong> se obtienen al registrarlos, ordenarlos y analizarlos.</li>
+    <li><strong>La conclusión</strong> responde el problema y dice si la hipótesis se confirma, se rechaza o se modifica. Una hipótesis rechazada también es conocimiento.</li>
+    <li><strong>El informe</strong> tiene título, encabezado, introducción (marco teórico, problema, objetivo e hipótesis), materiales y métodos (en pasado), resultados (sin explicaciones), conclusión y bibliografía.</li>
+  </ul>
+</section>
+</main>
+<footer>Ciencias Naturales – Química · 1.er año · Ing. Agr. Silvina C. Prieto</footer>
+<script>
+(() => {
+  const b = document.getElementById("tema"), raiz = document.documentElement;
+  let t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const ap = () => { raiz.dataset.theme = t; b.textContent = t === "dark" ? "Tema claro" : "Tema oscuro"; };
+  ap(); b.addEventListener("click", () => { t = t === "dark" ? "light" : "dark"; ap(); });
+})();
+</script>
+</body>
+</html>
