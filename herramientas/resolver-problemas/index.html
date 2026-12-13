@@ -50,7 +50,7 @@
 <header class="top">
   <div class="kicker">CIENCIAS NATURALES – QUÍMICA · 1.ER AÑO · HERRAMIENTAS</div>
   <h1>Herramientas para resolver problemas</h1>
-  <p class="lead">Los pasos para resolver problemas, el despeje de ecuaciones, la conversión de unidades y la geometría básica. Úsalas en los trabajos prácticos y en la evaluación.</p>
+  <p class="lead">Los pasos para resolver problemas, el despeje de ecuaciones, la conversión de unidades, la geometría básica y el análisis dimensional. Úsalas en los trabajos prácticos y en la evaluación.</p>
 </header>
 <nav class="secciones" aria-label="Partes">
   <div class="fila">
@@ -59,6 +59,7 @@
     <a href="#despeje">2 · Despeje</a>
     <a href="#conversion">3 · Conversión de unidades</a>
     <a href="#geometria">4 · Geometría básica</a>
+    <a href="#dimensional">5 · Análisis dimensional</a>
     <a href="../../teoria/propiedades-de-la-materia/">Teoría: propiedades de la materia</a>
     <button type="button" id="tema">Tema oscuro</button>
   </div>
@@ -98,7 +99,7 @@
              V = 39,35 g / 7,87 g/cm³
              V = 5 cm³
 <b>4. Respuesta:</b> el bulón tiene un volumen de 5 cm³.</div>
-  <p class="nota">Al comprobar: g dividido g/cm³ da cm³, que es una unidad de volumen; 5 cm³ es razonable para un bulón.</p>
+  <p class="nota">Al comprobar: g dividido g/cm³ da cm³, que es una unidad de volumen; 5 cm³ es razonable para un bulón. Así se controlan las unidades: <a href="#dimensional">5 · Análisis dimensional</a>.</p>
   <p class="simul">Más problemas con números distintos cada vez: <a href="../../clases/01-materia-medicion-densidad/simuladores/e3.html">simuladores del encuentro 3</a>.</p>
 </section>
 
@@ -238,6 +239,86 @@ m³ → dm³: 1 salto, corro 3 lugares
              V = 410,3 cm³
 <b>4. Respuesta:</b> la lata tiene un volumen de 410,3 cm³, unos 410 mL.</div>
   <p class="simul">Para calcular con objetos del laboratorio: <a href="../../clases/01-materia-medicion-densidad/simuladores/e1.html">simuladores del encuentro 1</a> (perímetro, área y volumen, y volumen por desplazamiento).</p>
+</section>
+
+<section class="bloque teoria" id="dimensional">
+  <div class="titulo"><span class="num">5</span><h2>Análisis dimensional: las unidades se calculan, no se inventan</h2></div>
+  <p>En un cálculo, las unidades <strong>hacen las mismas operaciones que los números</strong>: se multiplican, se dividen y se simplifican como las letras en álgebra. Por eso la unidad del resultado no se elige ni se copia de memoria: sale de la cuenta. Si usaste bien la ecuación, la unidad que te da es la de la magnitud que buscabas. Si no, algo está mal.</p>
+  <h3>Las reglas</h3>
+  <ul>
+    <li><strong>Multiplicar:</strong> cm · cm = cm²; cm² · cm = cm³.</li>
+    <li><strong>Dividir:</strong> g / cm³ = g/cm³. Si la misma unidad está arriba y abajo, se simplifica: g / g = 1.</li>
+    <li><strong>Números sin unidad</strong> (2; 1/2; π): no cambian la unidad.</li>
+    <li><strong>Sumar y restar:</strong> solo con la misma magnitud y en la misma unidad. No se suman centímetros con gramos, ni centímetros con metros sin convertir antes.</li>
+  </ul>
+  <table class="tabla">
+    <thead><tr><th>Si buscas…</th><th>la unidad tiene que ser de…</th><th>Ejemplos</th></tr></thead>
+    <tbody>
+      <tr><td>Longitud, perímetro, radio, altura</td><td>longitud</td><td>m; cm; mm</td></tr>
+      <tr><td>Superficie (área)</td><td>longitud al cuadrado</td><td>m²; cm²</td></tr>
+      <tr><td>Volumen</td><td>longitud al cubo (o capacidad)</td><td>m³; cm³; L; mL</td></tr>
+      <tr><td>Masa</td><td>masa</td><td>kg; g</td></tr>
+      <tr><td>Densidad</td><td>masa dividida volumen</td><td>g/cm³; kg/m³; kg/L</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Ejemplo 1: perímetro y superficie de un círculo</h3>
+  <p>Un círculo tiene un radio de 3 cm. Es fácil confundir las dos ecuaciones; las unidades avisan cuál es cuál.</p>
+  <div class="figs">
+    <div class="carpeta"><b>Perímetro</b>
+C = 2 · π · r
+C = 2 · 3,14 · 3 cm
+C = 18,84 cm
+cm → es una longitud ✔</div>
+    <div class="carpeta"><b>Superficie</b>
+A = π · r²
+A = 3,14 · (3 cm)²
+A = 3,14 · 9 cm²
+A = 28,26 cm²
+cm · cm = cm² → es una superficie ✔</div>
+  </div>
+  <p>Si para calcular la superficie usas C = 2 · π · r, el resultado queda en cm: una longitud no puede ser una superficie, así que te equivocaste de ecuación. Ojo: las unidades no detectan un número de más o de menos (un 2 que sobra), por eso igual hay que revisar la ecuación.</p>
+
+  <h3>Ejemplo 2: la densidad y sus despejes</h3>
+  <p>Al despejar, las unidades se despejan junto con los números y siempre dan la magnitud que buscas:</p>
+  <table class="tabla">
+    <thead><tr><th>Busco</th><th>Ecuación</th><th>Cuenta con las unidades</th><th>Resultado</th></tr></thead>
+    <tbody>
+      <tr><td>Densidad</td><td>d = m / V</td><td>g / cm³</td><td>g/cm³ ✔</td></tr>
+      <tr><td>Masa</td><td>m = d · V</td><td>g/cm³ · cm³ (los cm³ se simplifican)</td><td>g ✔</td></tr>
+      <tr><td>Volumen</td><td>V = m / d</td><td>g / (g/cm³) = g · cm³ / g (los g se simplifican)</td><td>cm³ ✔</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Ejemplo 3: el error más común</h3>
+  <p>Un cuerpo de 15 kg ocupa un volumen de 8 cm³. ¿Cuál es su densidad?</p>
+  <div class="figs">
+    <div class="carpeta" style="border-left-color:#c0392b;background:#fbeeee">✘ <b>Así no</b>
+d = 15 / 8
+d = 1,875 g/cm³
+Se hizo la cuenta solo con los números
+y se le puso g/cm³ "porque la densidad
+siempre va en g/cm³". Pero no había
+gramos en los datos: había kilogramos.</div>
+    <div class="carpeta"><b>✔ Así sí</b>
+d = m / V
+d = 15 kg / 8 cm³
+d = 1,875 kg/cm³
+Si la piden en g/cm³, primero convierto:
+m = 15 kg = 15 000 g
+d = 15 000 g / 8 cm³
+d = 1875 g/cm³</div>
+  </div>
+  <p><strong>Y ahora, a comprobar (paso 4):</strong> ¿es razonable una densidad de 1875 g/cm³? No: el material más denso que se conoce, el osmio, tiene unos 22,6 g/cm³. Un resultado así avisa que hay un error en los datos. Si el volumen fuera de 8 dm³, la densidad sería 15 kg / 8 dm³ = 1,875 kg/dm³ = 1,875 g/cm³, un valor razonable para un sólido.</p>
+
+  <h3>Para practicar</h3>
+  <p>Sin hacer la cuenta, ¿en qué unidad da cada resultado? Piensa y después toca para ver la respuesta.</p>
+  <details class="paso-bloque"><summary>a) V = 4 cm · 2 cm · 5 cm</summary><p>cm · cm · cm = cm³: un volumen.</p></details>
+  <details class="paso-bloque"><summary>b) m = 2,7 g/cm³ · 10 cm³</summary><p>g/cm³ · cm³ = g: los cm³ se simplifican y queda una masa.</p></details>
+  <details class="paso-bloque"><summary>c) V = 500 g / 0,8 g/cm³</summary><p>g / (g/cm³) = cm³: los g se simplifican y queda un volumen.</p></details>
+  <details class="paso-bloque"><summary>d) d = 3 kg / 2 L</summary><p>kg/L. Como 1 L = 1 dm³, es lo mismo que kg/dm³, y 1 kg/dm³ = 1 g/cm³: no hace falta cambiar el número.</p></details>
+  <details class="paso-bloque"><summary>e) Un alumno calculó A = 2 · 3,14 · 5 cm y escribió 31,4 cm². ¿Qué pasó?</summary><p>2 · 3,14 · 5 cm da cm, no cm²: usó la ecuación del perímetro (C = 2 · π · r). Para la superficie es A = π · r² = 3,14 · (5 cm)² = 78,5 cm².</p></details>
+  <p class="simul">Para saber más, en los libros abiertos de OpenStax (en español): <a href="https://openstax.org/books/qu%C3%ADmica-2ed/pages/1-6-tratamiento-matematico-de-los-resultados-de-las-mediciones" target="_blank" rel="noopener">Química 2ed, sección 1.6 «Tratamiento matemático de los resultados de las mediciones»</a>; <a href="https://openstax.org/books/f%C3%ADsica-universitaria-volumen-1/pages/1-4-analisis-dimensional" target="_blank" rel="noopener">Física universitaria, vol. 1, sección 1.4 «Análisis dimensional»</a>.</p>
 </section>
 </main>
 <footer>Ciencias Naturales – Química · 1.er año · Ing. Agr. Silvina C. Prieto</footer>
