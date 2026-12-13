@@ -28,6 +28,8 @@
 .cuadro-saltos span.base { border-color: var(--accent); color: var(--accent); font-weight: 600; }
 .formula { font-family: var(--font-mono); font-size: 18px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; display: inline-block; }
 .simul { font-size: 16px; }
+.tarjetas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 760px) { .tarjetas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .tarjeta .pregunta-t { font-size: 13px; color: var(--muted); margin: 0; }
 .magnitud { display: flex; gap: 6px; justify-content: center; margin: 6px 0; }
 .magnitud > div { display: grid; justify-items: center; gap: 4px; border: 2px dashed var(--accent); border-radius: 12px; padding: 8px 16px; }
@@ -367,6 +369,8 @@ const ITEMS_MATERIA = [
   { n: "Humo", r: ["si"], p: "Son gases y partículas muy chicas: tienen masa y ocupan lugar." },
   { n: "Sombra", r: ["no"], p: "Es una zona donde no llega la luz." },
   { n: "Perfume que se siente en el aula", r: ["si"], p: "Son partículas del perfume que viajan por el aire." },
+  { n: "Arena de la playa", r: ["si"], p: "Son granos minerales: tienen masa y ocupan lugar." },
+  { n: "Señal de wifi", r: ["no"], p: "Son ondas: energía que viaja por el espacio, no tiene masa ni ocupa lugar." },
   { n: "Suelo de un lote", r: ["si"], p: "Partículas minerales, materia orgánica, agua y aire: todo es materia." }
 ];
 const PREG_MATERIA = [{ opciones: [{ texto: "Es materia", valor: "si" }, { texto: "No es materia", valor: "no" }] }];
@@ -415,10 +419,13 @@ const ITEMS_PROP = [
   { n: "Masa", r: ["ext", "cuant", "fis"], p: "Más material, más masa. Se mide con la balanza, en g o kg." },
   { n: "Volumen", r: ["ext", "cuant", "fis"], p: "Más material, más lugar ocupado. Se mide en m³, dm³ o cm³ (y, como capacidad, en L o mL)." },
   { n: "Longitud de un alambre", r: ["ext", "cuant", "fis"], p: "Más alambre, más largo. Se mide en m o cm." },
+  { n: "Peso", r: ["ext", "cuant", "fis"], p: "Más masa, más peso: P = m · g. Se mide en newtons (N) con un dinamómetro." },
   { n: "Densidad", r: ["int", "cuant", "fis"], p: "Un clavo y una viga de hierro tienen la misma densidad: 7,87 g/cm³." },
   { n: "Punto de fusión", r: ["int", "cuant", "fis"], p: "El hielo se funde a 0 °C, sea un cubito o un bloque." },
   { n: "Punto de ebullición", r: ["int", "cuant", "fis"], p: "El agua pura hierve a unos 100 °C, sea una taza o una olla." },
   { n: "Solubilidad en agua", r: ["int", "cuant", "fis"], p: "Se mide en gramos de sustancia por 100 g de agua: a 25 °C se disuelven 36,5 g de sal de mesa, sea cual sea la cantidad de agua." },
+  { n: "Conductividad eléctrica", r: ["int", "cuant", "fis"], p: "Un alambre de cobre fino o grueso conduce la corriente igual de bien: es propia del material. Se mide con un conductímetro." },
+  { n: "Viscosidad", r: ["int", "cuant", "fis"], p: "Una cucharada o un frasco de miel fluyen igual de lento. Se mide con un viscosímetro." },
   { n: "Color", r: ["int", "cual", "fis"], p: "Una gota y un litro de aceite tienen el mismo color. En el aula lo describimos con palabras; con tablas de color (Munsell) o con un colorímetro también se puede medir." },
   { n: "Olor", r: ["int", "cual", "fis"], p: "Es una característica de la sustancia, no de la cantidad. En el aula lo describimos con el olfato; en laboratorios especiales se mide en unidades de olor (olfatometría)." },
   { n: "Brillo", r: ["int", "cual", "fis"], p: "Un trozo chico o grande de aluminio brilla igual. Lo describimos con la vista; el brillo de una superficie también se mide con un brillómetro, en unidades de brillo (GU)." },
