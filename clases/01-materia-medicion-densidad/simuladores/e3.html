@@ -46,8 +46,7 @@
     <a class="volver" href="index.html">← Clase 1</a>
     <a href="#corona">1 · La corona</a>
     <a href="#laboratorio">2 · Balanza y probeta</a>
-    <a href="#particulas">3 · Las partículas</a>
-    <a href="#flota">4 · ¿Flota o se hunde?</a>
+    <a href="../../../teoria/propiedades-de-la-materia/#flota">3 y 4 · Partículas y flotación (en la teoría)</a>
     <a href="#suelo">5 · Densidad del suelo</a>
     <a href="#problemas">6 · Problemas por grupo</a>
     <button type="button" id="tema">Tema oscuro</button>
@@ -128,40 +127,12 @@
   <p class="idea"><strong>Para pensar:</strong> en la tabla, el aceite y el hielo tienen la misma densidad (0,92 g/cm³), y el aluminio y el granito también (2,70 g/cm³). ¿Alcanza la densidad para saber de qué está hecho algo, o hace falta mirar otra propiedad?</p>
 </section>
 
-<!-- 3 · Partículas -->
+<!-- 3 y 4 · ahora en la teoría -->
 <section class="bloque" id="particulas">
-  <div class="titulo"><span class="num">3</span><h2>La densidad según el modelo cinético-corpuscular</h2></div>
-  <p class="pregunta">Las dos cajas tienen el mismo volumen. La densidad depende de dos cosas: <strong>cuántas partículas entran en ese lugar</strong> y <strong>cuánta masa tiene cada partícula</strong>. Compara dos materiales.</p>
-  <div class="cajas">
-    <div class="caja-part">
-      <div class="chips" id="chipsPartA" role="group" aria-label="Material de la caja izquierda"></div>
-      <div class="dibujo" aria-hidden="true"><svg id="svgPartA" viewBox="0 0 300 300"></svg></div>
-      <div class="lecturas" id="datosPartA"></div>
-    </div>
-    <div class="caja-part">
-      <div class="chips" id="chipsPartB" role="group" aria-label="Material de la caja derecha"></div>
-      <div class="dibujo" aria-hidden="true"><svg id="svgPartB" viewBox="0 0 300 300"></svg></div>
-      <div class="lecturas" id="datosPartB"></div>
-    </div>
-  </div>
-  <p class="idea" id="partComparacion"></p>
-  <p class="nota">La masa de cada partícula se indica comparada con la de un átomo de hidrógeno, que vale 1. El tono más oscuro indica partículas con más masa. El dibujo es plano y simplificado: en un sólido real las partículas están ordenadas en tres dimensiones.</p>
+  <div class="titulo"><span class="num">3</span><h2>Las partículas · ¿Flota o se hunde?</h2></div>
+  <p class="pregunta">Estos simuladores ahora están junto con la teoría: <a href="../../../teoria/propiedades-de-la-materia/#flota">¿Flota o se hunde?</a> (con ejercicios para decidir) y <a href="../../../teoria/propiedades-de-la-materia/#modelo">el modelo cinético-corpuscular y la densidad</a>.</p>
 </section>
-
-<!-- 4 · Flota -->
-<section class="bloque" id="flota">
-  <div class="titulo"><span class="num">4</span><h2>¿Flota o se hunde?</h2></div>
-  <p class="pregunta">Antes de tocar, escribe tu hipótesis. Un objeto flota si es menos denso que el líquido. Cuando flota, la parte sumergida es igual a d<sub>objeto</sub> ÷ d<sub>líquido</sub>.</p>
-  <div class="grid2">
-    <div class="controles">
-      <div><div class="nota" style="margin-bottom:6px">Objeto</div><div class="chips" id="chipsObjF" role="group" aria-label="Objeto"></div></div>
-      <div><div class="nota" style="margin-bottom:6px">Líquido</div><div class="chips" id="chipsLiqF" role="group" aria-label="Líquido"></div></div>
-      <div class="formula" id="flotaFormula" aria-live="polite"></div>
-    </div>
-    <div class="dibujo" aria-hidden="true"><svg id="svgFlota" viewBox="0 0 400 320"></svg></div>
-  </div>
-  <p class="idea"><strong>En el laboratorio:</strong> un huevo fresco se hunde en agua y flota si se le agrega bastante sal. Un cubito de hielo flota en agua y se hunde en alcohol. <strong>En el campo:</strong> antes de sembrar, las semillas se ponen en salmuera; las vacías o dañadas flotan y se descartan.</p>
-</section>
+<span id="flota"></span>
 
 <!-- 5 · Suelo -->
 <section class="bloque" id="suelo">
@@ -313,100 +284,6 @@ function dibujarGrafico() {
 $("#tablaRef").innerHTML = Object.entries(MATERIALES).filter(([k]) => !["salmuera"].includes(k)).map(([, mt]) => mt).sort((a, b) => a.d - b.d)
   .map(mt => `<tr><td>${mt.nombre}</td><td class="n">${fmtLibre(mt.d, 4)}</td><td class="nota">${mt.estado}</td></tr>`).join("");
 leer(); dibujarTabla(); dibujarGrafico();
-
-/* ---------- 3 · Partículas ---------- */
-// n: partículas por cm³ (en unidades de 10²² ); mp: masa de cada partícula comparada con la del hidrógeno.
-// d ≈ n · mp / 60,2. Los valores reproducen las densidades de la tabla.
-const PART = {
-  aire: { nombre: "Aire", n: 0.0025, mp: 29, estado: "gas" },
-  agua: { nombre: "Agua", n: 3.34, mp: 18, estado: "líquido" },
-  aluminio: { nombre: "Aluminio", n: 6.03, mp: 27, estado: "sólido" },
-  hierro: { nombre: "Hierro", n: 8.49, mp: 56, estado: "sólido" },
-  plomo: { nombre: "Plomo", n: 3.30, mp: 207, estado: "sólido" },
-  oro: { nombre: "Oro", n: 5.90, mp: 197, estado: "sólido" }
-};
-let partA = "agua", partB = "plomo";
-grupoChips($("#chipsPartA"), Object.entries(PART).map(([k, p]) => ({ texto: p.nombre, valor: k })), partA, v => { partA = v; dibujarParticulas(); });
-grupoChips($("#chipsPartB"), Object.entries(PART).map(([k, p]) => ({ texto: p.nombre, valor: k })), partB, v => { partB = v; dibujarParticulas(); });
-function cajaParticulas(k) {
-  const p = PART[k], L = 260, x0 = 20, y0 = 20;
-  const porFila = p.estado === "gas" ? 6 : Math.round(6 * Math.cbrt(p.n / 3.34));
-  const celda = L / porFila;
-  const oscuro = Math.min(1, Math.log(p.mp) / Math.log(210));
-  const tono = `hsl(210, 35%, ${78 - 55 * oscuro}%)`;
-  let s = `<rect x="${x0}" y="${y0}" width="${L}" height="${L}" fill="#fafaf7" stroke="#1d2320" stroke-width="2.5"/>`;
-  if (p.estado === "gas") {
-    s += `<circle cx="${x0 + L * 0.62}" cy="${y0 + L * 0.35}" r="${celda * 0.42}" fill="${tono}" stroke="#1d2320"/>`;
-  } else {
-    let semilla = 7;
-    const azar = () => { semilla = (semilla * 9301 + 49297) % 233280; return semilla / 233280; };
-    for (let i = 0; i < porFila; i++) for (let j = 0; j < porFila; j++) {
-      let cx = x0 + celda * (j + 0.5), cy = y0 + celda * (i + 0.5), r = celda * 0.47;
-      if (p.estado === "líquido") { cx += (azar() - 0.5) * celda * 0.35; cy += (azar() - 0.5) * celda * 0.35; r = celda * 0.4; }
-      s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${tono}" stroke="#1d2320" stroke-width=".8"/>`;
-    }
-  }
-  return { svg: s, porFila };
-}
-function dibujarParticulas() {
-  [["A", partA], ["B", partB]].forEach(([lado, k]) => {
-    const p = PART[k], { svg, porFila } = cajaParticulas(k);
-    $(`#svgPart${lado}`).innerHTML = svg;
-    const d = MATERIALES[k].d; // valor de la tabla; n · mp / 60,2 da casi lo mismo
-    $(`#datosPart${lado}`).innerHTML =
-      `<div class="lectura"><div class="k">Partículas por cm³</div><div class="v">${p.estado === "gas" ? "muy pocas" : fmtLibre(p.n, 2) + " × 10²²"}</div></div>
-       <div class="lectura"><div class="k">Masa de cada partícula</div><div class="v">${p.mp}</div></div>
-       <div class="lectura destacada"><div class="k">Densidad (d)</div><div class="v">${d < 0.01 ? fmtLibre(d, 4) : fmt(d, 2)} g/cm³</div></div>`;
-  });
-  const a = PART[partA], b = PART[partB];
-  let txt = "";
-  if (partA === partB) txt = "Es el mismo material: misma cantidad de partículas y misma masa de cada una.";
-  else if (a.estado === "gas" || b.estado === "gas") txt = `En un gas las partículas están muy separadas: en el mismo lugar entran unas mil veces menos que en un líquido o un sólido. Por eso su densidad es tan baja. (En el dibujo hay una sola partícula de aire; para que sea justo, por cada una tendría que haber unas 1300 de agua.)`;
-  else {
-    const rn = b.n / a.n, rm = b.mp / a.mp;
-    txt = `${b.nombre} tiene ${rn >= 1 ? fmt(rn, 1) + " veces más" : fmt(1 / rn, 1) + " veces menos"} partículas por cm³ que ${a.nombre.toLowerCase()}, y cada una tiene ${rm >= 1 ? fmt(rm, 1) + " veces más" : fmt(1 / rm, 1) + " veces menos"} masa. ` +
-      (partA === "agua" && partB === "plomo" || partA === "plomo" && partB === "agua" ? "El agua y el plomo tienen casi la misma cantidad de partículas en el mismo lugar: la diferencia de densidad viene de la masa de cada partícula. " : "") +
-      `Por eso la densidad de ${b.nombre.toLowerCase()} es unas ${fmt(MATERIALES[partB].d / MATERIALES[partA].d, 1)} veces la de ${a.nombre.toLowerCase()}.`;
-  }
-  $("#partComparacion").textContent = txt;
-}
-dibujarParticulas();
-
-/* ---------- 4 · Flota ---------- */
-const OBJ_F = {
-  corcho: MATERIALES.corcho, pino: MATERIALES.pino, parafina: MATERIALES.parafina, hielo: MATERIALES.hielo,
-  huevo: { nombre: "Huevo fresco", d: 1.07, color: "#f1e3c8" },
-  semLlena: { nombre: "Semilla sana", d: 1.15, color: "#c9a25a" },
-  semVana: { nombre: "Semilla vacía", d: 0.70, color: "#e3cf9e" },
-  pvc: MATERIALES.pvc, aluminio: MATERIALES.aluminio, plomo: MATERIALES.plomo
-};
-const LIQ_F = { agua: MATERIALES.agua, salmuera: MATERIALES.salmuera, aguaSal: MATERIALES.aguaSal, aceite: MATERIALES.aceite, alcohol: MATERIALES.alcohol, glicerina: MATERIALES.glicerina, mercurio: MATERIALES.mercurio };
-let objF = "hielo", liqF = "agua";
-grupoChips($("#chipsObjF"), Object.entries(OBJ_F).map(([k, o]) => ({ texto: o.nombre, valor: k })), objF, v => { objF = v; dibujarFlota(); });
-grupoChips($("#chipsLiqF"), Object.entries(LIQ_F).map(([k, l]) => ({ texto: l.nombre, valor: k })), liqF, v => { liqF = v; dibujarFlota(); });
-function dibujarFlota() {
-  const o = OBJ_F[objF], l = LIQ_F[liqF];
-  const frac = o.d / l.d, flota = frac < 1;
-  const x0 = 80, y0 = 40, w = 240, h = 240, sup = y0 + 70, t = 70;
-  let s = `<rect x="${x0}" y="${sup}" width="${w}" height="${y0 + h - sup}" fill="${l.color}" opacity=".85"/>`;
-  const oy = flota ? sup - t * (1 - frac) : y0 + h - t - 3, ox = x0 + w / 2 - t / 2;
-  if (objF === "huevo") s += `<ellipse cx="${ox + t / 2}" cy="${oy + t / 2}" rx="${t / 2.6}" ry="${t / 2}" fill="${o.color}" stroke="#333" stroke-width="1.5"/>`;
-  else if (objF.startsWith("sem")) s += `<ellipse cx="${ox + t / 2}" cy="${oy + t / 2}" rx="${t / 2}" ry="${t / 2.8}" fill="${o.color}" stroke="#333" stroke-width="1.5"/>`;
-  else s += `<rect x="${ox}" y="${oy}" width="${t}" height="${t}" rx="3" fill="${o.color}" stroke="#333" stroke-width="1.5"/>`;
-  s += `<line x1="${x0}" x2="${x0 + w}" y1="${sup}" y2="${sup}" stroke="#3a6f8f" stroke-width="1.5"/>`;
-  s += `<path d="M${x0} ${y0} V${y0 + h} H${x0 + w} V${y0}" fill="none" stroke="#555" stroke-width="3"/>`;
-  if (flota) {
-    s += `<line x1="${ox + t + 10}" x2="${ox + t + 10}" y1="${sup}" y2="${oy + t}" stroke="#2b7a4b" stroke-width="2"/>`;
-    s += `<text x="${ox + t + 16}" y="${(sup + oy + t) / 2 + 5}" font-size="14" fill="#2b7a4b">${fmt(frac * 100, 0)} % sumergido</text>`;
-  }
-  s += `<text x="200" y="22" text-anchor="middle" font-size="16" fill="#1d2320" font-weight="600">${flota ? "FLOTA" : "SE HUNDE"}</text>`;
-  $("#svgFlota").innerHTML = s;
-  $("#flotaFormula").innerHTML = `${o.nombre}: d = ${fmt(o.d, 2)} g/cm³ ${flota ? "<" : ">"} ${l.nombre}: d = ${fmt(l.d, 2)} g/cm³<br>` +
-    (flota ? `Flota. Parte sumergida = ${fmt(o.d, 2)} ÷ ${fmt(l.d, 2)} = <span class="res">${fmt(frac, 2)} → ${fmt(frac * 100, 0)} %</span>`
-           : `<span class="res">Se hunde</span>: el objeto es más denso que el líquido.`) +
-    (objF === "plomo" && liqF !== "mercurio" ? `<br>¿Qué densidad debería tener un líquido para que el plomo flote? Prueba con el mercurio.` : "");
-}
-dibujarFlota();
 
 /* ---------- 5 · Suelo ---------- */
 const D_PARTICULAS = 2.65; // densidad de las partículas minerales del suelo, g/cm³

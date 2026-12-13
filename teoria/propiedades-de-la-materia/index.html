@@ -29,6 +29,10 @@
 .formula { font-family: var(--font-mono); font-size: 18px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; display: inline-block; }
 .simul { font-size: 16px; }
 .pregunta { max-width: none; }
+.cajas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 700px) { .cajas { grid-template-columns: 1fr; } }
+.caja-part { display: grid; gap: 10px; }
+.caja-part .dibujo svg { max-width: 260px; margin: 0 auto; }
 .tarjetas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 760px) { .tarjetas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .tarjeta .pregunta-t { font-size: 13px; color: var(--muted); margin: 0; }
@@ -305,11 +309,66 @@
       <tr><td>Vidrio</td><td>2,50</td><td>Oro</td><td>19,3</td></tr>
     </tbody>
   </table>
-  <h3>¿Flota o se hunde?</h3>
-  <p>Un cuerpo flota en un líquido si su densidad es menor que la del líquido, y se hunde si es mayor. El hielo (0,92 g/cm³) flota en agua (1,00 g/cm³) y se hunde en alcohol (0,79 g/cm³).</p>
+  <h3 id="flota">¿Flota o se hunde?</h3>
+  <p>Un cuerpo flota en un líquido si su densidad es menor que la del líquido, y se hunde si es mayor. El hielo (0,92 g/cm³) flota en agua (1,00 g/cm³) y se hunde en alcohol (0,79 g/cm³). Cuando flota, la parte que queda sumergida es d<sub>objeto</sub> ÷ d<sub>líquido</sub>.</p>
+  <p class="pregunta">Elige un objeto y un líquido. Antes de mirar, piensa: ¿flotará o se hundirá?</p>
+  <div class="grid2">
+    <div class="controles">
+      <div><div class="nota" style="margin-bottom:6px">Objeto</div><div class="chips" id="chipsObjF" role="group" aria-label="Objeto"></div></div>
+      <div><div class="nota" style="margin-bottom:6px">Líquido</div><div class="chips" id="chipsLiqF" role="group" aria-label="Líquido"></div></div>
+      <div class="formula" id="flotaFormula" aria-live="polite"></div>
+    </div>
+    <div class="dibujo" aria-hidden="true"><svg id="svgFlota" viewBox="0 0 400 320"></svg></div>
+  </div>
+  <p class="idea"><strong>En el laboratorio:</strong> un huevo fresco se hunde en agua y flota si se le agrega bastante sal. Un cubito de hielo flota en agua y se hunde en alcohol. <strong>En el campo:</strong> antes de sembrar, las semillas se ponen en salmuera; las vacías o dañadas flotan y se descartan.</p>
+  <h3>¿Flota o se hunde? Ahora tú</h3>
+  <p class="pregunta">Usa la tabla de densidades de arriba y decide. Después comprueba.</p>
+  <div class="tarjetas" id="tarjetasFlota"></div>
+  <div class="fila-botones">
+    <button type="button" class="boton" id="corregirFlota">Comprobar</button>
+    <button type="button" class="boton sec" id="reiniciarFlota">Empezar de nuevo</button>
+    <span id="puntajeFlota" class="nota" aria-live="polite"></span>
+  </div>
+
+  <h3 id="modelo">El modelo cinético-corpuscular</h3>
+  <p>No podemos ver de qué está hecha la materia por dentro, pero los científicos construyeron un <strong>modelo</strong>, una representación que explica lo que observamos. Se llama <strong>cinético-corpuscular</strong>: <em>corpuscular</em> porque dice que la materia está formada por partículas (corpúsculos), y <em>cinético</em> porque esas partículas se mueven. Sus ideas principales son:</p>
+  <ol>
+    <li>Toda la materia está formada por <strong>partículas</strong> muy pequeñas, que no se ven ni con un microscopio común.</li>
+    <li>Entre las partículas hay <strong>espacio vacío</strong>.</li>
+    <li>Las partículas están en <strong>movimiento continuo</strong>. Cuanto mayor es la temperatura, más rápido se mueven.</li>
+    <li>Las partículas se <strong>atraen</strong> entre sí. Según cuánto se atraigan y cuánto se muevan, la materia está en estado sólido, líquido o gaseoso.</li>
+    <li>Todas las partículas de una misma sustancia son iguales, y las de sustancias distintas son diferentes (por ejemplo, en su masa).</li>
+  </ol>
+  <div class="dibujo"><svg class="sans" viewBox="0 0 720 270" role="img" aria-label="Las partículas en un sólido, un líquido y un gas">
+  <rect x="20" y="40" width="200" height="150" rx="6" fill="#fafaf7" stroke="#1d2320" stroke-width="2"/><circle cx="50" cy="70" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="50" cy="90" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="50" cy="110" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="50" cy="130" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="50" cy="150" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="50" cy="170" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="70" cy="70" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="70" cy="90" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="70" cy="110" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="70" cy="130" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="70" cy="150" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="70" cy="170" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="90" cy="70" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="90" cy="90" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="90" cy="110" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="90" cy="130" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="90" cy="150" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="90" cy="170" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="110" cy="70" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="110" cy="90" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="110" cy="110" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="110" cy="130" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="110" cy="150" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="110" cy="170" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="130" cy="70" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="130" cy="90" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="130" cy="110" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="130" cy="130" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="130" cy="150" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="130" cy="170" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="150" cy="70" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="150" cy="90" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="150" cy="110" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="150" cy="130" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="150" cy="150" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="150" cy="170" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="170" cy="70" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="170" cy="90" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="170" cy="110" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="170" cy="130" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="170" cy="150" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="170" cy="170" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="190" cy="70" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="190" cy="90" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="190" cy="110" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="190" cy="130" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="190" cy="150" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="190" cy="170" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><text x="120" y="26" text-anchor="middle" font-size="17" font-weight="600" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">Sólido</text><text x="120" y="212" text-anchor="middle" font-size="13.5" fill="#444" font-family="IBM Plex Sans, sans-serif">muy juntas y ordenadas;</text><text x="120" y="230" text-anchor="middle" font-size="13.5" fill="#444" font-family="IBM Plex Sans, sans-serif">solo vibran en su lugar</text>
+  <rect x="260" y="40" width="200" height="150" rx="6" fill="#fafaf7" stroke="#1d2320" stroke-width="2"/><circle cx="285.90371701673513" cy="110.35383380236762" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="306.95964133238465" cy="110.83136030876956" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="329.00576243286446" cy="106.5242308739185" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="344.105343932439" cy="112.69975265677168" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="366.0748321146241" cy="107.87464768837357" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="391.9651586840837" cy="109.76210806017959" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="410.6916916101951" cy="109.81082566959468" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="429.1125451243533" cy="107.20493139218819" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="289.07888526628153" cy="132.94436245714638" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="308.1854496830664" cy="131.93001484961192" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="329.37129180295676" cy="126.51225150581598" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="350.0658419702945" cy="130.72879666345054" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="366.4101412761257" cy="126.248094011758" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="390.9242178958316" cy="129.78199270932373" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="409.7505913925264" cy="133.03050240204385" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="429.7130358688896" cy="133.368789340671" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="287.1597072320059" cy="152.40727016788182" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="307.5569684484061" cy="153.48469377363617" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="331.0309332827043" cy="146.77963447784703" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="345.08775088160536" cy="147.7358955298651" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="371.7238411111856" cy="149.48929493301944" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="389.01318632693443" cy="148.40820958740403" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="408.05794387063247" cy="149.08693007075922" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="426.80728391016146" cy="150.68059285924292" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="288.6740143437616" cy="173.2336141667822" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="309.4558570930797" cy="173.43156480960013" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="330.85120453117406" cy="173.92791715895052" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="349.37018833730014" cy="167.30479697576857" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="370.88510026493014" cy="173.7170635784725" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="391.2375678760979" cy="170.5528600277946" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="409.71053616139363" cy="167.6889998694048" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="430.6528634421868" cy="170.5882588188103" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><text x="360" y="26" text-anchor="middle" font-size="17" font-weight="600" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">Líquido</text><text x="360" y="212" text-anchor="middle" font-size="13.5" fill="#444" font-family="IBM Plex Sans, sans-serif">juntas pero desordenadas;</text><text x="360" y="230" text-anchor="middle" font-size="13.5" fill="#444" font-family="IBM Plex Sans, sans-serif">se deslizan unas sobre otras</text>
+  <rect x="500" y="40" width="200" height="150" rx="6" fill="#fafaf7" stroke="#1d2320" stroke-width="2"/><circle cx="540" cy="70" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="650" cy="60" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="595" cy="110" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="670" cy="150" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="530" cy="165" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="620" cy="170" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><circle cx="570" cy="145" r="9" fill="#8fb3d1" stroke="#1d2320" stroke-width="1"/><text x="600" y="26" text-anchor="middle" font-size="17" font-weight="600" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">Gas</text><text x="600" y="212" text-anchor="middle" font-size="13.5" fill="#444" font-family="IBM Plex Sans, sans-serif">muy separadas;</text><text x="600" y="230" text-anchor="middle" font-size="13.5" fill="#444" font-family="IBM Plex Sans, sans-serif">se mueven en todas direcciones</text>
+</svg></div>
+
   <h3>La densidad según el modelo cinético-corpuscular</h3>
-  <p>La materia está formada por partículas. Un material es más denso cuando sus partículas tienen más masa o están más juntas, de modo que en el mismo volumen hay más masa.</p>
-  <p class="simul">Para saber más, en los libros abiertos de OpenStax (en español): <a href="https://openstax.org/books/qu%C3%ADmica-2ed/pages/1-4-mediciones" target="_blank" rel="noopener">Química 2ed, sección 1.4 «Mediciones»</a>; <a href="https://openstax.org/books/qu%C3%ADmica-2ed/pages/1-6-tratamiento-matematico-de-los-resultados-de-las-mediciones" target="_blank" rel="noopener">Química 2ed, sección 1.6 «Tratamiento matemático de los resultados de las mediciones»</a>.</p>
+  <p>Con este modelo podemos explicar la densidad. Si tomamos el mismo volumen de dos materiales, tendrá más masa (y será más denso) el que tenga:</p>
+  <ul>
+    <li><strong>más partículas en ese lugar</strong>, porque están más juntas (menos espacio vacío entre ellas), o</li>
+    <li><strong>partículas con más masa</strong> cada una.</li>
+  </ul>
+  <p>Por eso los gases son mucho menos densos que los líquidos y los sólidos: sus partículas están muy separadas, y en el mismo lugar hay muy pocas. Y por eso, al calentar un material, sus partículas se mueven más, se separan, el material ocupa más volumen y su densidad baja: el aire caliente es menos denso que el frío y sube, como en un globo aerostático.</p>
+  <p class="pregunta">Las dos cajas tienen el mismo volumen. La densidad depende de dos cosas: <strong>cuántas partículas entran en ese lugar</strong> y <strong>cuánta masa tiene cada partícula</strong>. Compara dos materiales.</p>
+  <div class="cajas">
+    <div class="caja-part">
+      <div class="chips" id="chipsPartA" role="group" aria-label="Material de la caja izquierda"></div>
+      <div class="dibujo" aria-hidden="true"><svg id="svgPartA" viewBox="0 0 300 300"></svg></div>
+      <div class="lecturas" id="datosPartA"></div>
+    </div>
+    <div class="caja-part">
+      <div class="chips" id="chipsPartB" role="group" aria-label="Material de la caja derecha"></div>
+      <div class="dibujo" aria-hidden="true"><svg id="svgPartB" viewBox="0 0 300 300"></svg></div>
+      <div class="lecturas" id="datosPartB"></div>
+    </div>
+  </div>
+  <p class="idea" id="partComparacion"></p>
+  <p class="nota">La masa de cada partícula se indica comparada con la de un átomo de hidrógeno, que vale 1. El tono más oscuro indica partículas con más masa. El dibujo es plano y simplificado: en un sólido real las partículas están ordenadas en tres dimensiones.</p>
+  <p class="nota">El agua es una excepción interesante: en el hielo las partículas quedan ordenadas dejando más espacio vacío que en el agua líquida. Por eso el hielo es menos denso que el agua y flota.</p>
+  <p class="simul">Para saber más, en los libros abiertos de OpenStax (en español): <a href="https://openstax.org/books/qu%C3%ADmica-2ed/pages/1-4-mediciones" target="_blank" rel="noopener">Química 2ed, sección 1.4 «Mediciones»</a>; <a href="https://openstax.org/books/qu%C3%ADmica-2ed/pages/9-5-la-teoria-cinetico-molecular" target="_blank" rel="noopener">Química 2ed, sección 9.5 «La teoría cinético-molecular»</a>; <a href="https://openstax.org/books/qu%C3%ADmica-2ed/pages/1-6-tratamiento-matematico-de-los-resultados-de-las-mediciones" target="_blank" rel="noopener">Química 2ed, sección 1.6 «Tratamiento matemático de los resultados de las mediciones»</a>.</p>
 </section>
 <section class="bloque teoria" id="temperatura">
   <div class="titulo"><span class="num">7</span><h2>Temperatura y tiempo</h2></div>
@@ -511,6 +570,117 @@ armarTarjetas($("#tarjetasCamb"), ITEMS_CAMB, PREG_CAMB);
 $("#corregirCamb").addEventListener("click", () => corregir($("#tarjetasCamb"), $("#puntajeCamb")));
 $("#reiniciarCamb").addEventListener("click", () => { armarTarjetas($("#tarjetasCamb"), ITEMS_CAMB, PREG_CAMB); $("#puntajeCamb").textContent = ""; });
 
+
+/* ---------- 3 · Partículas ---------- */
+// n: partículas por cm³ (en unidades de 10²² ); mp: masa de cada partícula comparada con la del hidrógeno.
+// d ≈ n · mp / 60,2. Los valores reproducen las densidades de la tabla.
+const PART = {
+  aire: { nombre: "Aire", n: 0.0025, mp: 29, estado: "gas" },
+  agua: { nombre: "Agua", n: 3.34, mp: 18, estado: "líquido" },
+  aluminio: { nombre: "Aluminio", n: 6.03, mp: 27, estado: "sólido" },
+  hierro: { nombre: "Hierro", n: 8.49, mp: 56, estado: "sólido" },
+  plomo: { nombre: "Plomo", n: 3.30, mp: 207, estado: "sólido" },
+  oro: { nombre: "Oro", n: 5.90, mp: 197, estado: "sólido" }
+};
+let partA = "agua", partB = "plomo";
+grupoChips($("#chipsPartA"), Object.entries(PART).map(([k, p]) => ({ texto: p.nombre, valor: k })), partA, v => { partA = v; dibujarParticulas(); });
+grupoChips($("#chipsPartB"), Object.entries(PART).map(([k, p]) => ({ texto: p.nombre, valor: k })), partB, v => { partB = v; dibujarParticulas(); });
+function cajaParticulas(k) {
+  const p = PART[k], L = 260, x0 = 20, y0 = 20;
+  const porFila = p.estado === "gas" ? 6 : Math.round(6 * Math.cbrt(p.n / 3.34));
+  const celda = L / porFila;
+  const oscuro = Math.min(1, Math.log(p.mp) / Math.log(210));
+  const tono = `hsl(210, 35%, ${78 - 55 * oscuro}%)`;
+  let s = `<rect x="${x0}" y="${y0}" width="${L}" height="${L}" fill="#fafaf7" stroke="#1d2320" stroke-width="2.5"/>`;
+  if (p.estado === "gas") {
+    s += `<circle cx="${x0 + L * 0.62}" cy="${y0 + L * 0.35}" r="${celda * 0.42}" fill="${tono}" stroke="#1d2320"/>`;
+  } else {
+    let semilla = 7;
+    const azar = () => { semilla = (semilla * 9301 + 49297) % 233280; return semilla / 233280; };
+    for (let i = 0; i < porFila; i++) for (let j = 0; j < porFila; j++) {
+      let cx = x0 + celda * (j + 0.5), cy = y0 + celda * (i + 0.5), r = celda * 0.47;
+      if (p.estado === "líquido") { cx += (azar() - 0.5) * celda * 0.35; cy += (azar() - 0.5) * celda * 0.35; r = celda * 0.4; }
+      s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${tono}" stroke="#1d2320" stroke-width=".8"/>`;
+    }
+  }
+  return { svg: s, porFila };
+}
+function dibujarParticulas() {
+  [["A", partA], ["B", partB]].forEach(([lado, k]) => {
+    const p = PART[k], { svg, porFila } = cajaParticulas(k);
+    $(`#svgPart${lado}`).innerHTML = svg;
+    const d = MATERIALES[k].d; // valor de la tabla; n · mp / 60,2 da casi lo mismo
+    $(`#datosPart${lado}`).innerHTML =
+      `<div class="lectura"><div class="k">Partículas por cm³</div><div class="v">${p.estado === "gas" ? "muy pocas" : fmtLibre(p.n, 2) + " × 10²²"}</div></div>
+       <div class="lectura"><div class="k">Masa de cada partícula</div><div class="v">${p.mp}</div></div>
+       <div class="lectura destacada"><div class="k">Densidad (d)</div><div class="v">${d < 0.01 ? fmtLibre(d, 4) : fmt(d, 2)} g/cm³</div></div>`;
+  });
+  const a = PART[partA], b = PART[partB];
+  let txt = "";
+  if (partA === partB) txt = "Es el mismo material: misma cantidad de partículas y misma masa de cada una.";
+  else if (a.estado === "gas" || b.estado === "gas") txt = `En un gas las partículas están muy separadas: en el mismo lugar entran unas mil veces menos que en un líquido o un sólido. Por eso su densidad es tan baja. (En el dibujo hay una sola partícula de aire; para que sea justo, por cada una tendría que haber unas 1300 de agua.)`;
+  else {
+    const rn = b.n / a.n, rm = b.mp / a.mp;
+    txt = `${b.nombre} tiene ${rn >= 1 ? fmt(rn, 1) + " veces más" : fmt(1 / rn, 1) + " veces menos"} partículas por cm³ que ${a.nombre.toLowerCase()}, y cada una tiene ${rm >= 1 ? fmt(rm, 1) + " veces más" : fmt(1 / rm, 1) + " veces menos"} masa. ` +
+      (partA === "agua" && partB === "plomo" || partA === "plomo" && partB === "agua" ? "El agua y el plomo tienen casi la misma cantidad de partículas en el mismo lugar: la diferencia de densidad viene de la masa de cada partícula. " : "") +
+      `Por eso la densidad de ${b.nombre.toLowerCase()} es unas ${fmt(MATERIALES[partB].d / MATERIALES[partA].d, 1)} veces la de ${a.nombre.toLowerCase()}.`;
+  }
+  $("#partComparacion").textContent = txt;
+}
+dibujarParticulas();
+
+/* ---------- 4 · Flota ---------- */
+const OBJ_F = {
+  corcho: MATERIALES.corcho, pino: MATERIALES.pino, parafina: MATERIALES.parafina, hielo: MATERIALES.hielo,
+  huevo: { nombre: "Huevo fresco", d: 1.07, color: "#f1e3c8" },
+  semLlena: { nombre: "Semilla sana", d: 1.15, color: "#c9a25a" },
+  semVana: { nombre: "Semilla vacía", d: 0.70, color: "#e3cf9e" },
+  pvc: MATERIALES.pvc, aluminio: MATERIALES.aluminio, plomo: MATERIALES.plomo
+};
+const LIQ_F = { agua: MATERIALES.agua, salmuera: MATERIALES.salmuera, aguaSal: MATERIALES.aguaSal, aceite: MATERIALES.aceite, alcohol: MATERIALES.alcohol, glicerina: MATERIALES.glicerina, mercurio: MATERIALES.mercurio };
+let objF = "hielo", liqF = "agua";
+grupoChips($("#chipsObjF"), Object.entries(OBJ_F).map(([k, o]) => ({ texto: o.nombre, valor: k })), objF, v => { objF = v; dibujarFlota(); });
+grupoChips($("#chipsLiqF"), Object.entries(LIQ_F).map(([k, l]) => ({ texto: l.nombre, valor: k })), liqF, v => { liqF = v; dibujarFlota(); });
+function dibujarFlota() {
+  const o = OBJ_F[objF], l = LIQ_F[liqF];
+  const frac = o.d / l.d, flota = frac < 1;
+  const x0 = 80, y0 = 40, w = 240, h = 240, sup = y0 + 70, t = 70;
+  let s = `<rect x="${x0}" y="${sup}" width="${w}" height="${y0 + h - sup}" fill="${l.color}" opacity=".85"/>`;
+  const oy = flota ? sup - t * (1 - frac) : y0 + h - t - 3, ox = x0 + w / 2 - t / 2;
+  if (objF === "huevo") s += `<ellipse cx="${ox + t / 2}" cy="${oy + t / 2}" rx="${t / 2.6}" ry="${t / 2}" fill="${o.color}" stroke="#333" stroke-width="1.5"/>`;
+  else if (objF.startsWith("sem")) s += `<ellipse cx="${ox + t / 2}" cy="${oy + t / 2}" rx="${t / 2}" ry="${t / 2.8}" fill="${o.color}" stroke="#333" stroke-width="1.5"/>`;
+  else s += `<rect x="${ox}" y="${oy}" width="${t}" height="${t}" rx="3" fill="${o.color}" stroke="#333" stroke-width="1.5"/>`;
+  s += `<line x1="${x0}" x2="${x0 + w}" y1="${sup}" y2="${sup}" stroke="#3a6f8f" stroke-width="1.5"/>`;
+  s += `<path d="M${x0} ${y0} V${y0 + h} H${x0 + w} V${y0}" fill="none" stroke="#555" stroke-width="3"/>`;
+  if (flota) {
+    s += `<line x1="${ox + t + 10}" x2="${ox + t + 10}" y1="${sup}" y2="${oy + t}" stroke="#2b7a4b" stroke-width="2"/>`;
+    s += `<text x="${ox + t + 16}" y="${(sup + oy + t) / 2 + 5}" font-size="14" fill="#2b7a4b">${fmt(frac * 100, 0)} % sumergido</text>`;
+  }
+  s += `<text x="200" y="22" text-anchor="middle" font-size="16" fill="#1d2320" font-weight="600">${flota ? "FLOTA" : "SE HUNDE"}</text>`;
+  $("#svgFlota").innerHTML = s;
+  $("#flotaFormula").innerHTML = `${o.nombre}: d = ${fmt(o.d, 2)} g/cm³ ${flota ? "<" : ">"} ${l.nombre}: d = ${fmt(l.d, 2)} g/cm³<br>` +
+    (flota ? `Flota. Parte sumergida = ${fmt(o.d, 2)} ÷ ${fmt(l.d, 2)} = <span class="res">${fmt(frac, 2)} → ${fmt(frac * 100, 0)} %</span>`
+           : `<span class="res">Se hunde</span>: el objeto es más denso que el líquido.`) +
+    (objF === "plomo" && liqF !== "mercurio" ? `<br>¿Qué densidad debería tener un líquido para que el plomo flote? Prueba con el mercurio.` : "");
+}
+dibujarFlota();
+
+
+/* ¿Flota o se hunde? (tarjetas) */
+const ITEMS_FLOTA = [
+  { n: "Corcho en agua", r: ["flota"], p: "Corcho 0,26 g/cm³ < agua 1,00 g/cm³: flota." },
+  { n: "Clavo de hierro en agua", r: ["hunde"], p: "Hierro 7,87 g/cm³ > agua 1,00 g/cm³: se hunde." },
+  { n: "Cubito de hielo en agua", r: ["flota"], p: "Hielo 0,92 g/cm³ < agua 1,00 g/cm³: flota." },
+  { n: "Cubito de hielo en alcohol", r: ["hunde"], p: "Hielo 0,92 g/cm³ > alcohol 0,79 g/cm³: se hunde." },
+  { n: "Gota de aceite en agua", r: ["flota"], p: "Aceite 0,92 g/cm³ < agua 1,00 g/cm³: queda arriba." },
+  { n: "Bolita de vidrio en agua", r: ["hunde"], p: "Vidrio 2,50 g/cm³ > agua 1,00 g/cm³: se hunde." },
+  { n: "Anillo de plata en agua", r: ["hunde"], p: "Plata 10,5 g/cm³ > agua 1,00 g/cm³: se hunde." },
+  { n: "Semilla vacía en salmuera", r: ["flota"], p: "Una semilla vacía (unos 0,70 g/cm³) es menos densa que la salmuera (1,10 g/cm³): flota y se descarta." }
+];
+const PREG_FLOTA = [{ titulo: "¿Qué pasa?", opciones: [{ texto: "Flota", valor: "flota" }, { texto: "Se hunde", valor: "hunde" }] }];
+armarTarjetas($("#tarjetasFlota"), ITEMS_FLOTA, PREG_FLOTA);
+$("#corregirFlota").addEventListener("click", () => corregir($("#tarjetasFlota"), $("#puntajeFlota")));
+$("#reiniciarFlota").addEventListener("click", () => { armarTarjetas($("#tarjetasFlota"), ITEMS_FLOTA, PREG_FLOTA); $("#puntajeFlota").textContent = ""; });
 
 (() => {
   const b = document.getElementById("tema"), raiz = document.documentElement;
