@@ -28,6 +28,12 @@
 .cuadro-saltos span.base { border-color: var(--accent); color: var(--accent); font-weight: 600; }
 .formula { font-family: var(--font-mono); font-size: 18px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; display: inline-block; }
 .simul { font-size: 16px; }
+.tarjeta .pregunta-t { font-size: 13px; color: var(--muted); margin: 0; }
+.magnitud { display: flex; gap: 6px; justify-content: center; margin: 6px 0; }
+.magnitud > div { display: grid; justify-items: center; gap: 4px; border: 2px dashed var(--accent); border-radius: 12px; padding: 8px 16px; }
+.mg-n { font-family: var(--font-mono); font-size: 40px; font-weight: 600; }
+.dibujo svg.sans text { font-family: "IBM Plex Sans", system-ui, sans-serif; }
+.mg-e { font-size: 14px; color: var(--muted); text-align: center; }
 </style>
 </head>
 <body>
@@ -40,7 +46,7 @@
   <div class="fila">
     <a href="../../index.html">← Todas las páginas</a>
     <a href="#corona">1 · La corona</a>
-    <a href="#propiedades">2 · Propiedades</a>
+    <a href="#propiedades">2 · Materia y propiedades</a>
     <a href="#unidades">3 · Unidades</a>
     <a href="#masa">4 · Masa</a>
     <a href="#longitud">5 · Longitud, superficie y volumen</a>
@@ -66,23 +72,142 @@
   <p class="simul">Para resolver el misterio tú mismo: <a href="../../clases/01-materia-medicion-densidad/simuladores/e3.html#corona">simulador de la densidad: el problema de la corona, resuelto</a>. Y para medir volúmenes como lo hizo Arquímedes: <a href="../../clases/01-materia-medicion-densidad/simuladores/e1.html#probeta">simulador del volumen por desplazamiento</a>.</p>
 </section>
 <section class="bloque teoria" id="propiedades">
-  <div class="titulo"><span class="num">2</span><h2>Magnitudes y propiedades de la materia</h2></div>
+  <div class="titulo"><span class="num">2</span><h2>¿Qué es la materia y qué podemos medir de ella?</h2></div>
   <p class="definicion">Materia es todo aquello que tiene masa y ocupa un lugar en el espacio (volumen).</p>
   <p>La magnitud que mide la cantidad de materia es la <strong>masa</strong>; la que mide el espacio que ocupa un cuerpo es el <strong>volumen</strong>.</p>
+  <div class="dibujo"><svg class="sans" viewBox="0 0 720 250" role="img" aria-label="Una piedra sobre la balanza tiene masa; la misma piedra en la probeta ocupa un volumen">
+  <text x="360" y="26" text-anchor="middle" font-size="19" font-weight="600" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">Materia = tiene masa + ocupa un lugar (volumen)</text>
+  <!-- balanza -->
+  <rect x="70" y="170" width="200" height="44" rx="8" fill="#dfe5e2" stroke="#333" stroke-width="2"/>
+  <rect x="120" y="182" width="100" height="22" rx="3" fill="#1d2320"/><text x="170" y="199" text-anchor="middle" font-size="15" fill="#7ee0a8" font-family="IBM Plex Mono, monospace">250 g</text>
+  <rect x="95" y="158" width="150" height="10" rx="3" fill="#9aa5a0" stroke="#333"/>
+  <path d="M140 158 q-6 -34 30 -40 q40 4 32 40 z" fill="#9a8f86" stroke="#333" stroke-width="2"/>
+  <text x="170" y="240" text-anchor="middle" font-size="16" fill="#1d2320" font-family="IBM Plex Sans, sans-serif"><tspan font-weight="600">Masa</tspan>: cantidad de materia (balanza, kg)</text>
+  <!-- probeta -->
+  <path d="M470 60 v150 a8 8 0 0 0 8 8 h64 a8 8 0 0 0 8 -8 v-150" fill="none" stroke="#333" stroke-width="2.5"/>
+  <line x1="462" y1="60" x2="558" y2="60" stroke="#333" stroke-width="2.5"/>
+  <rect x="472" y="125" width="76" height="91" fill="#6fb7e0" opacity=".7"/>
+  
+  <path d="M488 210 q-4 -26 22 -30 q30 3 24 30 z" fill="#9a8f86" stroke="#333" stroke-width="2"/>
+  <line x1="548" y1="150" x2="580" y2="150" stroke="#e0574f" stroke-dasharray="4 3"/><line x1="548" y1="125" x2="580" y2="125" stroke="#e0574f" stroke-dasharray="4 3"/>
+  <text x="586" y="155" font-size="14" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">antes</text><text x="586" y="130" font-size="14" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">después</text>
+  <text x="510" y="240" text-anchor="middle" font-size="16" fill="#1d2320" font-family="IBM Plex Sans, sans-serif"><tspan font-weight="600">Volumen</tspan>: lugar que ocupa (m³, cm³, L)</text>
+  <text x="360" y="120" text-anchor="middle" font-size="40" fill="#2f7d5b" font-family="IBM Plex Sans, sans-serif">+</text>
+</svg></div>
+
+  <h3 id="es-materia">¿Es materia o no?</h3>
+  <p class="pregunta">La regla de oro: para que algo sea materia tiene que <strong>tener masa</strong> y <strong>ocupar un lugar</strong> (tener volumen). Toca una opción en cada tarjeta y después comprueba.</p>
+  <div class="tarjetas" id="tarjetasMateria"></div>
+  <div class="fila-botones">
+    <button type="button" class="boton" id="corregirMateria">Comprobar</button>
+    <button type="button" class="boton sec" id="reiniciarMateria">Empezar de nuevo</button>
+    <span id="puntajeMateria" class="nota" aria-live="polite"></span>
+  </div>
+
+  <h3>Magnitudes: lo que podemos medir</h3>
   <p class="definicion">Magnitud es toda propiedad que se puede medir o calcular. Se expresa con un número (la cantidad) y una unidad de medida.</p>
-  <p>En <em>10 kg</em>, el 10 es la cantidad y kg es la unidad: por la unidad sabemos que se midió una masa. Ejemplos de magnitudes: masa, longitud, tiempo, temperatura, volumen, velocidad.</p>
+  <div class="magnitud" aria-label="10 kg: 10 es la cantidad y kg es la unidad">
+    <div><span class="mg-n">10</span><span class="mg-e">cantidad (número)</span></div>
+    <div><span class="mg-n">kg</span><span class="mg-e">unidad: dice qué se midió (masa)</span></div>
+  </div>
+  <p>Por la unidad sabemos que se midió una masa. Ejemplos de magnitudes: masa, longitud, tiempo, temperatura, volumen, velocidad.</p>
   <ul>
     <li><strong>Magnitudes fundamentales:</strong> se miden directamente: masa, longitud, tiempo y temperatura.</li>
     <li><strong>Magnitudes derivadas:</strong> se calculan a partir de las fundamentales: superficie (m²), volumen (m³) y densidad (d = m / V).</li>
   </ul>
+
   <h3>Propiedades de la materia</h3>
   <p>La materia se puede describir midiendo el valor de sus propiedades, y estas a su vez pueden diferenciar o no unas sustancias de otras.</p>
+  <p class="pregunta">Elige un material y cambia la cantidad. ¿Qué valores cambian y cuál queda igual?</p>
+  <div class="grid2">
+    <div class="controles">
+      <div class="chips" id="chipsMaterialProp" role="group" aria-label="Material"></div>
+      <div class="control">
+        <label for="cantidad">Volumen de la muestra <output id="cantidadOut"></output></label>
+        <input type="range" id="cantidad" min="1" max="500" step="1" value="50">
+      </div>
+      <div class="lecturas">
+        <div class="lectura"><div class="k">Masa (m): cambia</div><div class="v" id="propMasa"></div></div>
+        <div class="lectura"><div class="k">Volumen (V): cambia</div><div class="v" id="propVol"></div></div>
+        <div class="lectura destacada"><div class="k">m ÷ V: no cambia</div><div class="v" id="propCociente"></div></div>
+      </div>
+      <div class="formula" id="propFormula"></div>
+      <p class="idea">La masa y el volumen son <strong>propiedades extensivas</strong>: dependen de la cantidad de materia y no sirven para diferenciar una sustancia de otra. El cociente m ÷ V no cambia: es una <strong>propiedad intensiva</strong>, sirve para reconocer el material y se llama <strong>densidad</strong> (d). La trabajamos en la parte 6 de esta página.</p>
+    </div>
+    <div class="dibujo" aria-hidden="true"><svg id="svgProp" viewBox="0 0 360 300"></svg></div>
+  </div>
+
   <h3>Tres maneras de clasificar una propiedad</h3>
+  <div class="dibujo"><svg class="sans" viewBox="0 0 720 215" role="img" aria-label="Esquema: tres preguntas para clasificar una propiedad">
+  <rect x="285" y="6" width="150" height="34" rx="17" fill="#1d2320"/><text x="360" y="29" text-anchor="middle" font-size="16" fill="#fff" font-weight="600" font-family="IBM Plex Sans, sans-serif">Una propiedad</text>
+  <line x1="360" y1="40" x2="120" y2="62" stroke="#333" stroke-width="1.5"/><line x1="360" y1="40" x2="360" y2="62" stroke="#333" stroke-width="1.5"/><line x1="360" y1="40" x2="600" y2="62" stroke="#333" stroke-width="1.5"/>
+  <rect x="10" y="62" width="220" height="40" rx="8" fill="#2f7d5b"/><text x="120.0" y="88" text-anchor="middle" font-size="15" fill="#fff" font-weight="600" font-family="IBM Plex Sans, sans-serif">¿Depende de la cantidad?</text>
+  <line x1="120.0" y1="102" x2="65" y2="130" stroke="#333" stroke-width="1.5"/><line x1="120.0" y1="102" x2="175" y2="130" stroke="#333" stroke-width="1.5"/>
+  <text x="65" y="122" text-anchor="end" font-size="13" fill="#555" font-family="IBM Plex Sans, sans-serif">sí</text><text x="175" y="122" font-size="13" fill="#555" font-family="IBM Plex Sans, sans-serif">no</text>
+  <rect x="10" y="130" width="105" height="34" rx="6" fill="#eef6f1" stroke="#2f7d5b"/><text x="62.5" y="152" text-anchor="middle" font-size="15" font-weight="600" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">Extensiva</text>
+  <rect x="125" y="130" width="105" height="34" rx="6" fill="#eef6f1" stroke="#2f7d5b"/><text x="177.5" y="152" text-anchor="middle" font-size="15" font-weight="600" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">Intensiva</text>
+  <text x="62.5" y="184" text-anchor="middle" font-size="12.5" fill="#555" font-family="IBM Plex Sans, sans-serif">masa,</text><text x="62.5" y="200" text-anchor="middle" font-size="12.5" fill="#555" font-family="IBM Plex Sans, sans-serif">volumen</text>
+  <text x="177.5" y="184" text-anchor="middle" font-size="12.5" fill="#555" font-family="IBM Plex Sans, sans-serif">densidad,</text><text x="177.5" y="200" text-anchor="middle" font-size="12.5" fill="#555" font-family="IBM Plex Sans, sans-serif">color</text>
+  <rect x="250" y="62" width="220" height="40" rx="8" fill="#2f7d5b"/><text x="360.0" y="88" text-anchor="middle" font-size="15" fill="#fff" font-weight="600" font-family="IBM Plex Sans, sans-serif">¿Número y unidad?</text>
+  <line x1="360.0" y1="102" x2="305" y2="130" stroke="#333" stroke-width="1.5"/><line x1="360.0" y1="102" x2="415" y2="130" stroke="#333" stroke-width="1.5"/>
+  <text x="305" y="122" text-anchor="end" font-size="13" fill="#555" font-family="IBM Plex Sans, sans-serif">sí</text><text x="415" y="122" font-size="13" fill="#555" font-family="IBM Plex Sans, sans-serif">no</text>
+  <rect x="250" y="130" width="105" height="34" rx="6" fill="#eef6f1" stroke="#2f7d5b"/><text x="302.5" y="152" text-anchor="middle" font-size="15" font-weight="600" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">Cuantitativa</text>
+  <rect x="365" y="130" width="105" height="34" rx="6" fill="#eef6f1" stroke="#2f7d5b"/><text x="417.5" y="152" text-anchor="middle" font-size="15" font-weight="600" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">Cualitativa</text>
+  <text x="302.5" y="184" text-anchor="middle" font-size="12.5" fill="#555" font-family="IBM Plex Sans, sans-serif">masa,</text><text x="302.5" y="200" text-anchor="middle" font-size="12.5" fill="#555" font-family="IBM Plex Sans, sans-serif">densidad</text>
+  <text x="417.5" y="184" text-anchor="middle" font-size="12.5" fill="#555" font-family="IBM Plex Sans, sans-serif">color,</text><text x="417.5" y="200" text-anchor="middle" font-size="12.5" fill="#555" font-family="IBM Plex Sans, sans-serif">olor</text>
+  <rect x="490" y="62" width="220" height="40" rx="8" fill="#2f7d5b"/><text x="600.0" y="88" text-anchor="middle" font-size="15" fill="#fff" font-weight="600" font-family="IBM Plex Sans, sans-serif">¿Cambia la sustancia?</text>
+  <line x1="600.0" y1="102" x2="545" y2="130" stroke="#333" stroke-width="1.5"/><line x1="600.0" y1="102" x2="655" y2="130" stroke="#333" stroke-width="1.5"/>
+  <text x="545" y="122" text-anchor="end" font-size="13" fill="#555" font-family="IBM Plex Sans, sans-serif">sí</text><text x="655" y="122" font-size="13" fill="#555" font-family="IBM Plex Sans, sans-serif">no</text>
+  <rect x="490" y="130" width="105" height="34" rx="6" fill="#eef6f1" stroke="#2f7d5b"/><text x="542.5" y="152" text-anchor="middle" font-size="15" font-weight="600" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">Química</text>
+  <rect x="605" y="130" width="105" height="34" rx="6" fill="#eef6f1" stroke="#2f7d5b"/><text x="657.5" y="152" text-anchor="middle" font-size="15" font-weight="600" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">Física</text>
+  <text x="542.5" y="184" text-anchor="middle" font-size="12.5" fill="#555" font-family="IBM Plex Sans, sans-serif">arde,</text><text x="542.5" y="200" text-anchor="middle" font-size="12.5" fill="#555" font-family="IBM Plex Sans, sans-serif">se oxida</text>
+  <text x="657.5" y="184" text-anchor="middle" font-size="12.5" fill="#555" font-family="IBM Plex Sans, sans-serif">densidad,</text><text x="657.5" y="200" text-anchor="middle" font-size="12.5" fill="#555" font-family="IBM Plex Sans, sans-serif">T. de fusión</text>
+</svg></div>
   <ul>
     <li><strong>Extensiva (general)</strong> si depende de la cantidad de materia: masa, volumen, longitud. No sirve para diferenciar una sustancia de otra. <strong>Intensiva (específica)</strong> si no depende de la cantidad de materia: densidad, temperatura de fusión, color, brillo. Permite diferenciar sustancias.</li>
     <li><strong>Cuantitativa</strong> si se mide con un número y una unidad (es una magnitud): masa, volumen, densidad. <strong>Cualitativa</strong> si se describe con palabras o con los sentidos: sabor, olor, suavidad, brillo.</li>
-    <li><strong>Física</strong> si se observa sin que cambie la sustancia; <strong>química</strong> si aparece cuando la sustancia reacciona y se forman sustancias nuevas, como la combustibilidad o la oxidación.</li>
+    <li><strong>Física</strong> si se observa sin que cambie la sustancia; <strong>química</strong> si aparece cuando la sustancia reacciona y se forman sustancias nuevas, como la combustibilidad o la oxidación. Todas las propiedades químicas son intensivas.</li>
   </ul>
+  <div class="tabla-wrap"><table>
+    <thead><tr><th></th><th>Cuantitativa</th><th>Cualitativa</th></tr></thead>
+    <tbody>
+      <tr><th>Extensiva</th><td>masa, volumen, longitud de un alambre</td><td>no hay: para saber «cuánto» hay que medir</td></tr>
+      <tr><th>Intensiva</th><td>densidad, temperatura de fusión, temperatura de ebullición, solubilidad</td><td>color, olor, brillo, estado a temperatura ambiente, combustibilidad</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Clasifica estas propiedades</h3>
+  <p class="pregunta">Cada propiedad se clasifica de tres maneras: si depende o no de la cantidad (extensiva o intensiva), si se puede medir con un número y una unidad (cuantitativa) o no (cualitativa), y si se manifiesta sin cambiar la sustancia (física) o cuando reacciona (química).</p>
+  <div class="tarjetas" id="tarjetasProp"></div>
+  <div class="fila-botones">
+    <button type="button" class="boton" id="corregirProp">Comprobar</button>
+    <button type="button" class="boton sec" id="reiniciarProp">Empezar de nuevo</button>
+    <span id="puntajeProp" class="nota" aria-live="polite"></span>
+  </div>
+  <h3>Las propiedades intensivas identifican sustancias</h3>
+  <p class="pregunta">Dos muestras de la misma sustancia, grandes o chicas, tienen las mismas propiedades intensivas. Por eso sirven para reconocer qué es una sustancia. La masa de la muestra, en cambio, no ayuda. Valores a 1 atm de presión.</p>
+  <div class="tabla-wrap"><table id="tablaSust"></table></div>
+  <div class="idea">
+    <strong>Muestra misteriosa</strong>
+    <p id="misTxt"></p>
+    <div class="fila-botones">
+      <label for="misSel" style="font-weight:600">¿Qué sustancia es?</label>
+      <select id="misSel"></select>
+      <button type="button" class="boton" id="misComp">Comprobar</button>
+      <button type="button" class="boton sec" id="misOtra">Otra muestra</button>
+    </div>
+    <p class="nota" id="misRes" aria-live="polite"></p>
+  </div>
+
+  <h3>Cambios físicos y cambios químicos</h3>
+  <p class="pregunta">En un cambio físico la sustancia sigue siendo la misma. En un cambio químico se forman sustancias nuevas. Las propiedades químicas se manifiestan justamente en los cambios químicos.</p>
+  <div class="tarjetas" id="tarjetasCamb"></div>
+  <div class="fila-botones">
+    <button type="button" class="boton" id="corregirCamb">Comprobar</button>
+    <button type="button" class="boton sec" id="reiniciarCamb">Empezar de nuevo</button>
+    <span id="puntajeCamb" class="nota" aria-live="polite"></span>
+  </div>
+  <p class="nota">Recuerda: las propiedades cuantitativas se llaman <strong>magnitudes</strong>: necesitan una unidad de medida. En el laboratorio nunca se prueba el sabor de una sustancia.</p>
 </section>
 <section class="bloque teoria" id="unidades">
   <div class="titulo"><span class="num">3</span><h2>Unidades de medición</h2></div>
@@ -167,7 +292,182 @@
 </section>
 </main>
 <footer>Ciencias Naturales – Química · 1.er año · Ing. Agr. Silvina C. Prieto</footer>
+<script src="../../clases/01-materia-medicion-densidad/simuladores/comun.js"></script>
 <script>
+/* ---------- Tarjetas para clasificar (una o dos preguntas por tarjeta) ---------- */
+function armarTarjetas(contenedor, items, preguntas) {
+  contenedor.innerHTML = "";
+  items.forEach(it => {
+    const t = document.createElement("div");
+    t.className = "tarjeta";
+    t.innerHTML = `<div class="nombre">${it.n}</div>`;
+    preguntas.forEach((pr, q) => {
+      if (pr.titulo) { const p = document.createElement("p"); p.className = "pregunta-t"; p.textContent = pr.titulo; t.appendChild(p); }
+      const caja = document.createElement("div");
+      caja.className = "opciones"; caja.dataset.q = q; caja.dataset.correcta = it.r[q];
+      pr.opciones.forEach(op => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "chip"; b.textContent = op.texto; b.dataset.valor = op.valor;
+        b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", () => {
+          $$(".chip", caja).forEach(c => c.setAttribute("aria-pressed", "false"));
+          b.setAttribute("aria-pressed", "true");
+          t.classList.remove("bien", "mal");
+          $(".porque", t).classList.add("oculto");
+        });
+        caja.appendChild(b);
+      });
+      t.appendChild(caja);
+    });
+    const p = document.createElement("p"); p.className = "porque oculto"; p.textContent = it.p; t.appendChild(p);
+    contenedor.appendChild(t);
+  });
+}
+function corregir(contenedor, salida) {
+  let bien = 0, completas = 0;
+  const tarjetas = $$(".tarjeta", contenedor);
+  tarjetas.forEach(t => {
+    t.classList.remove("bien", "mal");
+    const cajas = $$(".opciones", t);
+    const elegidos = cajas.map(c => $('.chip[aria-pressed="true"]', c));
+    if (elegidos.some(e => !e)) return;
+    completas++;
+    const ok = cajas.every((c, i) => elegidos[i].dataset.valor === c.dataset.correcta);
+    if (ok) bien++;
+    t.classList.add(ok ? "bien" : "mal");
+    $(".porque", t).classList.remove("oculto");
+  });
+  salida.textContent = completas < tarjetas.length
+    ? `${bien} bien de ${completas} completas. Faltan ${tarjetas.length - completas}.`
+    : `${bien} de ${tarjetas.length} bien.`;
+}
+
+/* ---------- 2 · ¿Es materia? ---------- */
+const ITEMS_MATERIA = [
+  { n: "Aire", r: ["si"], p: "Tiene masa (la pelota gana masa al inflarla) y ocupa lugar (la pelota crece)." },
+  { n: "Luz", r: ["no"], p: "No tiene masa ni ocupa lugar: es energía." },
+  { n: "Agua de la canilla", r: ["si"], p: "Tiene masa y ocupa lugar en el vaso." },
+  { n: "Sonido", r: ["no"], p: "Es una vibración que viaja a través de la materia; no es materia." },
+  { n: "Semilla de soja", r: ["si"], p: "Tiene masa y ocupa lugar." },
+  { n: "Calor", r: ["no"], p: "Es energía que pasa de un cuerpo caliente a uno frío." },
+  { n: "Humo", r: ["si"], p: "Son gases y partículas muy chicas: tienen masa y ocupan lugar." },
+  { n: "Sombra", r: ["no"], p: "Es una zona donde no llega la luz." },
+  { n: "Perfume que se siente en el aula", r: ["si"], p: "Son partículas del perfume que viajan por el aire." },
+  { n: "Suelo de un lote", r: ["si"], p: "Partículas minerales, materia orgánica, agua y aire: todo es materia." }
+];
+const PREG_MATERIA = [{ opciones: [{ texto: "Es materia", valor: "si" }, { texto: "No es materia", valor: "no" }] }];
+armarTarjetas($("#tarjetasMateria"), ITEMS_MATERIA, PREG_MATERIA);
+$("#corregirMateria").addEventListener("click", () => corregir($("#tarjetasMateria"), $("#puntajeMateria")));
+$("#reiniciarMateria").addEventListener("click", () => { armarTarjetas($("#tarjetasMateria"), ITEMS_MATERIA, PREG_MATERIA); $("#puntajeMateria").textContent = ""; });
+
+/* ---------- 3 · Propiedades ---------- */
+const MAT_PROP = ["aluminio", "hierro", "pino", "agua", "aceite"];
+let matProp = "aluminio";
+grupoChips($("#chipsMaterialProp"), MAT_PROP.map(k => ({ texto: MATERIALES[k].nombre, valor: k })), matProp, v => { matProp = v; dibujarProp(); });
+$("#cantidad").addEventListener("input", dibujarProp);
+function dibujarProp() {
+  const mt = MATERIALES[matProp];
+  const V = Number($("#cantidad").value);
+  const masa = mt.d * V;
+  $("#cantidadOut").textContent = `${V} cm³`;
+  $("#propMasa").textContent = `${fmt(masa, 1)} g`;
+  $("#propVol").textContent = `${V} cm³`;
+  $("#propCociente").textContent = `${fmt(mt.d, 2)} g/cm³`;
+  $("#propFormula").innerHTML = `m ÷ V = ${fmt(masa, 1)} g ÷ ${V} cm³ = <span class="res">${fmt(mt.d, 2)} g/cm³</span>`;
+  const svg = $("#svgProp");
+  const lado = Math.cbrt(V);
+  const L = lado * 150 / Math.cbrt(500);
+  let html = `<text x="180" y="24" text-anchor="middle" font-size="16" fill="#1d2320" font-weight="600">${mt.nombre}</text>`;
+  if (mt.estado === "sólido") {
+    const x0 = 180 - L / 2 - L * 0.2, y0 = 260 - L, d = L * 0.4;
+    html += `<polygon points="${x0},${y0} ${x0 + d},${y0 - d * 0.6} ${x0 + d + L},${y0 - d * 0.6} ${x0 + L},${y0}" fill="${mt.color}" stroke="#333" stroke-width="1.5" opacity=".85"/>`;
+    html += `<polygon points="${x0 + L},${y0} ${x0 + L + d},${y0 - d * 0.6} ${x0 + L + d},${y0 + L - d * 0.6} ${x0 + L},${y0 + L}" fill="${mt.color}" stroke="#333" stroke-width="1.5" opacity=".65"/>`;
+    html += `<rect x="${x0}" y="${y0}" width="${L}" height="${L}" fill="${mt.color}" stroke="#333" stroke-width="1.5"/>`;
+    html += `<text x="${x0 + L / 2}" y="${y0 + L + 24}" text-anchor="middle" font-size="14" fill="#1d2320">arista ${fmt(lado, 2)} cm</text>`;
+  } else {
+    const w = 170, h = 220, x0 = 95, y0 = 40, nivel = h * V / 500;
+    html += `<rect x="${x0}" y="${y0 + h - nivel}" width="${w}" height="${nivel}" fill="${mt.color}" opacity=".85"/>`;
+    html += `<path d="M${x0} ${y0} V${y0 + h} H${x0 + w} V${y0}" fill="none" stroke="#555" stroke-width="3"/>`;
+    for (let k = 100; k <= 500; k += 100) {
+      const y = y0 + h - h * k / 500;
+      html += `<line x1="${x0}" x2="${x0 + 18}" y1="${y}" y2="${y}" stroke="#555"/><text x="${x0 + 24}" y="${y + 5}" font-size="13" fill="#555">${k} mL</text>`;
+    }
+  }
+  svg.innerHTML = html;
+}
+dibujarProp();
+
+const ITEMS_PROP = [
+  { n: "Masa", r: ["ext", "cuant", "fis"], p: "Más material, más masa. Se mide con la balanza, en g o kg." },
+  { n: "Volumen", r: ["ext", "cuant", "fis"], p: "Más material, más lugar ocupado. Se mide en m³, dm³ o cm³ (y, como capacidad, en L o mL)." },
+  { n: "Longitud de un alambre", r: ["ext", "cuant", "fis"], p: "Más alambre, más largo. Se mide en m o cm." },
+  { n: "Densidad", r: ["int", "cuant", "fis"], p: "Un clavo y una viga de hierro tienen la misma densidad: 7,87 g/cm³." },
+  { n: "Temperatura de fusión", r: ["int", "cuant", "fis"], p: "El hielo se funde a 0 °C, sea un cubito o un bloque." },
+  { n: "Temperatura de ebullición", r: ["int", "cuant", "fis"], p: "El agua pura hierve a unos 100 °C, sea una taza o una olla." },
+  { n: "Solubilidad en agua", r: ["int", "cuant", "fis"], p: "Se mide en gramos de sustancia por 100 g de agua: a 25 °C se disuelven 36,5 g de sal de mesa, sea cual sea la cantidad de agua." },
+  { n: "Color", r: ["int", "cual", "fis"], p: "Una gota y un litro de aceite tienen el mismo color. Se describe, no se mide con una unidad." },
+  { n: "Olor", r: ["int", "cual", "fis"], p: "Es una característica de la sustancia, no de la cantidad." },
+  { n: "Brillo", r: ["int", "cual", "fis"], p: "Un trozo chico o grande de aluminio brilla igual." },
+  { n: "Suavidad", r: ["int", "cual", "fis"], p: "Se describe al tacto; no tiene unidad de medida." },
+  { n: "Sabor", r: ["int", "cual", "fis"], p: "Es cualitativa. En el laboratorio nunca se prueba una sustancia." },
+  { n: "Estado a temperatura ambiente", r: ["int", "cual", "fis"], p: "El mercurio es líquido a temperatura ambiente, sea una gota o un frasco. Se describe con palabras: sólido, líquido o gas." },
+  { n: "Combustibilidad (arde en presencia de oxígeno)", r: ["int", "cual", "quim"], p: "La madera arde, sea una astilla o un tronco. Al arder se forman sustancias nuevas: es una propiedad química." },
+  { n: "Oxidación del hierro", r: ["int", "cual", "quim"], p: "El hierro se combina con el oxígeno del aire húmedo y forma óxido de hierro. Es una propiedad química del hierro, no de su cantidad." },
+  { n: "Reacción del sodio con el agua", r: ["int", "cual", "quim"], p: "El sodio metálico reacciona con violencia con el agua y forma hidrógeno gaseoso e hidróxido de sodio: se forman sustancias nuevas." }
+];
+const PREG_PROP = [
+  { titulo: "¿Depende de la cantidad?", opciones: [{ texto: "Sí: extensiva", valor: "ext" }, { texto: "No: intensiva", valor: "int" }] },
+  { titulo: "¿Se mide con número y unidad?", opciones: [{ texto: "Sí: cuantitativa", valor: "cuant" }, { texto: "No: cualitativa", valor: "cual" }] },
+  { titulo: "¿La sustancia cambia al manifestarla?", opciones: [{ texto: "No: física", valor: "fis" }, { texto: "Sí: química", valor: "quim" }] }
+];
+armarTarjetas($("#tarjetasProp"), ITEMS_PROP, PREG_PROP);
+$("#corregirProp").addEventListener("click", () => corregir($("#tarjetasProp"), $("#puntajeProp")));
+$("#reiniciarProp").addEventListener("click", () => { armarTarjetas($("#tarjetasProp"), ITEMS_PROP, PREG_PROP); $("#puntajeProp").textContent = ""; });
+
+/* Propiedades intensivas e identificación de sustancias (Whitten, tabla 1.2) */
+const SUST = [
+  { n: "Ácido acético", pf: 16.6, pe: 118.1, d: "1,05" }, { n: "Benceno", pf: 5.5, pe: 80.1, d: "0,879" },
+  { n: "Hierro", pf: 1530, pe: 3000, d: "7,86" }, { n: "Cloruro de sodio", pf: 801, pe: 1473, d: "2,16" },
+  { n: "Agua", pf: 0, pe: 100, d: "1,00" }, { n: "Metano", pf: -182.5, pe: -161.5, d: "0,000667" },
+  { n: "Oxígeno", pf: -218.8, pe: -183.0, d: "0,00133" }
+];
+const num = x => String(x).replace(".", ",").replace("-", "−");
+$("#tablaSust").innerHTML = "<thead><tr><th>Sustancia</th><th>T. de fusión (°C)</th><th>T. de ebullición (°C)</th><th>Densidad (g/cm³)</th></tr></thead><tbody>" +
+  SUST.map(x => `<tr><td>${x.n}</td><td>${num(x.pf)}</td><td>${num(x.pe)}</td><td>${x.d}</td></tr>`).join("") + "</tbody>";
+let mis = 0;
+$("#misSel").innerHTML = '<option value="">Elige una sustancia</option>' + SUST.map((x, i) => `<option value="${i}">${x.n}</option>`).join("");
+function nuevaMuestra() {
+  mis = Math.floor(Math.random() * SUST.length);
+  const masa = Math.round(20 + Math.random() * 480);
+  $("#misTxt").innerHTML = `Masa de la muestra: <strong>${masa} g</strong> · Temperatura de fusión: <strong>${num(SUST[mis].pf)} °C</strong> · Temperatura de ebullición: <strong>${num(SUST[mis].pe)} °C</strong>`;
+  $("#misSel").value = ""; $("#misRes").textContent = "";
+}
+$("#misComp").addEventListener("click", () => {
+  if ($("#misSel").value === "") { $("#misRes").textContent = "Elige una sustancia primero."; return; }
+  const ok = Number($("#misSel").value) === mis;
+  $("#misRes").innerHTML = (ok ? "<strong>Correcto.</strong> " : `<strong>No.</strong> Es ${SUST[mis].n.toLowerCase()}. `) +
+    "Se reconoce por sus temperaturas de fusión y de ebullición: son propiedades intensivas y valen lo mismo para 1 g que para 1 kg. La masa de la muestra es extensiva y no sirve para identificarla.";
+});
+$("#misOtra").addEventListener("click", nuevaMuestra);
+nuevaMuestra();
+
+/* Cambios físicos y químicos (Whitten, sección 1.5) */
+const ITEMS_CAMB = [
+  { n: "Fundir un cubito de hielo", r: ["fis"], p: "El agua sigue siendo agua: solo cambia de estado." },
+  { n: "Quemar una hoja de papel", r: ["quim"], p: "Se forman sustancias nuevas (ceniza y gases): el papel ya no está." },
+  { n: "Oxidarse un clavo de hierro", r: ["quim"], p: "El hierro se combina con el oxígeno y forma óxido de hierro." },
+  { n: "Disolver sal en agua", r: ["fis"], p: "Si se evapora el agua se recupera la sal: no se formó una sustancia nueva." },
+  { n: "Hervir agua", r: ["fis"], p: "El vapor sigue siendo agua (H₂O)." },
+  { n: "Cocinar un huevo", r: ["quim"], p: "Las proteínas del huevo cambian y no vuelven a ser como antes." },
+  { n: "Romper un vidrio", r: ["fis"], p: "Los trozos siguen siendo el mismo vidrio." },
+  { n: "Arder una cinta de magnesio", r: ["quim"], p: "El magnesio se combina con el oxígeno y forma óxido de magnesio, un polvo blanco, y libera luz y calor." }
+];
+const PREG_CAMB = [{ titulo: "¿Cambio físico o químico?", opciones: [{ texto: "Físico", valor: "fis" }, { texto: "Químico: se forman sustancias nuevas", valor: "quim" }] }];
+armarTarjetas($("#tarjetasCamb"), ITEMS_CAMB, PREG_CAMB);
+$("#corregirCamb").addEventListener("click", () => corregir($("#tarjetasCamb"), $("#puntajeCamb")));
+$("#reiniciarCamb").addEventListener("click", () => { armarTarjetas($("#tarjetasCamb"), ITEMS_CAMB, PREG_CAMB); $("#puntajeCamb").textContent = ""; });
+
+
 (() => {
   const b = document.getElementById("tema"), raiz = document.documentElement;
   let t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
