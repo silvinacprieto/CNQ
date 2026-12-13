@@ -307,7 +307,7 @@
       <strong>1. La masa queda igual (20 g) y cambia el volumen</strong>
       <div class="control">
         <label for="simV">Volumen <output id="simVOut"></output></label>
-        <input type="range" id="simV" min="2" max="20" step="1" value="2">
+        <input type="range" id="simV" min="1" max="20" step="1" value="1">
       </div>
       <div class="dibujo" aria-hidden="true"><svg class="sans" id="svgSimV" viewBox="0 0 300 220"></svg></div>
       <div class="formula" id="formSimV"></div>
@@ -601,6 +601,8 @@ $("#reiniciarCamb").addEventListener("click", () => { armarTarjetas($("#tarjetas
 
 
 /* ¿Cómo cambia la densidad? (masa constante / volumen constante) */
+// Misma escala en los dos dibujos: la arista crece con la raíz cúbica del volumen.
+const ESCALA = 52;
 function cuboSVG(lado, puntos) {
   const L = lado, x = 150 - L / 2 - L * 0.15, y = 200 - L, d = L * 0.3;
   let s = `<polygon points="${x},${y} ${x + d},${y - d * 0.6} ${x + d + L},${y - d * 0.6} ${x + L},${y}" fill="#d6e4ef" stroke="#1d2320" stroke-width="1.5"/>`;
@@ -609,20 +611,20 @@ function cuboSVG(lado, puntos) {
   const cols = Math.ceil(Math.sqrt(puntos)), filas = Math.ceil(puntos / cols);
   for (let k = 0; k < puntos; k++) {
     const i = Math.floor(k / cols), enFila = Math.min(cols, puntos - i * cols), j = k - i * cols;
-    s += `<circle cx="${x + L * (j + 0.5) / enFila}" cy="${y + L * (i + 0.5) / filas}" r="${Math.min(5, L / cols / 3)}" fill="#2f5f8a"/>`;
+    s += `<circle cx="${x + L * (j + 0.5) / enFila}" cy="${y + L * (i + 0.5) / filas}" r="${Math.max(2.5, Math.min(5, L / cols / 3))}" fill="#2f5f8a"/>`;
   }
   return s;
 }
 function simVol() {
   const V = Number($("#simV").value), m = 20, d = m / V;
   $("#simVOut").textContent = `${V} cm³`;
-  $("#svgSimV").innerHTML = cuboSVG(60 * Math.cbrt(V / 2), 20) + `<text x="150" y="20" text-anchor="middle" font-size="15" fill="#1d2320">m = 20 g (20 puntos)</text>`;
+  $("#svgSimV").innerHTML = cuboSVG(ESCALA * Math.cbrt(V), 20) + `<text x="150" y="20" text-anchor="middle" font-size="15" fill="#1d2320">m = 20 g (20 puntos)</text>`;
   $("#formSimV").innerHTML = `d = m / V<br>d = 20 g ÷ ${V} cm³<br>d = <span class="res">${fmt(d, 2)} g/cm³</span>`;
 }
 function simMasa() {
   const m = Number($("#simM").value), V = 1, d = m / V;
   $("#simMOut").textContent = `${m} g`;
-  $("#svgSimM").innerHTML = cuboSVG(110, m) + `<text x="150" y="20" text-anchor="middle" font-size="15" fill="#1d2320">V = 1 cm³ (cada punto, 1 g)</text>`;
+  $("#svgSimM").innerHTML = cuboSVG(ESCALA * Math.cbrt(V), m) + `<text x="150" y="20" text-anchor="middle" font-size="15" fill="#1d2320">V = 1 cm³ (cada punto, 1 g)</text>`;
   $("#formSimM").innerHTML = `d = m / V<br>d = ${m} g ÷ 1 cm³<br>d = <span class="res">${fmt(d, 2)} g/cm³</span>`;
 }
 $("#simV").addEventListener("input", simVol); $("#simM").addEventListener("input", simMasa);
