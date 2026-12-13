@@ -69,8 +69,8 @@
     <a href="#unidades">3 · Unidades</a>
     <a href="#masa">4 · Masa</a>
     <a href="#longitud">5 · Longitud, superficie y volumen</a>
-    <a href="#densidad">6 · Densidad</a>
-    <a href="#temperatura">7 · Temperatura y tiempo</a>
+    <a href="#temperatura">6 · Temperatura y tiempo</a>
+    <a href="#densidad">7 · Densidad</a>
     <a href="#resumen">8 · Resumen</a>
     <a href="../../herramientas/resolver-problemas/">Herramientas</a>
     <button type="button" id="tema">Tema oscuro</button>
@@ -151,7 +151,7 @@
         <div class="lectura destacada"><div class="k">Valor de m ÷ V: siempre el mismo</div><div class="v" id="propCociente"></div></div>
       </div>
       <div class="formula" id="propFormula"></div>
-      <p class="idea">Mira los <strong>valores</strong> (los números que da la medición). El valor de la masa y el valor del volumen cambian cuando cambia la cantidad de materia: son <strong>propiedades extensivas</strong> y no sirven para diferenciar una sustancia de otra. El valor de m ÷ V es siempre el mismo para el mismo material, tengas 10 g o 500 g: es una <strong>propiedad intensiva</strong>, sirve para reconocer el material y se llama <strong>densidad</strong> (d). La trabajamos en la parte 6 de esta página.</p>
+      <p class="idea">Mira los <strong>valores</strong> (los números que da la medición). El valor de la masa y el valor del volumen cambian cuando cambia la cantidad de materia: son <strong>propiedades extensivas</strong> y no sirven para diferenciar una sustancia de otra. El valor de m ÷ V es siempre el mismo para el mismo material, tengas 10 g o 500 g: es una <strong>propiedad intensiva</strong>, sirve para reconocer el material y se llama <strong>densidad</strong> (d). La trabajamos en la parte 7 de esta página.</p>
     </div>
     <div class="dibujo" aria-hidden="true"><svg id="svgProp" viewBox="0 0 360 300"></svg></div>
   </div>
@@ -303,8 +303,26 @@
   <p>Los cuerpos irregulares, como una piedra o la corona de Arquímedes, no tienen fórmula: su volumen se mide por el <strong>agua que desplazan</strong> al sumergirlos.</p>
   <p>Las fórmulas para calcular perímetros, áreas y volúmenes están en <a href="../../herramientas/resolver-problemas/#geometria">herramientas: geometría básica</a>.</p>
 </section>
+<section class="bloque teoria" id="temperatura">
+  <div class="titulo"><span class="num">6</span><h2>Temperatura y tiempo</h2></div>
+  <h3>¿Por qué la temperatura es importante en química?</h3>
+  <p>Muchas propiedades de las sustancias se miden o se informan a una temperatura determinada. Algunas <strong>son</strong> temperaturas, como el <strong>punto de fusión</strong> y el <strong>punto de ebullición</strong>. Otras <strong>cambian con la temperatura</strong>: la densidad de un material no es la misma en frío que en caliente, y la cantidad de sal o de azúcar que se puede disolver en agua (la solubilidad) también depende de la temperatura. Por eso, en el laboratorio vamos a medir la temperatura muy seguido, y en las tablas siempre se indica a qué temperatura se midió cada dato.</p>
+  <p>La temperatura se mide con un <strong>termómetro</strong>, y hay tres escalas que vas a encontrar:</p>
+  <table class="tabla">
+    <thead><tr><th>Escala</th><th>Unidad</th><th>¿Dónde se usa?</th><th>El agua se congela a</th><th>El agua hierve a</th></tr></thead>
+    <tbody>
+      <tr><td>Kelvin</td><td>kelvin (K)</td><td>Es la unidad del SI y del SIMELA; se usa en ciencia.</td><td>273 K</td><td>373 K</td></tr>
+      <tr><td>Celsius o centígrada</td><td>grado Celsius (°C)</td><td>Es la que usamos todos los días y en el laboratorio.</td><td>0 °C</td><td>100 °C</td></tr>
+      <tr><td>Fahrenheit</td><td>grado Fahrenheit (°F)</td><td>Se usa sobre todo en Estados Unidos; aparece en algunas publicaciones.</td><td>32 °F</td><td>212 °F</td></tr>
+    </tbody>
+  </table>
+  <p>Para pasar de grados Celsius a kelvin se suma 273: <span style="font-family:var(--font-mono)">K = °C + 273</span>. Por ejemplo, 25 °C = 298 K. El kelvin se escribe sin el signo de grados.</p>
+  <h3>El tiempo</h3>
+  <p>Muchos fenómenos y muchas técnicas de laboratorio requieren <strong>medir tiempos</strong>: cuánto tarda en disolverse una sustancia, en hervir un líquido o en completarse una reacción, o cuánto tiempo hay que calentar o mezclar una muestra. La unidad de tiempo del SI y del SIMELA es el <strong>segundo (s)</strong>; también se usan minutos, horas y días: 1 día = 24 h; 1 h = 60 min; 1 min = 60 s.</p>
+  <p class="idea">¿Por qué conocer las unidades del SI? Porque los libros y las publicaciones científicas de todo el mundo usan el Sistema Internacional. Así, un dato medido en la Argentina se entiende igual en cualquier otro país.</p>
+</section>
 <section class="bloque teoria" id="densidad">
-  <div class="titulo"><span class="num">6</span><h2>Densidad</h2></div>
+  <div class="titulo"><span class="num">7</span><h2>Densidad</h2></div>
   <p class="definicion">La densidad es la masa que hay en cada unidad de volumen de un material.</p>
   <p><span class="formula">d = m / V</span></p>
   <p>Se expresa en g/cm³ (o g/mL) y en el SI en kg/m³. Es una <strong>propiedad intensiva</strong>: su valor es el mismo, haya poca o mucha cantidad de material. Si cortas un bloque de cobre por la mitad, la masa y el volumen se reducen a la mitad, pero la densidad sigue siendo la misma. Por eso la densidad sirve para <strong>identificar materiales</strong>, como hizo Arquímedes con la corona.</p>
@@ -428,11 +446,7 @@
   <p class="nota">El agua es una excepción interesante: en el hielo las partículas quedan ordenadas dejando más espacio vacío que en el agua líquida. Por eso el hielo es menos denso que el agua y flota.</p>
   <p class="simul">Para saber más, en los libros abiertos de OpenStax (en español): <a href="https://openstax.org/books/qu%C3%ADmica-2ed/pages/1-4-mediciones" target="_blank" rel="noopener">Química 2ed, sección 1.4 «Mediciones»</a>; <a href="https://openstax.org/books/qu%C3%ADmica-2ed/pages/9-5-la-teoria-cinetico-molecular" target="_blank" rel="noopener">Química 2ed, sección 9.5 «La teoría cinético-molecular»</a>; <a href="https://openstax.org/books/qu%C3%ADmica-2ed/pages/1-6-tratamiento-matematico-de-los-resultados-de-las-mediciones" target="_blank" rel="noopener">Química 2ed, sección 1.6 «Tratamiento matemático de los resultados de las mediciones»</a>.</p>
 </section>
-<section class="bloque teoria" id="temperatura">
-  <div class="titulo"><span class="num">7</span><h2>Temperatura y tiempo</h2></div>
-  <p>La <strong>temperatura</strong> dice cuán caliente o frío está algo. Se mide con el termómetro. En la escala Celsius (°C), el agua se congela a 0 °C y hierve a 100 °C. En el SI se usa la escala Kelvin (K), en la que la temperatura más baja es 0 K; su unidad se llama kelvin y no lleva signo de grados.</p>
-  <p>La unidad de <strong>tiempo</strong> del SI y métrica es el segundo (s). También se usan minutos, horas, días y años: 1 día = 24 h; 1 h = 60 min; 1 min = 60 s.</p>
-</section>
+
 <section class="bloque teoria" id="resumen">
   <div class="titulo"><span class="num">8</span><h2>Ideas que debes dominar</h2></div>
   <ul>
@@ -441,6 +455,7 @@
     <li>La masa se mide en kg (SI), g y mg. El peso es una fuerza, P = m · g, y se mide en newtons (N): depende de la gravedad del lugar.</li>
     <li>El perímetro es la longitud del contorno; la superficie, la extensión de una figura (m²); el volumen, el espacio que ocupa un cuerpo (m³).</li>
     <li>El volumen de los cuerpos irregulares se mide por desplazamiento de agua. 1 L = 1 dm³; 1 mL = 1 cm³.</li>
+    <li>Muchas propiedades dependen de la <strong>temperatura</strong> (punto de fusión y de ebullición, densidad, solubilidad). Se mide en °C; en el SI, en kelvin: K = °C + 273. El tiempo se mide en segundos (s).</li>
     <li>Las unidades <strong>se calculan, no se inventan</strong>: se multiplican, se dividen y se simplifican igual que los números (<a href="../../herramientas/resolver-problemas/#dimensional">análisis dimensional</a>).</li>
     <li>Densidad: <strong>d = m / V</strong>, en g/cm³. Es intensiva e identifica materiales. Un cuerpo flota si es menos denso que el líquido.</li>
   </ul>
