@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sustancias puras y mezclas · Teoría</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../clases/01-materia-medicion-densidad/simuladores/estilo.css">
+<style>
+.teoria { display: grid; gap: 12px; font-size: 18px; line-height: 1.6; }
+.teoria p, .teoria ul, .teoria ol { margin: 0; }
+.teoria h3 { font-family: var(--font-display); font-size: 21px; margin: 10px 0 0; }
+.definicion { border-left: 6px solid var(--accent); background: var(--bg); padding: 12px 16px; border-radius: 0 10px 10px 0; font-size: 19px; font-weight: 600; }
+.recuadro { border: 1px solid var(--line); background: var(--bg); border-radius: 12px; padding: 12px 16px; }
+.recuadro.atencion { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 10%, var(--surface)); }
+.tabla { border-collapse: collapse; width: 100%; font-size: 16px; }
+.tabla th, .tabla td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+.tabla th { background: var(--bg); }
+.pasos { display: grid; gap: 8px; counter-reset: paso; padding: 0; list-style: none; }
+.pasos li { counter-increment: paso; display: grid; grid-template-columns: 44px 1fr; gap: 10px; align-items: start; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+.pasos li::before { content: counter(paso); font-family: var(--font-mono); font-size: 22px; color: var(--accent); text-align: center; }
+.pasos li b { display: block; font-size: 19px; }
+.ejemplo { font-size: 16px; color: var(--muted); display: block; margin-top: 2px; }
+.dibujo svg.sans text { font-family: "IBM Plex Sans", system-ui, sans-serif; }
+.simul a { font-weight: 600; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="kicker">CIENCIAS NATURALES – QUÍMICA · 1.ER AÑO · TEORÍA</div>
+  <h1>Sustancias puras y mezclas</h1>
+  <p class="lead">La teoría que vemos en clase sobre la clasificación de la materia: sustancias puras (elementos y compuestos) y mezclas (homogéneas y heterogéneas), y los tipos de mezclas: soluciones, coloides y suspensiones.</p>
+</header>
+
+<nav class="secciones" aria-label="Partes">
+  <div class="fila">
+    <a href="../../index.html">← Todas las páginas</a>
+    <a href="#clasificacion">1 · Clasificación</a>
+    <a href="#sustancias">2 · Sustancias puras</a>
+    <a href="#mezclas">3 · Mezclas</a>
+    <a href="#particulas">4 · Con partículas</a>
+    <a href="#tipos">5 · Soluciones, coloides y suspensiones</a>
+    <a href="#leche">6 · La leche</a>
+    <a href="#resumen">7 · Resumen</a>
+    <button type="button" id="tema">Tema oscuro</button>
+  </div>
+</nav>
+
+<main>
+<section class="bloque teoria" id="clasificacion">
+  <div class="titulo"><span class="num">1</span><h2>¿Cómo se clasifica la materia?</h2></div>
+  <p>Casi todo lo que encontramos a nuestro alrededor es una <strong>mezcla</strong>. Para estudiar la materia, los químicos la clasifican así:</p>
+  <table class="tabla">
+    <thead><tr><th colspan="2">Sustancias puras</th><th colspan="2">Mezclas</th></tr></thead>
+    <tbody>
+      <tr><td colspan="2">Composición fija; sus propiedades no varían. No se pueden separar en sustancias más simples por métodos físicos.</td><td colspan="2">Composición variable; cada componente conserva sus propiedades. Se pueden separar en sustancias puras por métodos físicos.</td></tr>
+      <tr><th>Elementos</th><th>Compuestos</th><th>Homogéneas</th><th>Heterogéneas</th></tr>
+      <tr><td>No se pueden descomponer en sustancias más sencillas por cambios químicos.</td><td>Se pueden descomponer en sustancias más simples por cambios químicos, siempre en proporción definida.</td><td>Tienen la misma composición en todas sus partes; sus componentes no se distinguen.</td><td>No tienen la misma composición en todas sus partes; sus componentes se pueden distinguir.</td></tr>
+      <tr><td>oro, cobre, oxígeno</td><td>agua, sal de mesa, nitrato de sodio</td><td>agua con sal, aire, nitrox</td><td>arena en agua, sopa de verduras</td></tr>
+    </tbody>
+  </table>
+  <p>Las <strong>mezclas</strong> se separan en sustancias puras con <strong>cambios físicos</strong> (filtrar, evaporar, usar un imán). Los <strong>compuestos</strong> se descomponen en elementos solo con <strong>cambios químicos</strong>.</p>
+</section>
+
+<section class="bloque teoria" id="sustancias">
+  <div class="titulo"><span class="num">2</span><h2>Las sustancias puras: elementos y compuestos</h2></div>
+  <p class="definicion">Una sustancia (o sustancia pura) es un tipo particular de materia que no se puede descomponer ni purificar por medios físicos. Cada sustancia tiene propiedades características que la diferencian de cualquier otra.</p>
+  <p>Por ejemplo, el agua purificada tiene siempre la misma composición y las mismas propiedades, venga del mar, de un río o de un jugo: se congela a 0 °C y hierve a 100 °C (a 1 atm).</p>
+  <ul>
+    <li><strong>Compuesto:</strong> sustancia que se puede descomponer en otras más sencillas por medios químicos, siempre en la misma proporción en masa. Es una sustancia pura formada por dos o más elementos diferentes en proporción fija. Por ejemplo, al pasar corriente eléctrica por el agua (electrólisis, un cambio químico), se obtienen hidrógeno y oxígeno, siempre en la proporción 11,1 % y 88,9 % en masa.</li>
+    <li><strong>Elemento:</strong> sustancia que no se puede descomponer en otras más sencillas mediante cambios químicos. El hidrógeno y el oxígeno que salen del agua ya no se pueden seguir descomponiendo: son elementos. Otros ejemplos: nitrógeno, plata, aluminio, cobre, oro y azufre.</li>
+  </ul>
+  <p><strong>Ley de las proporciones definidas</strong> (o de la composición constante): muestras diferentes de cualquier compuesto puro contienen los mismos elementos en la misma proporción en masa.</p>
+  <p>Las propiedades de un compuesto son totalmente diferentes de las de los elementos que lo forman: la sal de mesa (cloruro de sodio) se forma con sodio, un metal que reacciona con violencia con el agua, y cloro, un gas venenoso de color verde pálido.</p>
+</section>
+
+<section class="bloque teoria" id="mezclas">
+  <div class="titulo"><span class="num">3</span><h2>Las mezclas</h2></div>
+  <p class="definicion">Una mezcla resulta de la combinación de dos o más sustancias puras en la que cada sustancia conserva su propia composición y sus propiedades.</p>
+  <ul>
+    <li><strong>Mezcla heterogénea:</strong> sus partes no son uniformes; distintas porciones tienen propiedades diferentes que se distinguen. Por ejemplo, sal y carbón, una sopa de verduras o un corte de carne.</li>
+    <li><strong>Mezcla homogénea</strong> (también llamada <strong>solución</strong>): tiene propiedades uniformes en todas sus partes. Por ejemplo, agua con sal, el aire limpio o algunas aleaciones metálicas.</li>
+  </ul>
+  <p>En <strong>cualquier mezcla</strong>: 1) la composición puede variar (se puede preparar agua con poca o con mucha sal), y 2) cada componente conserva sus propiedades. Por eso se pueden separar por medios físicos: la sal disuelta en agua se recupera evaporando el agua; una mezcla de sal y arena se separa disolviendo la sal, filtrando la arena y evaporando el agua; el hierro mezclado con azufre se separa con un imán.</p>
+</section>
+
+<section class="bloque teoria" id="particulas">
+  <div class="titulo"><span class="num">4</span><h2>Sustancias y mezclas con el modelo de partículas</h2></div>
+  <p>Con la <a href="../propiedades-de-la-materia/#modelo">teoría cinético-corpuscular</a> representamos los átomos con esferas: cada color y tamaño es un tipo de átomo, y las esferas unidas forman una molécula. Así se reconoce qué hay en cada dibujo:</p>
+  <div class="dibujo"><svg class="sans" viewBox="0 0 720 240" role="img" aria-label="Partículas de un elemento, un compuesto, una mezcla homogénea y una heterogénea">
+  <rect x="10" y="40" width="160" height="130" rx="6" fill="#fafaf7" stroke="#1d2320" stroke-width="2"/><circle cx="35" cy="65" r="12" fill="#4f7fc4" stroke="#1d2320" stroke-width="1"/><circle cx="75" cy="70" r="12" fill="#4f7fc4" stroke="#1d2320" stroke-width="1"/><circle cx="120" cy="62" r="12" fill="#4f7fc4" stroke="#1d2320" stroke-width="1"/><circle cx="150" cy="95" r="12" fill="#4f7fc4" stroke="#1d2320" stroke-width="1"/><circle cx="50" cy="110" r="12" fill="#4f7fc4" stroke="#1d2320" stroke-width="1"/><circle cx="98" cy="108" r="12" fill="#4f7fc4" stroke="#1d2320" stroke-width="1"/><circle cx="135" cy="140" r="12" fill="#4f7fc4" stroke="#1d2320" stroke-width="1"/><circle cx="40" cy="150" r="12" fill="#4f7fc4" stroke="#1d2320" stroke-width="1"/><circle cx="85" cy="148" r="12" fill="#4f7fc4" stroke="#1d2320" stroke-width="1"/><text x="90" y="28" text-anchor="middle" font-size="15" font-weight="600" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">Elemento</text><text x="90" y="190" text-anchor="middle" font-size="12.5" fill="#444" font-family="IBM Plex Sans, sans-serif">un solo tipo de átomo</text>
+  <rect x="190" y="40" width="160" height="130" rx="6" fill="#fafaf7" stroke="#1d2320" stroke-width="2"/><circle cx="220" cy="68" r="13" fill="#ffffff" stroke="#1d2320" stroke-width="1"/><circle cx="236" cy="76" r="8" fill="#c3c3c3" stroke="#1d2320" stroke-width="1"/><circle cx="285" cy="70" r="13" fill="#ffffff" stroke="#1d2320" stroke-width="1"/><circle cx="301" cy="78" r="8" fill="#c3c3c3" stroke="#1d2320" stroke-width="1"/><circle cx="250" cy="110" r="13" fill="#ffffff" stroke="#1d2320" stroke-width="1"/><circle cx="266" cy="118" r="8" fill="#c3c3c3" stroke="#1d2320" stroke-width="1"/><circle cx="318" cy="112" r="13" fill="#ffffff" stroke="#1d2320" stroke-width="1"/><circle cx="334" cy="120" r="8" fill="#c3c3c3" stroke="#1d2320" stroke-width="1"/><circle cx="220" cy="145" r="13" fill="#ffffff" stroke="#1d2320" stroke-width="1"/><circle cx="236" cy="153" r="8" fill="#c3c3c3" stroke="#1d2320" stroke-width="1"/><circle cx="285" cy="148" r="13" fill="#ffffff" stroke="#1d2320" stroke-width="1"/><circle cx="301" cy="156" r="8" fill="#c3c3c3" stroke="#1d2320" stroke-width="1"/><text x="270" y="28" text-anchor="middle" font-size="15" font-weight="600" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">Compuesto</text><text x="270" y="190" text-anchor="middle" font-size="12.5" fill="#444" font-family="IBM Plex Sans, sans-serif">átomos distintos unidos</text><text x="270" y="207" text-anchor="middle" font-size="12.5" fill="#444" font-family="IBM Plex Sans, sans-serif">en proporción fija</text>
+  <rect x="370" y="40" width="160" height="130" rx="6" fill="#fafaf7" stroke="#1d2320" stroke-width="2"/><circle cx="398" cy="65" r="13" fill="#ffffff" stroke="#1d2320" stroke-width="1"/><circle cx="413" cy="73" r="8" fill="#c3c3c3" stroke="#1d2320" stroke-width="1"/><circle cx="448" cy="70" r="12" fill="#4f7fc4" stroke="#1d2320" stroke-width="1"/><circle cx="495" cy="65" r="13" fill="#ffffff" stroke="#1d2320" stroke-width="1"/><circle cx="510" cy="73" r="8" fill="#c3c3c3" stroke="#1d2320" stroke-width="1"/><circle cx="420" cy="105" r="12" fill="#4f7fc4" stroke="#1d2320" stroke-width="1"/><circle cx="475" cy="102" r="13" fill="#ffffff" stroke="#1d2320" stroke-width="1"/><circle cx="490" cy="110" r="8" fill="#c3c3c3" stroke="#1d2320" stroke-width="1"/><circle cx="398" cy="145" r="12" fill="#4f7fc4" stroke="#1d2320" stroke-width="1"/><circle cx="448" cy="140" r="13" fill="#ffffff" stroke="#1d2320" stroke-width="1"/><circle cx="463" cy="148" r="8" fill="#c3c3c3" stroke="#1d2320" stroke-width="1"/><circle cx="498" cy="145" r="12" fill="#4f7fc4" stroke="#1d2320" stroke-width="1"/><text x="450" y="28" text-anchor="middle" font-size="15" font-weight="600" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">Mezcla homogénea</text><text x="450" y="190" text-anchor="middle" font-size="12.5" fill="#444" font-family="IBM Plex Sans, sans-serif">dos sustancias repartidas</text><text x="450" y="207" text-anchor="middle" font-size="12.5" fill="#444" font-family="IBM Plex Sans, sans-serif">en forma pareja</text>
+  <rect x="550" y="40" width="160" height="130" rx="6" fill="#fafaf7" stroke="#1d2320" stroke-width="2"/><circle cx="572" cy="60" r="11" fill="#4f7fc4" stroke="#1d2320" stroke-width="1"/><circle cx="572" cy="82" r="11" fill="#4f7fc4" stroke="#1d2320" stroke-width="1"/><circle cx="601" cy="60" r="11" fill="#4f7fc4" stroke="#1d2320" stroke-width="1"/><circle cx="601" cy="82" r="11" fill="#4f7fc4" stroke="#1d2320" stroke-width="1"/><circle cx="630" cy="60" r="11" fill="#4f7fc4" stroke="#1d2320" stroke-width="1"/><circle cx="630" cy="82" r="11" fill="#4f7fc4" stroke="#1d2320" stroke-width="1"/><circle cx="659" cy="60" r="11" fill="#4f7fc4" stroke="#1d2320" stroke-width="1"/><circle cx="659" cy="82" r="11" fill="#4f7fc4" stroke="#1d2320" stroke-width="1"/><circle cx="688" cy="60" r="11" fill="#4f7fc4" stroke="#1d2320" stroke-width="1"/><circle cx="688" cy="82" r="11" fill="#4f7fc4" stroke="#1d2320" stroke-width="1"/><circle cx="578" cy="128" r="13" fill="#ffffff" stroke="#1d2320" stroke-width="1"/><circle cx="593" cy="136" r="8" fill="#c3c3c3" stroke="#1d2320" stroke-width="1"/><circle cx="630" cy="132" r="13" fill="#ffffff" stroke="#1d2320" stroke-width="1"/><circle cx="645" cy="140" r="8" fill="#c3c3c3" stroke="#1d2320" stroke-width="1"/><circle cx="675" cy="126" r="13" fill="#ffffff" stroke="#1d2320" stroke-width="1"/><circle cx="690" cy="134" r="8" fill="#c3c3c3" stroke="#1d2320" stroke-width="1"/><circle cx="602" cy="152" r="13" fill="#ffffff" stroke="#1d2320" stroke-width="1"/><circle cx="617" cy="160" r="8" fill="#c3c3c3" stroke="#1d2320" stroke-width="1"/><circle cx="655" cy="152" r="13" fill="#ffffff" stroke="#1d2320" stroke-width="1"/><circle cx="670" cy="160" r="8" fill="#c3c3c3" stroke="#1d2320" stroke-width="1"/><text x="630" y="28" text-anchor="middle" font-size="15" font-weight="600" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">Mezcla heterogénea</text><text x="630" y="190" text-anchor="middle" font-size="12.5" fill="#444" font-family="IBM Plex Sans, sans-serif">las sustancias quedan</text><text x="630" y="207" text-anchor="middle" font-size="12.5" fill="#444" font-family="IBM Plex Sans, sans-serif">en zonas separadas</text>
+</svg></div>
+  <ul>
+    <li><strong>¿Cuántas sustancias hay?</strong> Cuento cuántos tipos distintos de partículas (átomos sueltos o moléculas) aparecen. Uno solo: sustancia pura. Dos o más: mezcla.</li>
+    <li><strong>¿Elemento o compuesto?</strong> Si la partícula tiene un solo tipo de átomo (suelto o unido a otros iguales), es un elemento. Si tiene átomos diferentes unidos, es un compuesto.</li>
+    <li><strong>¿Homogénea o heterogénea?</strong> Si los distintos tipos de partículas están repartidos en forma pareja, es homogénea. Si quedan en zonas separadas (por ejemplo, una capa arriba), es heterogénea.</li>
+  </ul>
+</section>
+
+<section class="bloque teoria" id="tipos">
+  <div class="titulo"><span class="num">5</span><h2>Soluciones, coloides y suspensiones</h2></div>
+  <p class="definicion">Una solución es una mezcla homogénea, a nivel molecular, de dos o más sustancias, en la cual no ocurre la separación de fases.</p>
+  <ul>
+    <li>Se compone de un <strong>solvente</strong> (el medio en el que se disuelven los otros componentes; por lo general es líquido y es el que está en mayor cantidad) y uno o más <strong>solutos</strong>, que se disuelven como iones o moléculas. Por ejemplo, en un café instantáneo, el café y el azúcar son los solutos y el agua caliente es el solvente.</li>
+    <li>Las <strong>proporciones</strong> de soluto y solvente pueden variar de una solución a otra; en cambio, una sustancia pura tiene composición fija.</li>
+    <li>El solvente no siempre es líquido: el aire es una solución de gases, y las aleaciones son soluciones de sólidos disueltos en metales.</li>
+  </ul>
+  <p>Las soluciones son un extremo de las mezclas. En el otro extremo están las <strong>suspensiones</strong>: mezclas heterogéneas en las que las partículas se <strong>sedimentan</strong> después de mezclarlas, como cuando se agita un puñado de arena en agua.</p>
+  <p>En el medio están los <strong>coloides</strong> (dispersiones coloidales): sus partículas (la <strong>fase dispersa</strong>) quedan suspendidas en el <strong>medio dispersante</strong>. Son tan pequeñas que casi no se sedimentan, pero lo bastante grandes como para <strong>dispersar la luz</strong>: por eso los coloides se ven turbios u opacos. La dispersión de la luz por las partículas coloidales se llama <strong>efecto Tyndall</strong>; por ejemplo, el haz de los faros de un auto en la niebla o un rayo de sol entre el polvo de una habitación.</p>
+  <div class="dibujo"><svg class="sans" viewBox="0 0 720 255" role="img" aria-label="Tamaño de las partículas en una solución, un coloide y una suspensión"><rect x="20" y="15" width="215" height="205" rx="10" fill="#fafaf7" stroke="#1d2320" stroke-width="1.5"/><text x="127" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">Solución</text><circle cx="127" cy="100" r="4" fill="#4f7fc4" stroke="#1d2320" stroke-width="1.2"/><text x="127" y="150" text-anchor="middle" font-size="14" font-weight="600" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">1 a 10 Å</text><text x="127" y="170" text-anchor="middle" font-size="12.5" fill="#444" font-family="IBM Plex Sans, sans-serif">azúcar en agua</text><text x="127" y="190" text-anchor="middle" font-size="12" fill="#444" font-family="IBM Plex Sans, sans-serif">no dispersa la luz;</text><text x="127" y="206" text-anchor="middle" font-size="12" fill="#444" font-family="IBM Plex Sans, sans-serif">no se sedimenta</text><rect x="255" y="15" width="215" height="205" rx="10" fill="#fafaf7" stroke="#1d2320" stroke-width="1.5"/><text x="362" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">Coloide</text><circle cx="362" cy="100" r="12" fill="#4f7fc4" stroke="#1d2320" stroke-width="1.2"/><text x="362" y="150" text-anchor="middle" font-size="14" font-weight="600" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">10 a 10 000 Å</text><text x="362" y="170" text-anchor="middle" font-size="12.5" fill="#444" font-family="IBM Plex Sans, sans-serif">almidón en agua, leche</text><text x="362" y="190" text-anchor="middle" font-size="12" fill="#444" font-family="IBM Plex Sans, sans-serif">dispersa la luz (Tyndall);</text><text x="362" y="206" text-anchor="middle" font-size="12" fill="#444" font-family="IBM Plex Sans, sans-serif">no se sedimenta</text><rect x="490" y="15" width="215" height="205" rx="10" fill="#fafaf7" stroke="#1d2320" stroke-width="1.5"/><text x="597" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">Suspensión</text><circle cx="597" cy="100" r="26" fill="#4f7fc4" stroke="#1d2320" stroke-width="1.2"/><text x="597" y="150" text-anchor="middle" font-size="14" font-weight="600" fill="#1d2320" font-family="IBM Plex Sans, sans-serif">más de 10 000 Å</text><text x="597" y="170" text-anchor="middle" font-size="12.5" fill="#444" font-family="IBM Plex Sans, sans-serif">arena en agua</text><text x="597" y="190" text-anchor="middle" font-size="12" fill="#444" font-family="IBM Plex Sans, sans-serif">se sedimenta</text><text x="597" y="206" text-anchor="middle" font-size="12" fill="#444" font-family="IBM Plex Sans, sans-serif">en reposo</text><text x="360" y="245" text-anchor="middle" font-size="13" fill="#555" font-family="IBM Plex Sans, sans-serif">De menor a mayor tamaño de partícula: solución → coloide → suspensión (1 Å = 0,0000000001 m).</text></svg></div>
+  <p>Que una mezcla forme una solución, un coloide o una suspensión depende del <strong>tamaño de las partículas</strong>, y también de la solubilidad y la miscibilidad de sus componentes.</p>
+  <h3>Tipos de coloides</h3>
+  <p>Todas las combinaciones de sólidos, líquidos y gases pueden formar coloides, <strong>excepto</strong> las mezclas de gases que no reaccionan entre sí: esas son siempre homogéneas, es decir, soluciones verdaderas (como el aire).</p>
+  <table class="tabla">
+    <thead><tr><th>Fase dispersa en medio dispersante</th><th>Nombre</th><th>Ejemplos</th></tr></thead>
+    <tbody>
+      <tr><td>sólido en sólido</td><td>sol sólido</td><td>algunas aleaciones, porcelana, plásticos con pigmentos</td></tr>
+      <tr><td>líquido en sólido</td><td>emulsión sólida</td><td>queso, manteca, jaleas</td></tr>
+      <tr><td>gas en sólido</td><td>espuma sólida</td><td>esponja, piedra pómez, goma espuma</td></tr>
+      <tr><td>sólido en líquido</td><td>sol y gel</td><td>pinturas, barro, budín</td></tr>
+      <tr><td>líquido en líquido</td><td>emulsión</td><td>leche, mayonesa, aderezos</td></tr>
+      <tr><td>gas en líquido</td><td>espuma</td><td>crema de afeitar, crema batida, espuma de la cerveza</td></tr>
+      <tr><td>sólido en gas</td><td>aerosol sólido</td><td>humo, polvo en el aire</td></tr>
+      <tr><td>líquido en gas</td><td>aerosol líquido</td><td>niebla, nubes, aerosoles</td></tr>
+    </tbody>
+  </table>
+  <p class="nota">Como sus partículas no están disueltas como moléculas o iones sueltos, en clase clasificamos a los coloides como <strong>mezclas heterogéneas</strong>, aunque a simple vista parezcan uniformes.</p>
+</section>
+
+<section class="bloque teoria" id="leche">
+  <div class="titulo"><span class="num">6</span><h2>La leche: un sistema coloidal</h2></div>
+  <p>A simple vista, la leche parece un líquido blanco y uniforme, pero es una <strong>mezcla</strong> de partículas de tamaños muy distintos dispersas en agua. Como contiene partículas coloidales, es un <strong>sistema coloidal</strong>. Su color blanco y opaco se debe al <strong>efecto Tyndall</strong>: las partículas coloidales dispersan la luz, mientras que en una solución verdadera, como el agua con sal, las partículas son demasiado pequeñas para hacerlo.</p>
+  <p>Cerca del 87 % es <strong>agua</strong>, el medio dispersante. En ella hay:</p>
+  <table class="tabla">
+    <thead><tr><th>Componente</th><th>Cómo está</th><th>Tamaño</th><th>Tipo</th></tr></thead>
+    <tbody>
+      <tr><td>Lactosa y sales minerales</td><td>disueltas como moléculas e iones</td><td>1 a 10 Å</td><td>solución verdadera</td></tr>
+      <tr><td>Caseína</td><td>agrupada en micelas</td><td>500 a 3000 Å</td><td>coloide: sol</td></tr>
+      <tr><td>Grasa</td><td>en glóbulos</td><td>1000 a 100 000 Å</td><td>coloide: emulsión</td></tr>
+    </tbody>
+  </table>
+  <p>Por eso la leche es un sistema coloidal con varias fases dispersas: una solución, un sol y una emulsión al mismo tiempo. Sus partículas tienen carga en la superficie: se repelen entre sí y atraen moléculas de agua que las rodean, y así se mantienen dispersas. Para separar sus componentes hay que romper esa estabilidad o aprovechar diferencias entre las partículas, como la densidad:</p>
+  <ul>
+    <li><strong>Crema:</strong> los glóbulos de grasa son menos densos que el agua y los más grandes superan los 10 000 Å, por eso suben a la superficie. Al batirla se obtiene <strong>manteca</strong>.</li>
+    <li><strong>Cuajada (queso):</strong> al agregar ácido, cloruro de calcio o cuajo, las micelas dejan de repelerse y se agrupan (<strong>floculación</strong>). Los flóculos forman la cuajada, que atrapa gran parte de la grasa y se separa por filtración del <strong>suero</strong>.</li>
+    <li><strong>Ricota:</strong> al calentar el suero, sus proteínas se agrupan y se filtran.</li>
+    <li><strong>Lactosa y sales:</strong> están disueltas, así que pasan por el filtro; solo se obtienen evaporando el agua.</li>
+  </ul>
+  <p class="nota"><strong>Micela:</strong> partícula formada por muchas moléculas de proteína agrupadas, como una pequeña pelota. <strong>Floculación:</strong> proceso por el cual las partículas de un coloide dejan de repelerse, se unen y forman agregados más grandes. <strong>Flóculo:</strong> agregado en forma de «copo» que se forma cuando muchas partículas coloidales, como las micelas, se unen.</p>
+</section>
+
+<section class="bloque teoria" id="resumen">
+  <div class="titulo"><span class="num">7</span><h2>Ideas que debes dominar</h2></div>
+  <ul>
+    <li>La materia se clasifica en <strong>sustancias puras</strong> (composición fija) y <strong>mezclas</strong> (composición variable; cada componente conserva sus propiedades).</li>
+    <li>Las sustancias puras son <strong>elementos</strong> (un solo tipo de átomo; no se descomponen por cambios químicos) o <strong>compuestos</strong> (dos o más elementos en proporción fija; se descomponen por cambios químicos).</li>
+    <li>Las mezclas son <strong>homogéneas</strong> (iguales en todas sus partes) o <strong>heterogéneas</strong> (se distinguen sus componentes) y se separan por <strong>métodos físicos</strong>.</li>
+    <li>En un dibujo de partículas: cuento los tipos de partículas (sustancias), miro si cada una tiene átomos iguales (elemento) o distintos (compuesto), y si están repartidas en forma pareja (homogénea) o separadas (heterogénea).</li>
+    <li><strong>Solución:</strong> mezcla homogénea a nivel molecular, sin separación de fases; tiene solvente y solutos (partículas de 1 a 10 Å).</li>
+    <li><strong>Coloide:</strong> partículas de 10 a 10 000 Å; no se sedimenta, pero dispersa la luz (efecto Tyndall). <strong>Suspensión:</strong> partículas de más de 10 000 Å; se sedimenta. De menor a mayor: solución, coloide, suspensión.</li>
+    <li>La <strong>leche</strong> es un sistema coloidal con varias fases dispersas (solución, sol y emulsión): una mezcla heterogénea.</li>
+  </ul>
+  <p class="simul">Para saber más, en los libros abiertos de OpenStax (en español): <a href="https://openstax.org/books/qu%C3%ADmica-2ed/pages/1-2-fases-y-clasificacion-de-la-materia" target="_blank" rel="noopener">Química 2ed, sección 1.2 «Fases y clasificación de la materia»</a>; <a href="https://openstax.org/books/qu%C3%ADmica-2ed/pages/11-5-coloides" target="_blank" rel="noopener">Química 2ed, sección 11.5 «Coloides»</a>.</p>
+</section>
+</main>
+<footer>Ciencias Naturales – Química · 1.er año · Ing. Agr. Silvina C. Prieto</footer>
+<script>
+(() => {
+  const b = document.getElementById("tema"), raiz = document.documentElement;
+  let t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const ap = () => { raiz.dataset.theme = t; b.textContent = t === "dark" ? "Tema claro" : "Tema oscuro"; };
+  ap(); b.addEventListener("click", () => { t = t === "dark" ? "light" : "dark"; ap(); });
+})();
+</script>
+</body>
+</html>

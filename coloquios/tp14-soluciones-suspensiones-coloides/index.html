@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP N° 14: Soluciones, suspensiones y coloides · Modelo resuelto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../clases/01-materia-medicion-densidad/simuladores/estilo.css">
+<style>
+.informe { background: #fffdf7; color: #1d2320; border: 1px solid var(--line); border-radius: 12px; padding: 28px 32px; display: grid; gap: 14px; font-size: 18px; line-height: 1.6; }
+.informe h2 { font-family: var(--font-display); font-size: 26px; margin: 0; text-align: center; }
+.informe h3 { font-family: var(--font-display); font-size: 20px; margin: 10px 0 0; border-bottom: 2px solid #c9c2ad; padding-bottom: 4px; }
+.informe h4 { margin: 4px 0 0; font-size: 18px; }
+.informe p, .informe ul, .informe ol { margin: 0; }
+.informe .encabezado { border: 1px solid #c9c2ad; border-radius: 8px; padding: 10px 14px; display: grid; gap: 2px; font-size: 16px; }
+.informe .completar { color: #7a6f55; font-style: italic; }
+.informe table { border-collapse: collapse; width: 100%; font-size: 16px; }
+.informe th, .informe td { border: 1px solid #b9b19a; padding: 6px 10px; text-align: left; vertical-align: top; }
+.informe th { background: #f1ecdd; }
+.esquemas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.esquemas figure { margin: 0; background: #fff; border: 1px solid #d9d3c1; border-radius: 10px; padding: 8px; }
+.esquemas svg { width: 100%; height: auto; display: block; }
+.esquemas figcaption { font-size: 14px; text-align: center; color: #4a5558; }
+.nota-alumno { border-left: 4px solid var(--warn); background: color-mix(in srgb, var(--warn) 10%, var(--surface)); padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: 16px; }
+.lista-control label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; font-size: 17px; }
+.lista-control input { width: 22px; height: 22px; flex: none; accent-color: var(--accent); margin-top: 2px; }
+@media print {
+  nav.secciones, .no-imprimir, footer { display: none !important; }
+  body { background: #fff; }
+  .informe { border: none; padding: 0; }
+}
+.resp { margin: 0; padding: 6px 12px; border-left: 4px solid #2f7d5b; background: #eef6f1; border-radius: 0 8px 8px 0; }
+.resp b { color: #1f5e43; }
+.proc { margin: 0; padding: 6px 12px; border-left: 4px solid #c9c2ad; background: #f7f4ea; border-radius: 0 8px 8px 0; font-family: "IBM Plex Mono", monospace; font-size: 15px; line-height: 1.7; white-space: pre-line; }
+.por-que { font-size: 15px; color: #4a5558; margin: 2px 0 0 16px; }
+.consigna { font-weight: 600; margin-top: 6px !important; }
+.pasos4 { display: grid; gap: 6px; }
+.pasos4 > div { display: grid; grid-template-columns: 150px 1fr; gap: 10px; border: 1px solid #d9d3c1; border-radius: 8px; padding: 8px 12px; background: #fff; }
+.pasos4 > div > b { color: #1f5e43; }
+.esq { max-width: 340px; background: #fff; border: 1px solid #d9d3c1; border-radius: 8px; padding: 6px; }
+.esq svg { width: 100%; height: auto; display: block; }
+@media (max-width: 640px) { .pasos4 > div { grid-template-columns: 1fr; } }
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="kicker">CIENCIAS NATURALES – QUÍMICA · 1.ER AÑO · INTENSIFICACIÓN Y COLOQUIOS</div>
+  <h1>TP N° 14: Soluciones, suspensiones y coloides · Modelo resuelto</h1>
+  <p class="lead">Así tiene que quedar el TP N° 14 en tu carpeta para el coloquio: las diez preguntas de comprensión lectora respondidas.</p>
+</header>
+<nav class="secciones" aria-label="Partes">
+  <div class="fila">
+    <a href="../evaluacion-6/">← Evaluación N° 6</a>
+    <a href="../../teoria/sustancias-puras-y-mezclas/">Teoría</a>
+    <a href="../../herramientas/resolver-problemas/">Herramientas</a>
+    <button type="button" id="tema">Tema oscuro</button>
+  </div>
+</nav>
+<main>
+<section class="bloque" id="como">
+  <div class="titulo"><span class="num">1</span><h2>Cómo presentarlo en la carpeta</h2></div>
+  <ul>
+    <li>Copia el número de cada pregunta, la pregunta y la respuesta, con oraciones completas.</li>
+    <li>Para responder, busca en el texto la parte que corresponde a cada pregunta y explícala con tus palabras.</li>
+  </ul>
+  <p class="no-imprimir"><button type="button" class="boton" onclick="print()">Imprimir el modelo</button></p>
+</section>
+<section class="bloque" id="tp">
+  <div class="titulo"><span class="num">2</span><h2>El TP resuelto</h2></div>
+  <article class="informe">
+    <h2>TP N° 14: Comprensión lectora – Sustancias puras y mezclas: soluciones, suspensiones y coloides</h2>
+    <div class="encabezado">
+      <span><strong>Institución:</strong> Escuela Experimental PROA – Sede Marcos Juárez</span>
+      <span><strong>Asignatura:</strong> Ciencias Naturales Química</span>
+      <span><strong>Curso y fecha:</strong> <span class="completar">1.° año, división … · fecha</span></span>
+      <span><strong>Alumno/a:</strong> <span class="completar">apellido y nombre</span></span>
+    </div>
+<p class="nota-alumno no-imprimir">Las respuestas salen del texto del libro de Química de Whitten (capítulo 14: Soluciones y Coloides). En la carpeta, responde con oraciones completas y con tus palabras.</p>
+    <p class="consigna">1. ¿Cómo se define una solución en términos de composición y separación de fases?</p>
+    <p class="resp"><b>Respuesta:</b> Una solución es una <strong>mezcla homogénea, a nivel molecular</strong>, de dos o más sustancias, en la cual <strong>no ocurre la separación de fases</strong>.</p>
+    <p class="consigna">2. ¿Cuál es la diferencia fundamental entre una solución y una sustancia pura en términos de composición?</p>
+    <p class="resp"><b>Respuesta:</b> En una solución, las proporciones de sus componentes <strong>pueden variar</strong> de una solución a otra (su composición es variable). En cambio, una sustancia pura tiene <strong>composición fija</strong>.</p>
+    <p class="consigna">3. ¿Cuáles son los componentes clave de una solución y cómo varían sus proporciones en diferentes soluciones?</p>
+    <p class="resp"><b>Respuesta:</b> Una solución se compone de un <strong>solvente</strong> (el medio en el que se disuelven los solutos; por lo general es líquido y es el componente más abundante) y uno o más <strong>solutos</strong>, que suelen disolverse como iones o moléculas. Sus proporciones pueden variar: si se mezclan 10 g de alcohol con 90 g de agua, el alcohol es el soluto; si se mezclan 10 g de agua con 90 g de alcohol, el soluto es el agua.</p>
+    <p class="consigna">4. ¿Qué es una solución en química y cuál es una de sus características clave mencionadas en el texto?</p>
+    <p class="resp"><b>Respuesta:</b> Es una mezcla homogénea en la que no hay separación de fases. Una característica clave es que las partículas del soluto se encuentran como <strong>moléculas o iones individuales</strong>, tan pequeñas que no dispersan la luz.</p>
+    <p class="consigna">5. ¿Cómo se describe el otro extremo de las mezclas en comparación con las soluciones? ¿Cuál es su característica principal?</p>
+    <p class="resp"><b>Respuesta:</b> El otro extremo es la <strong>suspensión</strong>, una mezcla claramente heterogénea. Su característica principal es que las partículas <strong>se sedimentan</strong> después de mezclarlas con el solvente, como cuando se agita un puñado de arena en agua.</p>
+    <p class="consigna">6. ¿Qué son los coloides en términos de mezclas? ¿Cómo se diferencian de las soluciones y las suspensiones?</p>
+    <p class="resp"><b>Respuesta:</b> Los coloides (dispersiones coloidales) son un <strong>tipo intermedio</strong> de mezcla: las partículas de la fase dispersa quedan suspendidas en el medio dispersante. Se diferencian de las <strong>suspensiones</strong> porque sus partículas son tan pequeñas que la sedimentación es insignificante, y de las <strong>soluciones</strong> porque sus partículas son lo bastante grandes como para dispersar la luz. Su tamaño va de 10 a 10 000 Å (en las soluciones, de 1 a 10 Å; en las suspensiones, más de 10 000 Å).</p>
+    <p class="consigna">7. ¿Por qué los coloides pueden parecer turbios u opacos según el texto?</p>
+    <p class="resp"><b>Respuesta:</b> Porque sus partículas son demasiado grandes y <strong>dispersan la luz</strong> cuando pasa a través del coloide. Esa dispersión de la luz se llama <strong>efecto Tyndall</strong>.</p>
+    <p class="consigna">8. ¿Cuáles son las combinaciones de sólidos, líquidos y gases que pueden formar coloides según la tabla 14.4? ¿Hay alguna excepción?</p>
+    <p class="resp"><b>Respuesta:</b> <strong>Todas las combinaciones</strong> pueden formar coloides: sólido en sólido (sol sólido), líquido en sólido (emulsión sólida), gas en sólido (espuma sólida), sólido en líquido (soles y geles), líquido en líquido (emulsión), gas en líquido (espuma), sólido en gas (aerosol sólido) y líquido en gas (aerosol líquido). La <strong>excepción</strong> son las mezclas de gases que no reaccionan entre sí: siempre son homogéneas y, por lo tanto, soluciones verdaderas.</p>
+    <p class="consigna">9. ¿La leche es una solución, una suspensión o un coloide? Según la respuesta anterior, ¿es una mezcla homogénea o heterogénea?</p>
+    <p class="resp"><b>Respuesta:</b> La leche es un <strong>coloide</strong>: en la tabla 14.4 aparece como <strong>emulsión</strong> (líquido en líquido). Por lo tanto, es una <strong>mezcla heterogénea</strong>, aunque a simple vista parezca uniforme.</p>
+    <p class="consigna">10. ¿Qué factores determinan si una mezcla se convierte en una solución, una dispersión coloidal o una suspensión, según el texto?</p>
+    <p class="resp"><b>Respuesta:</b> Depende del <strong>tamaño de las partículas</strong> semejantes al soluto (tabla 14.5), y también de la <strong>solubilidad</strong> y la <strong>miscibilidad</strong> de los componentes.</p>
+  </article>
+</section>
+</main>
+<footer>Ciencias Naturales – Química · 1.er año · Ing. Agr. Silvina C. Prieto</footer>
+<script>
+(() => {
+  const b = document.getElementById("tema"), raiz = document.documentElement;
+  let t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const ap = () => { raiz.dataset.theme = t; b.textContent = t === "dark" ? "Tema claro" : "Tema oscuro"; };
+  ap(); b.addEventListener("click", () => { t = t === "dark" ? "light" : "dark"; ap(); });
+})();
+</script>
+</body>
+</html>
