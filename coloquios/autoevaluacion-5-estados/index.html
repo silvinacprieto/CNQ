@@ -216,63 +216,70 @@ const PREGUNTAS = [
   "ap": [
    "04"
   ],
-  "tipo": "grilla",
-  "txt": "Marca a qué estado de agregación corresponde cada característica.",
+  "tipo": "multi",
+  "txt": "Marca a qué estado de agregación corresponde cada característica. Marca todos los que correspondan: en algunas filas hay más de uno.",
   "columnas": [
    "Sólido",
    "Líquido",
-   "Gaseoso",
-   "Sólido y líquido",
-   "Líquido y gaseoso",
-   "Ns/Nc"
+   "Gaseoso"
   ],
   "filas": [
    {
     "t": "Forma propia",
-    "def": "",
-    "c": 0,
+    "c": [
+     0
+    ],
     "e": "Solo los sólidos mantienen su forma."
    },
    {
     "t": "Volumen propio",
-    "def": "",
-    "c": 3,
+    "c": [
+     0,
+     1
+    ],
     "e": "Sólidos y líquidos tienen volumen propio; el gas ocupa todo el recipiente."
    },
    {
     "t": "Forma del recipiente que los contiene",
-    "def": "",
-    "c": 4,
+    "c": [
+     1,
+     2
+    ],
     "e": "Líquidos y gases toman la forma del recipiente."
    },
    {
     "t": "Volumen del recipiente que los contiene",
-    "def": "",
-    "c": 2,
+    "c": [
+     2
+    ],
     "e": "Solo el gas ocupa todo el volumen del recipiente."
    },
    {
     "t": "Partículas fuertemente atraídas, con movimiento de vibración",
-    "def": "",
-    "c": 0,
+    "c": [
+     0
+    ],
     "e": "En el sólido las partículas solo vibran en su lugar."
    },
    {
     "t": "Partículas menos atraídas que en los sólidos, que se deslizan (fluyen)",
-    "def": "",
-    "c": 1,
+    "c": [
+     1
+    ],
     "e": "Por eso los líquidos fluyen."
    },
    {
     "t": "Compresible",
-    "def": "",
-    "c": 2,
+    "c": [
+     2
+    ],
     "e": "Solo el gas tiene tanto espacio vacío como para comprimirse con facilidad."
    },
    {
     "t": "Partículas con movimiento muy libre",
-    "def": "",
-    "c": 2,
+    "c": [
+     2
+    ],
     "e": "En el gas las partículas se mueven libres en todas direcciones."
    }
   ]
@@ -728,7 +735,7 @@ function bloque(q) {
     (q.frase ? `<p class="frase">«${q.frase}»</p>` : "") + `<div class="cuerpo"></div>`;
   puntos[q.n] = null;
   const cuerpo = $(".cuerpo", div);
-  (q.tipo === "grilla" ? armarGrilla : armarLista)(q, cuerpo);
+  (q.tipo === "grilla" ? armarGrilla : q.tipo === "multi" ? armarMulti : armarLista)(q, cuerpo);
   return div;
 }
 function botones(cuerpo, alComprobar, alReiniciar) {
@@ -791,6 +798,31 @@ function armarGrilla(q, cuerpo) {
   });
 }
 
+
+function armarMulti(q, cuerpo) {
+  const t = document.createElement("table"); t.className = "grilla";
+  t.innerHTML = `<thead><tr><th>Característica</th>${q.columnas.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>` +
+    q.filas.map((f, i) => `<tr><td><strong>${f.t}</strong><span class="exp oculto">${f.e}</span></td>${q.columnas.map((c, j) => `<td><input type="checkbox" name="m${q.n}_${i}" value="${j}" aria-label="${f.t}: ${c}"></td>`).join("")}</tr>`).join("") + `</tbody>`;
+  cuerpo.appendChild(t);
+  botones(cuerpo, dev => {
+    const filas = $$("tbody tr", t);
+    const sel = filas.map(tr => $$("input", tr).map((x, j) => x.checked ? j : -1).filter(j => j >= 0));
+    if (sel.some(s => !s.length)) { mostrar(dev, "info", "Marca al menos un estado en cada fila antes de comprobar."); return false; }
+    let bien = 0;
+    filas.forEach((tr, i) => {
+      const c = q.filas[i].c, ok = sel[i].length === c.length && c.every(j => sel[i].includes(j)); if (ok) bien++;
+      tr.classList.add(ok ? "bien" : "mal"); $(".exp", tr).classList.remove("oculto");
+      c.forEach(j => $$("td", tr)[j + 1].classList.add("correcta"));
+      $$("input", tr).forEach(x => x.disabled = true);
+    });
+    puntos[q.n] = bien;
+    mostrar(dev, bien === q.filas.length ? "ok" : "mal", `<strong>${bien} de ${q.filas.length} filas correctas.</strong> Los estados correctos de cada fila están sombreados en verde. Una fila vale solo si marcaste todos los que corresponden y ninguno de más.`);
+    resumen();
+  }, () => {
+    $$("tbody tr", t).forEach(tr => { tr.classList.remove("bien", "mal"); $(".exp", tr).classList.add("oculto"); $$("td", tr).forEach(td => td.classList.remove("correcta")); $$("input", tr).forEach(x => { x.disabled = false; x.checked = false; }); });
+    puntos[q.n] = null; resumen();
+  });
+}
 /* ---------- Resultado por aprendizaje (nota truncada, sin redondear) ---------- */
 function resumen() {
   const nombre = $("#nombre").value.trim() || "(escribe tu nombre arriba)";
