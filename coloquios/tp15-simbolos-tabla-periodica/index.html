@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP N° 15: Símbolos y tabla periódica · Modelo resuelto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../clases/01-materia-medicion-densidad/simuladores/estilo.css">
+<style>
+.informe { background: #fffdf7; color: #1d2320; border: 1px solid var(--line); border-radius: 12px; padding: 28px 32px; display: grid; gap: 14px; font-size: 18px; line-height: 1.6; }
+.informe h2 { font-family: var(--font-display); font-size: 26px; margin: 0; text-align: center; }
+.informe h3 { font-family: var(--font-display); font-size: 20px; margin: 10px 0 0; border-bottom: 2px solid #c9c2ad; padding-bottom: 4px; }
+.informe h4 { margin: 4px 0 0; font-size: 18px; }
+.informe p, .informe ul, .informe ol { margin: 0; }
+.informe .encabezado { border: 1px solid #c9c2ad; border-radius: 8px; padding: 10px 14px; display: grid; gap: 2px; font-size: 16px; }
+.informe .completar { color: #7a6f55; font-style: italic; }
+.informe table { border-collapse: collapse; width: 100%; font-size: 16px; }
+.informe th, .informe td { border: 1px solid #b9b19a; padding: 6px 10px; text-align: left; vertical-align: top; }
+.informe th { background: #f1ecdd; }
+.esquemas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.esquemas figure { margin: 0; background: #fff; border: 1px solid #d9d3c1; border-radius: 10px; padding: 8px; }
+.esquemas svg { width: 100%; height: auto; display: block; }
+.esquemas figcaption { font-size: 14px; text-align: center; color: #4a5558; }
+.nota-alumno { border-left: 4px solid var(--warn); background: color-mix(in srgb, var(--warn) 10%, var(--surface)); padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: 16px; }
+.lista-control label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; font-size: 17px; }
+.lista-control input { width: 22px; height: 22px; flex: none; accent-color: var(--accent); margin-top: 2px; }
+@media print {
+  nav.secciones, .no-imprimir, footer { display: none !important; }
+  body { background: #fff; }
+  .informe { border: none; padding: 0; }
+}
+.resp { margin: 0; padding: 6px 12px; border-left: 4px solid #2f7d5b; background: #eef6f1; border-radius: 0 8px 8px 0; }
+.resp b { color: #1f5e43; }
+.proc { margin: 0; padding: 6px 12px; border-left: 4px solid #c9c2ad; background: #f7f4ea; border-radius: 0 8px 8px 0; font-family: "IBM Plex Mono", monospace; font-size: 15px; line-height: 1.7; white-space: pre-line; }
+.por-que { font-size: 15px; color: #4a5558; margin: 2px 0 0 16px; }
+.consigna { font-weight: 600; margin-top: 6px !important; }
+.pasos4 { display: grid; gap: 6px; }
+.pasos4 > div { display: grid; grid-template-columns: 150px 1fr; gap: 10px; border: 1px solid #d9d3c1; border-radius: 8px; padding: 8px 12px; background: #fff; }
+.pasos4 > div > b { color: #1f5e43; }
+.esq { max-width: 340px; background: #fff; border: 1px solid #d9d3c1; border-radius: 8px; padding: 6px; }
+.esq svg { width: 100%; height: auto; display: block; }
+@media (max-width: 640px) { .pasos4 > div { grid-template-columns: 1fr; } }
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="kicker">CIENCIAS NATURALES – QUÍMICA · 1.ER AÑO · INTENSIFICACIÓN Y COLOQUIOS</div>
+  <h1>TP N° 15: Símbolos y tabla periódica · Modelo resuelto</h1>
+  <p class="lead">Así tiene que quedar el TP N° 15 en tu carpeta para el coloquio: símbolos y nombres de elementos, la historia de la tabla periódica, el número atómico y la clasificación en metales, no metales y metaloides.</p>
+</header>
+<nav class="secciones" aria-label="Partes">
+  <div class="fila">
+    <a href="../evaluacion-7/">← Evaluación N° 7</a>
+    <a href="../../teoria/tabla-periodica-y-atomo/">Teoría</a>
+    <a href="../../herramientas/resolver-problemas/">Herramientas</a>
+    <button type="button" id="tema">Tema oscuro</button>
+  </div>
+</nav>
+<main>
+<section class="bloque" id="como">
+  <div class="titulo"><span class="num">1</span><h2>Cómo presentarlo en la carpeta</h2></div>
+  <ul>
+    <li>Copia cada consigna y completa las tablas con tu tabla periódica al lado.</li>
+    <li>Escribe los símbolos con mucho cuidado: <strong>Co</strong> (cobalto) no es lo mismo que <strong>CO</strong> (carbono y oxígeno).</li>
+  </ul>
+  <p class="no-imprimir"><button type="button" class="boton" onclick="print()">Imprimir el modelo</button></p>
+</section>
+<section class="bloque" id="tp">
+  <div class="titulo"><span class="num">2</span><h2>El TP resuelto</h2></div>
+  <article class="informe">
+    <h2>TP N° 15: Símbolos y tabla periódica</h2>
+    <div class="encabezado">
+      <span><strong>Institución:</strong> Escuela Experimental PROA – Sede Marcos Juárez</span>
+      <span><strong>Asignatura:</strong> Ciencias Naturales Química</span>
+      <span><strong>Curso y fecha:</strong> <span class="completar">1.° año, división … · fecha</span></span>
+      <span><strong>Alumno/a:</strong> <span class="completar">apellido y nombre</span></span>
+    </div>
+<p class="nota-alumno no-imprimir">Usa la tabla periódica para buscar los símbolos y los nombres. Cuida las mayúsculas y minúsculas de los símbolos, y las tildes de los nombres.</p>
+    <p class="consigna">1. Indicar los símbolos de los siguientes elementos.</p>
+    <p class="resp"><b>Respuesta:</b> <table class="tabla"><thead><tr><th>Elemento</th><th>Símbolo</th><th>Elemento</th><th>Símbolo</th></tr></thead><tbody>
+<tr><td>Calcio</td><td><strong>Ca</strong></td><td>Nitrógeno</td><td><strong>N</strong></td></tr>
+<tr><td>Plata</td><td><strong>Ag</strong></td><td>Carbono</td><td><strong>C</strong></td></tr>
+<tr><td>Azufre</td><td><strong>S</strong></td><td>Aluminio</td><td><strong>Al</strong></td></tr>
+<tr><td>Bromo</td><td><strong>Br</strong></td><td>Hierro</td><td><strong>Fe</strong></td></tr>
+<tr><td>Cloro</td><td><strong>Cl</strong></td><td>Mercurio</td><td><strong>Hg</strong></td></tr></tbody></table></p>
+    <p class="por-que">Los símbolos de una letra van en mayúscula; los de dos letras, con la primera en mayúscula y la segunda en minúscula. Ag (argentum), Fe (ferrum) y Hg (hydrargyrum) vienen del latín.</p>
+    <p class="consigna">2. Dados los siguientes símbolos, indicar el nombre del elemento que representan.</p>
+    <p class="resp"><b>Respuesta:</b> <table class="tabla"><thead><tr><th>Símbolo</th><th>Nombre</th><th>Símbolo</th><th>Nombre</th></tr></thead><tbody>
+<tr><td>F</td><td><strong>Flúor</strong></td><td>Si</td><td><strong>Silicio</strong></td></tr>
+<tr><td>Pb</td><td><strong>Plomo</strong></td><td>C</td><td><strong>Carbono</strong></td></tr>
+<tr><td>Mg</td><td><strong>Magnesio</strong></td><td>H</td><td><strong>Hidrógeno</strong></td></tr>
+<tr><td>Zn</td><td><strong>Zinc</strong> (también se escribe cinc)</td><td>K</td><td><strong>Potasio</strong></td></tr>
+<tr><td>P</td><td><strong>Fósforo</strong></td><td>O</td><td><strong>Oxígeno</strong></td></tr></tbody></table></p>
+    <p class="por-que">Flúor, fósforo, hidrógeno y oxígeno llevan tilde. Pb viene del latín plumbum y K, de kalium.</p>
+    <p class="consigna">3. Ver el fragmento del documental, leer el marco teórico y marcar según corresponda (Mendeléiev o Moseley).</p>
+    <p class="resp"><b>Respuesta:</b> <table class="tabla"><thead><tr><th>Afirmación</th><th>Científico</th></tr></thead><tbody>
+<tr><td>En 1913 replanteó el modelo de la tabla periódica</td><td><strong>Moseley</strong></td></tr>
+<tr><td>En 1869 presentó su modelo de la tabla periódica</td><td><strong>Mendeléiev</strong></td></tr>
+<tr><td>Usó como criterio de ordenamiento la masa atómica</td><td><strong>Mendeléiev</strong></td></tr>
+<tr><td>Tomó como criterio de ordenamiento el número atómico</td><td><strong>Moseley</strong></td></tr></tbody></table></p>
+    <p class="consigna">4. ¿Qué es el número atómico?</p>
+    <p class="resp"><b>Respuesta:</b> Es <strong>la cantidad de protones en el núcleo del átomo</strong>.</p>
+    <p class="por-que">La cantidad de electrones coincide con el número atómico solo en el átomo neutro; los neutrones se calculan con A − Z.</p>
+    <p class="consigna">5. Indicar si el elemento es metal, no metal o metaloide.</p>
+    <p class="resp"><b>Respuesta:</b> <table class="tabla"><thead><tr><th>Elemento</th><th>Clasificación</th><th>Elemento</th><th>Clasificación</th></tr></thead><tbody>
+<tr><td>Calcio</td><td><strong>Metal</strong></td><td>Boro</td><td><strong>Metaloide</strong></td></tr>
+<tr><td>Nitrógeno</td><td><strong>No metal</strong></td><td>Magnesio</td><td><strong>Metal</strong></td></tr>
+<tr><td>Hidrógeno</td><td><strong>No metal</strong></td><td>Sodio</td><td><strong>Metal</strong></td></tr>
+<tr><td>Silicio</td><td><strong>Metaloide</strong></td><td>Arsénico</td><td><strong>Metaloide</strong></td></tr>
+<tr><td>Oxígeno</td><td><strong>No metal</strong></td><td></td><td></td></tr></tbody></table></p>
+    <p class="por-que">El hidrógeno está en el grupo 1, pero es un no metal. Los metaloides (boro, silicio, arsénico) están junto a la línea en escalera de la tabla.</p>
+  </article>
+</section>
+</main>
+<footer>Ciencias Naturales – Química · 1.er año · Ing. Agr. Silvina C. Prieto</footer>
+<script>
+(() => {
+  const b = document.getElementById("tema"), raiz = document.documentElement;
+  let t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const ap = () => { raiz.dataset.theme = t; b.textContent = t === "dark" ? "Tema claro" : "Tema oscuro"; };
+  ap(); b.addEventListener("click", () => { t = t === "dark" ? "light" : "dark"; ap(); });
+})();
+</script>
+</body>
+</html>

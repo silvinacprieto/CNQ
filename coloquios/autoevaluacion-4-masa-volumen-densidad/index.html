@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autoevaluación N° 4: Propiedades de la materia (masa, volumen y densidad)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../clases/01-materia-medicion-densidad/simuladores/estilo.css">
+<style>
+.aviso { border: 2px solid var(--warn); background: color-mix(in srgb, var(--warn) 10%, var(--surface)); border-radius: 12px; padding: 14px 18px; }
+.aviso strong { color: var(--warn); }
+.nombre-alumno { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.nombre-alumno input { font: inherit; font-size: 20px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); min-width: 280px; }
+
+.pregunta-bloque { border-top: 1px solid var(--line); padding-top: 18px; display: grid; gap: 12px; }
+.enunciado { display: flex; gap: 12px; align-items: baseline; }
+.enunciado .nro { font-family: var(--font-mono); font-size: 20px; color: var(--accent); min-width: 34px; }
+.enunciado .txt { font-size: 19px; font-weight: 600; }
+.enunciado .pts { font-family: var(--font-mono); font-size: 13px; color: var(--muted); white-space: nowrap; }
+.frase { margin: 0 0 0 46px; font-size: 18px; font-style: italic; border-left: 4px solid #5a6fb0; padding: 8px 14px; background: var(--bg); border-radius: 0 10px 10px 0; }
+.cuerpo { margin-left: 46px; display: grid; gap: 12px; }
+@media (max-width: 700px) { .cuerpo, .frase { margin-left: 0; } }
+
+.opciones-lista { display: grid; gap: 8px; }
+.opcion { display: flex; gap: 12px; align-items: center; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); cursor: pointer; min-height: 48px; font-size: 17px; }
+.opcion input { width: 22px; height: 22px; accent-color: var(--accent); flex: none; }
+.opcion.bien { border-color: var(--ok); box-shadow: inset 4px 0 0 var(--ok); }
+.opcion.mal { border-color: var(--bad); box-shadow: inset 4px 0 0 var(--bad); }
+.opcion .exp { display: block; font-size: 14px; color: var(--muted); margin-top: 4px; }
+
+.grilla { border-collapse: collapse; width: 100%; font-size: 16px; }
+.grilla th, .grilla td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: center; }
+.grilla th:first-child, .grilla td:first-child { text-align: left; }
+.grilla input { width: 24px; height: 24px; accent-color: var(--accent); cursor: pointer; }
+.grilla tr.bien td:first-child { box-shadow: inset 4px 0 0 var(--ok); }
+.grilla tr.mal td:first-child { box-shadow: inset 4px 0 0 var(--bad); }
+.grilla .def { display: block; font-size: 14px; color: var(--muted); }
+.grilla .exp { display: block; font-size: 13px; color: var(--ink); margin-top: 4px; }
+.grilla td.correcta { background: color-mix(in srgb, var(--ok) 18%, transparent); }
+
+.devolucion { border-radius: 10px; padding: 12px 16px; font-size: 16px; }
+.devolucion.ok { background: color-mix(in srgb, var(--ok) 14%, var(--surface)); border: 1px solid var(--ok); }
+.devolucion.mal { background: color-mix(in srgb, var(--bad) 10%, var(--surface)); border: 1px solid var(--bad); }
+.devolucion.info { background: var(--bg); border: 1px solid var(--line); }
+
+.lectura-texto { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; font-size: 17px; line-height: 1.65; }
+.lectura-texto h3 { margin-bottom: 8px; }
+.lectura-texto ul, .lectura-texto ol { padding-left: 22px; }
+details.texto > summary { cursor: pointer; font-weight: 600; font-size: 17px; padding: 6px 0; }
+
+.resumen { border: 2px solid var(--accent); border-radius: 14px; padding: 18px; display: grid; gap: 10px; background: var(--surface); }
+.resumen h3 { color: var(--accent); }
+.resumen .cab { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 15px; }
+.resumen table { border-collapse: collapse; width: 100%; }
+.resumen th, .resumen td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: center; font-size: 15px; }
+.resumen th:first-child, .resumen td:first-child { text-align: left; }
+.resumen .total { font-size: 20px; font-weight: 700; }
+.marca-ok { color: var(--ok); font-weight: 700; }
+.marca-mal { color: var(--bad); font-weight: 700; }
+.marca-pend { color: var(--muted); }
+
+/* Unir con flechas */
+.unir { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(40px, 120px) minmax(0, 1.6fr); gap: 0; align-items: start; }
+.unir .col { display: grid; gap: 10px; }
+.unir .col.der { grid-column: 3; }
+.unir svg.lineas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.punto { text-align: left; font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); cursor: pointer; min-height: 48px; }
+.col.izq .punto { font-weight: 600; }
+.punto[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 1px; }
+.punto.unido { border-color: var(--accent); }
+.punto.bien { border-color: var(--ok); box-shadow: inset 4px 0 0 var(--ok); }
+.punto.mal { border-color: var(--bad); box-shadow: inset 4px 0 0 var(--bad); }
+@media (max-width: 640px) { .unir { grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1.4fr); } .punto { font-size: 14px; padding: 8px; } }
+
+/* Completar */
+.banco { display: flex; flex-wrap: wrap; gap: 8px; }
+.banco span { border: 1px dashed var(--line); border-radius: 8px; padding: 4px 10px; font-size: 16px; background: var(--bg); }
+.completar { font-size: 18px; line-height: 2.2; }
+.completar input { font: inherit; font-size: 17px; width: 9.5em; padding: 2px 8px; border: none; border-bottom: 2px solid var(--muted); background: var(--bg); color: var(--ink); border-radius: 4px 4px 0 0; }
+.completar input.bien { border-bottom-color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, var(--bg)); }
+.completar input.mal { border-bottom-color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, var(--bg)); }
+.solucion { font-size: 14px; color: var(--ok); font-weight: 600; }
+
+/* Tabla de datos */
+.tabla-datos { border-collapse: collapse; }
+.tabla-datos th, .tabla-datos td { border: 1px solid var(--line); padding: 6px 10px; text-align: center; }
+.tabla-datos input { font: inherit; width: 5.5em; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); text-align: center; }
+.tabla-datos input.bien { border-color: var(--ok); box-shadow: 0 0 0 2px var(--ok); }
+.tabla-datos input.mal { border-color: var(--bad); box-shadow: 0 0 0 2px var(--bad); }
+.opcion svg.mini { width: 170px; height: auto; display: block; margin: 4px 0; }
+.opcion svg.mini text { font-family: "IBM Plex Sans", sans-serif; }
+.opcion.falta { outline: 2px dashed #2f8a4f; outline-offset: -2px; }
+.figura-q { margin: 6px 0 10px; } .figura-q svg { max-width: 100%; height: auto; display: block; }
+.figura-q svg text, svg.nuc text { font-family: "IBM Plex Sans", system-ui, sans-serif; }
+.opcion svg.nuc { width: 110px; height: auto; display: block; }
+input.campo { font: inherit; padding: 4px 8px; width: 100%; max-width: 220px; border: 1px solid #b9c0ba; border-radius: 6px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="kicker">CIENCIAS NATURALES – QUÍMICA · 1.ER AÑO · AUTOEVALUACIÓN</div>
+  <h1>Autoevaluación N° 4: Propiedades de la materia (masa, volumen y densidad)</h1>
+  <p class="lead">Las preguntas de la <strong>Evaluación N° 4</strong>, con corrección y explicación inmediatas. Resuelve cada problema en tu carpeta con el procedimiento completo, igual que en la evaluación, y después marca la opción.</p>
+</header>
+
+<nav class="secciones" aria-label="Partes">
+  <div class="fila">
+    <a href="../evaluacion-4/">← Evaluación N° 4</a>
+    <a href="../../teoria/propiedades-de-la-materia/">Teoría</a>
+    <a href="#s1">1 · Unidades y densidad</a>
+    <a href="#s2">2 · Problemas</a>
+    <a href="#resultado">Resultado</a>
+    <button type="button" id="tema">Tema oscuro</button>
+  </div>
+</nav>
+
+<main>
+
+<section class="bloque">
+  <div class="lema" role="note" style="border-left:6px solid var(--accent);background:var(--surface);border-radius:0 12px 12px 0;padding:14px 18px;font-size:18px;line-height:1.5"><strong>De los errores se aprende…</strong> siempre y cuando revise en qué me equivoqué, porque si no, no voy a aprender nada y seguiré cometiendo los mismos errores.<span style="display:block;font-size:15px;color:var(--muted);margin-top:6px">Cada vez que una respuesta salga en rojo, lee la explicación y anota en tu carpeta en qué te equivocaste antes de seguir.</span></div>
+  <div class="aviso" role="note">
+    <strong>Importante: esta página no guarda tus respuestas.</strong> Ten a mano tu carpeta para anotar en qué te equivocaste. Si la recargas o la cierras, se borra todo. Al terminar, haz una <strong>captura de pantalla del recuadro de resultados</strong>.
+  </div>
+  <div class="nombre-alumno">
+    <label for="nombre" style="font-weight:600">Apellido y nombre</label>
+    <input id="nombre" type="text" autocomplete="name" placeholder="Escribe tu apellido y nombre">
+    <span class="nota">Aparece en el recuadro de resultados, para que tu captura quede identificada.</span>
+  </div>
+</section>
+
+<section class="bloque" id="s1">
+  <div class="titulo"><span class="num">SECCIÓN 1</span><h2>Unidades, densidad y flotación</h2></div>
+  <p class="nota">En las cuadrículas, cada fila correcta vale 1 punto.</p>
+  <div id="preguntas1"></div>
+</section>
+
+<section class="bloque" id="s2">
+  <div class="titulo"><span class="num">SECCIÓN 2</span><h2>Problemas</h2></div>
+  <p class="nota">Resuelve primero en tu carpeta: datos, ecuación, despeje, reemplazo y resultado con unidades.</p>
+  <div id="preguntas2"></div>
+</section>
+
+<section class="bloque" id="resultado">
+  <div class="titulo"><span class="num">RESULTADO</span><h2>Tu resultado por aprendizaje</h2></div>
+  <div class="resumen" id="resumen"></div>
+  <p class="nota" style="margin-top:8px"><strong>De los errores se aprende:</strong> antes de volver a intentar, revisa cada respuesta en rojo y anota en tu carpeta en qué te equivocaste.</p>
+</section>
+
+
+
+</main>
+<footer>Ciencias Naturales – Química · 1.er año · Ing. Agr. Silvina C. Prieto. Esta página no guarda datos: todo se borra al cerrarla.</footer>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+/* ---------- Tema claro/oscuro ---------- */
+(() => {
+  const b = $("#tema"), raiz = document.documentElement;
+  let t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const ap = () => { raiz.dataset.theme = t; b.textContent = t === "dark" ? "Tema claro" : "Tema oscuro"; };
+  ap(); b.addEventListener("click", () => { t = t === "dark" ? "light" : "dark"; ap(); });
+})();
+function mostrar(dev, tipo, html) { dev.className = `devolucion ${tipo}`; dev.innerHTML = html; }
+
+/* ---------- Preguntas de la evaluación ----------
+   sec: sección · pts: puntos · ap: aprendizajes en los que cuenta · ok: índice de la opción correcta */
+const NSNC = { t: "No sabe / No contesta", e: "No suma puntos. Lee otra vez la parte del texto que corresponde." };
+const PREGUNTAS = [
+ {
+  "n": 2,
+  "sec": 1,
+  "pts": 3,
+  "ap": [
+   "03"
+  ],
+  "tipo": "grilla",
+  "txt": "Los bloques A, B y C están hechos de diferentes metales y todos tienen la misma masa. ¿De qué metal está hecho cada bloque?",
+  "columnas": [
+   "A",
+   "B",
+   "C",
+   "Ns/Nc"
+  ],
+  "filas": [
+   {
+    "t": "Aluminio: densidad 2,7 g/mL",
+    "def": "",
+    "c": 2,
+    "e": "Es el menos denso: para tener la misma masa necesita ocupar más volumen. Es el bloque más grande, C."
+   },
+   {
+    "t": "Oro: densidad 19,3 g/mL",
+    "def": "",
+    "c": 0,
+    "e": "Es el más denso: con la misma masa ocupa el menor volumen. Es el bloque más chico, A."
+   },
+   {
+    "t": "Plata: densidad 10,5 g/mL",
+    "def": "",
+    "c": 1,
+    "e": "Su densidad está entre las otras dos: es el bloque mediano, B."
+   }
+  ],
+  "img": "<svg viewBox=\"0 0 470 250\" width=\"420\" role=\"img\" aria-label=\"Tres bloques: A chico, B mediano, C grande\"><polygon points=\"30,210 75,210 75,165 30,165\" fill=\"#b9b6a6\" stroke=\"#1d2320\" stroke-width=\"1.5\"/><polygon points=\"30,165 45.75,149.25 90.75,149.25 75,165\" fill=\"#6b6f68\" stroke=\"#1d2320\" stroke-width=\"1.5\"/><polygon points=\"75,210 90.75,194.25 90.75,149.25 75,165\" fill=\"#dedbd0\" stroke=\"#1d2320\" stroke-width=\"1.5\"/><text x=\"52.5\" y=\"238\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">A</text><polygon points=\"140,210 225,210 225,125 140,125\" fill=\"#b9b6a6\" stroke=\"#1d2320\" stroke-width=\"1.5\"/><polygon points=\"140,125 169.75,95.25 254.75,95.25 225,125\" fill=\"#6b6f68\" stroke=\"#1d2320\" stroke-width=\"1.5\"/><polygon points=\"225,210 254.75,180.25 254.75,95.25 225,125\" fill=\"#dedbd0\" stroke=\"#1d2320\" stroke-width=\"1.5\"/><text x=\"182.5\" y=\"238\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">B</text><polygon points=\"290,210 425,210 425,75 290,75\" fill=\"#b9b6a6\" stroke=\"#1d2320\" stroke-width=\"1.5\"/><polygon points=\"290,75 337.25,27.75 472.25,27.75 425,75\" fill=\"#6b6f68\" stroke=\"#1d2320\" stroke-width=\"1.5\"/><polygon points=\"425,210 472.25,162.75 472.25,27.75 425,75\" fill=\"#dedbd0\" stroke=\"#1d2320\" stroke-width=\"1.5\"/><text x=\"357.5\" y=\"238\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">C</text></svg>"
+ },
+ {
+  "n": 3,
+  "sec": 1,
+  "pts": 8,
+  "ap": [
+   "03"
+  ],
+  "tipo": "grilla",
+  "txt": "Indica a qué medición corresponden las unidades de medida.",
+  "columnas": [
+   "Longitud",
+   "Masa",
+   "Tiempo",
+   "Volumen",
+   "Temperatura",
+   "Ns/Nc"
+  ],
+  "filas": [
+   {
+    "t": "En el SI la unidad es el metro (m)",
+    "def": "",
+    "c": 0,
+    "e": "El metro es la unidad de longitud."
+   },
+   {
+    "t": "En el SI la unidad es el metro cúbico (m³)",
+    "def": "",
+    "c": 3,
+    "e": "El metro cúbico es la unidad de volumen."
+   },
+   {
+    "t": "En química se usan el mililitro (mL) o el centímetro cúbico (cm³)",
+    "def": "",
+    "c": 3,
+    "e": "1 mL = 1 cm³: son unidades de volumen."
+   },
+   {
+    "t": "En el SI la unidad es el kilogramo (kg)",
+    "def": "",
+    "c": 1,
+    "e": "El kilogramo es la unidad de masa."
+   },
+   {
+    "t": "En química se usan el gramo (g) y el miligramo (mg)",
+    "def": "",
+    "c": 1,
+    "e": "Son unidades de masa."
+   },
+   {
+    "t": "Normalmente usamos el °C",
+    "def": "",
+    "c": 4,
+    "e": "El grado Celsius es una unidad de temperatura."
+   },
+   {
+    "t": "En el SI la unidad es el kelvin (K)",
+    "def": "",
+    "c": 4,
+    "e": "El kelvin es la unidad de temperatura del SI."
+   },
+   {
+    "t": "En el SI su unidad es el segundo (s)",
+    "def": "",
+    "c": 2,
+    "e": "El segundo es la unidad de tiempo."
+   }
+  ]
+ },
+ {
+  "n": 4,
+  "sec": 1,
+  "pts": 1,
+  "ap": [
+   "03"
+  ],
+  "txt": "¿Qué es la densidad?",
+  "ok": 1,
+  "ops": [
+   {
+    "t": "Es una propiedad de la materia que surge de dividir la temperatura de una porción de sustancia o de un cuerpo por el volumen que ocupa.",
+    "e": "La densidad no usa la temperatura: es masa dividida por volumen."
+   },
+   {
+    "t": "Es una propiedad de la materia que surge de dividir la masa de una porción de sustancia o de un cuerpo por el volumen que esa porción ocupa.",
+    "e": "d = m / V."
+   },
+   {
+    "t": "Es una propiedad que solo tiene la materia en estado sólido.",
+    "e": "Los líquidos y los gases también tienen densidad."
+   },
+   {
+    "t": "Ninguna es correcta.",
+    "e": "Una de las opciones es la definición correcta."
+   }
+  ]
+ },
+ {
+  "n": 5,
+  "sec": 1,
+  "pts": 5,
+  "ap": [
+   "03"
+  ],
+  "tipo": "grilla",
+  "txt": "Indica qué sustancias flotan o no flotan en el mar Muerto (densidad 1,24 g/mL).",
+  "columnas": [
+   "Flota",
+   "No flota",
+   "Ns/Nc"
+  ],
+  "filas": [
+   {
+    "t": "Corcho (densidad 0,26 g/mL)",
+    "def": "",
+    "c": 0,
+    "e": "0,26 < 1,24: es menos denso que el agua del mar Muerto, flota."
+   },
+   {
+    "t": "Hielo (densidad 0,92 g/mL)",
+    "def": "",
+    "c": 0,
+    "e": "0,92 < 1,24: flota."
+   },
+   {
+    "t": "Mercurio (densidad 13,55 g/mL)",
+    "def": "",
+    "c": 1,
+    "e": "13,55 > 1,24: se hunde."
+   },
+   {
+    "t": "Cobre (densidad 8,96 g/mL)",
+    "def": "",
+    "c": 1,
+    "e": "8,96 > 1,24: se hunde."
+   },
+   {
+    "t": "Cuerpo humano (densidad promedio 0,95 g/mL)",
+    "def": "",
+    "c": 0,
+    "e": "0,95 < 1,24: flota, y por eso en el mar Muerto se flota con tanta facilidad."
+   }
+  ]
+ },
+ {
+  "n": 6,
+  "sec": 1,
+  "pts": 3,
+  "ap": [
+   "03"
+  ],
+  "tipo": "grilla",
+  "txt": "Suponiendo que estos metales estuvieran en estado líquido y no se mezclaran, ¿cómo se ordenarían si los volcáramos uno encima del otro en un recipiente?",
+  "columnas": [
+   "Arriba",
+   "En el medio",
+   "Abajo",
+   "Ns/Nc"
+  ],
+  "filas": [
+   {
+    "t": "Cobre (densidad 8,96 g/mL)",
+    "def": "",
+    "c": 1,
+    "e": "Su densidad está entre la del magnesio y la de la plata."
+   },
+   {
+    "t": "Magnesio (densidad 1,74 g/mL)",
+    "def": "",
+    "c": 0,
+    "e": "Es el menos denso: queda arriba."
+   },
+   {
+    "t": "Plata (densidad 10,49 g/mL)",
+    "def": "",
+    "c": 2,
+    "e": "Es el más denso: queda abajo."
+   }
+  ]
+ },
+ {
+  "n": 7,
+  "sec": 2,
+  "pts": 5,
+  "ap": [
+   "03"
+  ],
+  "txt": "El oro es un metal precioso químicamente inerte. Se usa sobre todo en joyería, odontología y dispositivos electrónicos. Un lingote de oro con una masa de 301 g tiene un volumen de 15,6 cm³. Calcula la densidad del oro.",
+  "ok": 2,
+  "ops": [
+   {
+    "t": "4,85 g/cm³",
+    "e": "No sale de dividir 301 g por 15,6 cm³."
+   },
+   {
+    "t": "0,0518 g/cm³",
+    "e": "Dividiste al revés: el volumen por la masa. La densidad es d = m / V."
+   },
+   {
+    "t": "19,3 g/cm³",
+    "e": "d = m / V = 301 g / 15,6 cm³ = 19,3 g/cm³."
+   },
+   {
+    "t": "4695,6 g/cm³",
+    "e": "Multiplicaste la masa por el volumen: hay que dividir."
+   },
+   {
+    "t": "285,4 g/cm³",
+    "e": "Restaste el volumen a la masa: hay que dividir."
+   },
+   {
+    "t": "21,1 g/cm³",
+    "e": "Revisa la cuenta: 301 ÷ 15,6."
+   },
+   {
+    "t": "301 g/cm³",
+    "e": "Esa es la masa, no la densidad."
+   }
+  ]
+ },
+ {
+  "n": 8,
+  "sec": 2,
+  "pts": 6,
+  "ap": [
+   "03"
+  ],
+  "txt": "Una pesa usada en el cinturón de un buzo tiene una masa de 0,226 kg. Cuando la pesa se coloca en una probeta graduada que contiene 200,0 cm³ de agua, el nivel del agua sube a 220,0 cm³. ¿Cuál es la densidad de la pesa?",
+  "ok": 0,
+  "ops": [
+   {
+    "t": "11,3 g/cm³",
+    "e": "V = 220,0 cm³ − 200,0 cm³ = 20,0 cm³; m = 0,226 kg = 226 g; d = 226 g / 20,0 cm³ = 11,3 g/cm³."
+   },
+   {
+    "t": "0,0113 g/cm³",
+    "e": "Usaste la masa en kilogramos (0,226 kg): hay que pasarla a gramos."
+   },
+   {
+    "t": "1,13 g/cm³",
+    "e": "Usaste 200 cm³ como volumen: el volumen de la pesa es lo que subió el agua, 20,0 cm³."
+   },
+   {
+    "t": "0,00113 g/cm³",
+    "e": "Revisa las unidades: la masa en gramos y el volumen que subió el agua."
+   },
+   {
+    "t": "226 g/cm³",
+    "e": "Esa es la masa en gramos, falta dividir por el volumen."
+   },
+   {
+    "t": "1,027 g/cm³",
+    "e": "Usaste 220 cm³ como volumen: el volumen de la pesa es la diferencia, 20,0 cm³."
+   },
+   {
+    "t": "0,088 g/cm³",
+    "e": "Dividiste al revés: el volumen por la masa. La densidad es d = m / V."
+   }
+  ]
+ },
+ {
+  "n": 9,
+  "sec": 2,
+  "pts": 5,
+  "ap": [
+   "03"
+  ],
+  "txt": "Una esfera de hierro tiene una masa de 787 g y un volumen de 100 cm³. Calcula la densidad del hierro.",
+  "ok": 0,
+  "ops": [
+   {
+    "t": "7,87 g/cm³",
+    "e": "d = 787 g / 100 cm³ = 7,87 g/cm³."
+   },
+   {
+    "t": "0,127 g/cm³",
+    "e": "Dividiste al revés: el volumen por la masa. La densidad es d = m / V."
+   },
+   {
+    "t": "78 700 g/cm³",
+    "e": "Multiplicaste: hay que dividir la masa por el volumen."
+   },
+   {
+    "t": "687 g/cm³",
+    "e": "Restaste: hay que dividir."
+   },
+   {
+    "t": "787 g/cm³",
+    "e": "Esa es la masa, no la densidad."
+   },
+   {
+    "t": "10 g/cm³",
+    "e": "Revisa la cuenta: 787 ÷ 100."
+   }
+  ]
+ },
+ {
+  "n": 10,
+  "sec": 2,
+  "pts": 7,
+  "ap": [
+   "03"
+  ],
+  "txt": "La densidad de la glucosa es 1,56 g/cm³. Un recipiente contiene 750 cm³ de glucosa. ¿Cuál es la masa de la glucosa?",
+  "ok": 0,
+  "ops": [
+   {
+    "t": "1170 g",
+    "e": "Despejo m de d = m / V: m = d · V = 1,56 g/cm³ · 750 cm³ = 1170 g."
+   },
+   {
+    "t": "0,00208 g",
+    "e": "Dividiste la densidad por el volumen: hay que multiplicar."
+   },
+   {
+    "t": "481 g",
+    "e": "Dividiste el volumen por la densidad: hay que multiplicar."
+   },
+   {
+    "t": "1560 g",
+    "e": "Revisa la cuenta: 1,56 · 750."
+   },
+   {
+    "t": "750 g",
+    "e": "Ese es el volumen en cm³, no la masa."
+   },
+   {
+    "t": "117 g",
+    "e": "Revisa dónde va la coma: 1,56 · 750 = 1170."
+   }
+  ]
+ },
+ {
+  "n": 11,
+  "sec": 2,
+  "pts": 7,
+  "ap": [
+   "03"
+  ],
+  "txt": "Un cilindro de cobre tiene un diámetro de base de 60 mm y una altura de 10 cm. La densidad del cobre es 8,96 g/cm³. ¿Cuál es la masa del cilindro? (Volumen del cilindro = π · radio² · altura)",
+  "ok": 0,
+  "ops": [
+   {
+    "t": "2533 g",
+    "e": "Radio = 60 mm ÷ 2 = 30 mm = 3 cm; V = π · (3 cm)² · 10 cm = 282,7 cm³; m = d · V = 8,96 g/cm³ · 282,7 cm³ = 2533 g."
+   },
+   {
+    "t": "84,6 g",
+    "e": "Revisa el volumen: el radio va al cuadrado."
+   },
+   {
+    "t": "846 g",
+    "e": "Revisa el volumen: falta multiplicar por π o el radio no está al cuadrado."
+   },
+   {
+    "t": "10 133 g",
+    "e": "Usaste el diámetro (6 cm) en lugar del radio (3 cm)."
+   },
+   {
+    "t": "896 g",
+    "e": "Revisa el volumen del cilindro: π · radio² · altura."
+   },
+   {
+    "t": "31,6 g",
+    "e": "Dividiste el volumen por la densidad: hay que multiplicar."
+   }
+  ]
+ },
+ {
+  "n": 12,
+  "sec": 2,
+  "pts": 7,
+  "ap": [
+   "03"
+  ],
+  "txt": "Una pequeña caja cúbica de aluminio tiene un lado de 5 cm. La densidad del aluminio es 2,7 g/cm³. ¿Cuál es la masa de la caja?",
+  "ok": 0,
+  "ops": [
+   {
+    "t": "337,5 g",
+    "e": "V = 5 cm · 5 cm · 5 cm = 125 cm³; m = 2,7 g/cm³ · 125 cm³ = 337,5 g."
+   },
+   {
+    "t": "13,5 g",
+    "e": "Multiplicaste la densidad por el lado: el volumen del cubo es lado · lado · lado."
+   },
+   {
+    "t": "67,5 g",
+    "e": "Usaste el área de una cara (25 cm²): el volumen es lado³ = 125 cm³."
+   },
+   {
+    "t": "46,3 g",
+    "e": "Dividiste el volumen por la densidad: hay que multiplicar."
+   },
+   {
+    "t": "125 g",
+    "e": "Ese es el volumen en cm³, falta multiplicar por la densidad."
+   }
+  ]
+ },
+ {
+  "n": 13,
+  "sec": 2,
+  "pts": 7,
+  "ap": [
+   "03"
+  ],
+  "txt": "La masa de un recipiente vacío es de 882,5 dg. La masa del recipiente con un líquido X es de 150 500 mg. Si la densidad del líquido es 0,758 g/mL, ¿cuál es el volumen del líquido en el recipiente?",
+  "ok": 0,
+  "ops": [
+   {
+    "t": "82,12 cm³",
+    "e": "882,5 dg = 88,25 g; 150 500 mg = 150,5 g; masa del líquido = 150,5 g − 88,25 g = 62,25 g; V = m / d = 62,25 g / 0,758 g/mL = 82,12 mL = 82,12 cm³."
+   },
+   {
+    "t": "198,55 cm³",
+    "e": "Usaste la masa del recipiente lleno (150,5 g): primero hay que restar la masa del recipiente vacío."
+   },
+   {
+    "t": "47,19 cm³",
+    "e": "Multiplicaste la masa por la densidad: para el volumen, V = m / d."
+   },
+   {
+    "t": "1973 cm³",
+    "e": "Revisa las conversiones de dg y mg a gramos."
+   },
+   {
+    "t": "116,4 cm³",
+    "e": "Usaste la masa del recipiente vacío: la masa del líquido es la diferencia."
+   }
+  ]
+ },
+ {
+  "n": 14,
+  "sec": 2,
+  "pts": 5,
+  "ap": [
+   "03"
+  ],
+  "txt": "En un supermercado venden 3 L de helado a $ 18.350 (la densidad del helado es 0,5 kg/L). En una heladería, el kilo de helado cuesta $ 16.000. ¿Cuál es más barato?",
+  "ok": 1,
+  "ops": [
+   {
+    "t": "El de la heladería",
+    "e": "Calcula cuánto cuesta el kilo en el supermercado y compara."
+   },
+   {
+    "t": "El del supermercado",
+    "e": "m = d · V = 0,5 kg/L · 3 L = 1,5 kg; precio por kilo = $ 18.350 ÷ 1,5 kg = $ 12.233 el kilo, menos que los $ 16.000 de la heladería."
+   },
+   {
+    "t": "Me falta información para poder responder",
+    "e": "Con la densidad puedes pasar los litros a kilos."
+   },
+   {
+    "t": "No puedo comparar porque uno lo venden por litro y el otro por kilo",
+    "e": "Sí se puede: la densidad relaciona la masa con el volumen."
+   }
+  ]
+ }
+];
+PREGUNTAS.forEach(q => { if (!q.tipo) q.ops.push(NSNC); });
+const APRENDIZAJES = [
+  { id: "03", nombre: "Propiedades de la materia: masa, volumen y densidad" }
+];
+// Mínimo para aprobar: el menor puntaje que da nota 7 (10 × puntos ÷ máximo, truncada)
+APRENDIZAJES.forEach(a => { const max = PREGUNTAS.filter(q => q.ap.includes(a.id)).reduce((s, q) => s + q.pts, 0); a.min = Math.ceil(0.7 * max - 1e-9); });
+
+/* ---------- Estado: puntos obtenidos por pregunta (null = sin responder) ---------- */
+const puntos = {};
+
+function bloque(q) {
+  const div = document.createElement("div"); div.className = "pregunta-bloque"; div.id = `p${q.n}`;
+  div.innerHTML = `<div class="enunciado"><span class="nro">${q.n}.</span><span class="txt">${q.txt}</span><span class="pts">${q.pts} pts · ${q.ap.join(" y ")}</span></div>` +
+    (q.frase ? `<p class="frase">«${q.frase}»</p>` : "") + (q.img ? `<div class="figura-q">${q.img}</div>` : "") + `<div class="cuerpo"></div>`;
+  puntos[q.n] = null;
+  const cuerpo = $(".cuerpo", div);
+  (q.tipo === "grilla" ? armarGrilla : q.tipo === "multi" ? armarMulti : q.tipo === "checks" ? armarChecks : q.tipo === "texto" ? armarTexto : armarLista)(q, cuerpo);
+  return div;
+}
+function botones(cuerpo, alComprobar, alReiniciar) {
+  const f = document.createElement("div"); f.className = "fila-botones";
+  f.innerHTML = `<button type="button" class="boton">Comprobar</button><button type="button" class="boton sec" disabled>Intentar de nuevo</button>`;
+  const dev = document.createElement("div"); dev.className = "devolucion oculto"; dev.setAttribute("aria-live", "polite");
+  cuerpo.append(f, dev);
+  const [bC, bR] = $$("button", f);
+  bC.addEventListener("click", () => { if (alComprobar(dev) !== false) { bC.disabled = true; bR.disabled = false; } });
+  bR.addEventListener("click", () => { alReiniciar(); dev.className = "devolucion oculto"; bC.disabled = false; bR.disabled = true; });
+}
+function armarLista(q, cuerpo) {
+  const lista = document.createElement("div"); lista.className = "opciones-lista";
+  q.ops.forEach((o, i) => {
+    const l = document.createElement("label"); l.className = "opcion";
+    l.innerHTML = `<input type="radio" name="q${q.n}" value="${i}"><span>${o.t}<span class="exp oculto">${o.e}</span></span>`;
+    lista.appendChild(l);
+  });
+  cuerpo.appendChild(lista);
+  botones(cuerpo, dev => {
+    const sel = $$("input", lista).findIndex(x => x.checked);
+    if (sel < 0) { mostrar(dev, "info", "Elige una opción antes de comprobar."); return false; }
+    $$(".opcion", lista).forEach((l, i) => {
+      if (i === q.ok) { l.classList.add("bien"); $(".exp", l).classList.remove("oculto"); }
+      else if (i === sel) { l.classList.add("mal"); $(".exp", l).classList.remove("oculto"); }
+      $("input", l).disabled = true;
+    });
+    const ok = sel === q.ok;
+    puntos[q.n] = ok ? q.pts : 0;
+    const correcta = q.ops[q.ok].t.replace(/<[^>]+>/g, "");
+    mostrar(dev, ok ? "ok" : "mal", ok ? `<strong>¡Correcta!</strong> ${q.ops[q.ok].e}` : `<strong>Revisa.</strong> La respuesta correcta es «${correcta}». ${q.ops[q.ok].e}`);
+    resumen();
+  }, () => {
+    $$(".opcion", lista).forEach(l => { l.classList.remove("bien", "mal"); $(".exp", l).classList.add("oculto"); const i = $("input", l); i.disabled = false; i.checked = false; });
+    puntos[q.n] = null; resumen();
+  });
+}
+function armarGrilla(q, cuerpo) {
+  const t = document.createElement("table"); t.className = "grilla";
+  t.innerHTML = `<thead><tr><th>Término</th>${q.columnas.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>` +
+    q.filas.map((f, i) => `<tr><td><strong>${f.t}:</strong> ${f.def ? `<span class="def">${f.def}</span>` : ""}<span class="exp oculto">${f.e}</span></td>${q.columnas.map((c, j) => `<td><input type="radio" name="g${q.n}_${i}" value="${j}" aria-label="${f.t}: ${c}"></td>`).join("")}</tr>`).join("") + `</tbody>`;
+  cuerpo.appendChild(t);
+  botones(cuerpo, dev => {
+    const filas = $$("tbody tr", t);
+    const sel = filas.map(tr => $$("input", tr).findIndex(x => x.checked));
+    if (sel.some(s => s < 0)) { mostrar(dev, "info", "Marca una opción en cada fila antes de comprobar."); return false; }
+    let bien = 0;
+    filas.forEach((tr, i) => {
+      const ok = sel[i] === q.filas[i].c; if (ok) bien++;
+      tr.classList.add(ok ? "bien" : "mal"); $(".exp", tr).classList.remove("oculto");
+      $$("td", tr)[q.filas[i].c + 1].classList.add("correcta");
+      $$("input", tr).forEach(x => x.disabled = true);
+    });
+    puntos[q.n] = bien;
+    mostrar(dev, bien === q.filas.length ? "ok" : "mal", `<strong>${bien} de ${q.filas.length} filas correctas.</strong> La opción correcta de cada fila está sombreada en verde.`);
+    resumen();
+  }, () => {
+    $$("tbody tr", t).forEach(tr => { tr.classList.remove("bien", "mal"); $(".exp", tr).classList.add("oculto"); $$("td", tr).forEach(td => td.classList.remove("correcta")); $$("input", tr).forEach(x => { x.disabled = false; x.checked = false; }); });
+    puntos[q.n] = null; resumen();
+  });
+}
+
+
+function armarMulti(q, cuerpo) {
+  const t = document.createElement("table"); t.className = "grilla";
+  t.innerHTML = `<thead><tr><th>Característica</th>${q.columnas.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>` +
+    q.filas.map((f, i) => `<tr><td><strong>${f.t}</strong><span class="exp oculto">${f.e}</span></td>${q.columnas.map((c, j) => `<td><input type="checkbox" name="m${q.n}_${i}" value="${j}" aria-label="${f.t}: ${c}"></td>`).join("")}</tr>`).join("") + `</tbody>`;
+  cuerpo.appendChild(t);
+  botones(cuerpo, dev => {
+    const filas = $$("tbody tr", t);
+    const sel = filas.map(tr => $$("input", tr).map((x, j) => x.checked ? j : -1).filter(j => j >= 0));
+    if (sel.some(s => !s.length)) { mostrar(dev, "info", "Marca al menos un estado en cada fila antes de comprobar."); return false; }
+    let bien = 0;
+    filas.forEach((tr, i) => {
+      const c = q.filas[i].c, ok = sel[i].length === c.length && c.every(j => sel[i].includes(j)); if (ok) bien++;
+      tr.classList.add(ok ? "bien" : "mal"); $(".exp", tr).classList.remove("oculto");
+      c.forEach(j => $$("td", tr)[j + 1].classList.add("correcta"));
+      $$("input", tr).forEach(x => x.disabled = true);
+    });
+    puntos[q.n] = bien;
+    mostrar(dev, bien === q.filas.length ? "ok" : "mal", `<strong>${bien} de ${q.filas.length} filas correctas.</strong> Los estados correctos de cada fila están sombreados en verde. Una fila vale solo si marcaste todos los que corresponden y ninguno de más.`);
+    resumen();
+  }, () => {
+    $$("tbody tr", t).forEach(tr => { tr.classList.remove("bien", "mal"); $(".exp", tr).classList.add("oculto"); $$("td", tr).forEach(td => td.classList.remove("correcta")); $$("input", tr).forEach(x => { x.disabled = false; x.checked = false; }); });
+    puntos[q.n] = null; resumen();
+  });
+}
+
+function armarChecks(q, cuerpo) {
+  const lista = document.createElement("div"); lista.className = "opciones-lista";
+  q.ops.forEach((o, i) => {
+    const l = document.createElement("label"); l.className = "opcion";
+    l.innerHTML = `<input type="checkbox" name="q${q.n}" value="${i}"><span>${o.t}<span class="exp oculto">${o.e}</span></span>`;
+    lista.appendChild(l);
+  });
+  cuerpo.appendChild(lista);
+  botones(cuerpo, dev => {
+    const sel = $$("input", lista).map((x, i) => x.checked ? i : -1).filter(i => i >= 0);
+    if (!sel.length) { mostrar(dev, "info", "Marca al menos una opción antes de comprobar."); return false; }
+    $$(".opcion", lista).forEach((l, i) => {
+      const deb = q.ok.includes(i), marc = sel.includes(i);
+      if (deb) l.classList.add(marc ? "bien" : "falta");
+      else if (marc) l.classList.add("mal");
+      if (deb || marc) $(".exp", l).classList.remove("oculto");
+      $("input", l).disabled = true;
+    });
+    const ok = sel.length === q.ok.length && q.ok.every(i => sel.includes(i));
+    puntos[q.n] = ok ? q.pts : 0;
+    mostrar(dev, ok ? "ok" : "mal", ok ? "<strong>¡Correcta!</strong> Marcaste todas las que corresponden y ninguna de más."
+      : "<strong>Revisa.</strong> Las opciones correctas están en verde (con borde punteado las que te faltó marcar). Para sumar los puntos hay que marcar todas las correctas y ninguna incorrecta.");
+    resumen();
+  }, () => {
+    $$(".opcion", lista).forEach(l => { l.classList.remove("bien", "mal", "falta"); $(".exp", l).classList.add("oculto"); const i = $("input", l); i.disabled = false; i.checked = false; });
+    puntos[q.n] = null; resumen();
+  });
+}
+function armarTexto(q, cuerpo) {
+  const t = document.createElement("table"); t.className = "grilla";
+  t.innerHTML = `<thead><tr><th>${q.col1}</th><th>${q.col2}</th></tr></thead><tbody>` +
+    q.filas.map((f, i) => `<tr><td><strong>${f.t}</strong><span class="exp oculto">${f.e}</span></td><td><input type="text" class="campo" autocomplete="off" spellcheck="false" aria-label="${f.t}"></td></tr>`).join("") + `</tbody>`;
+  cuerpo.appendChild(t);
+  botones(cuerpo, dev => {
+    const filas = $$("tbody tr", t);
+    const val = filas.map(tr => $("input", tr).value.trim());
+    if (val.some(v => !v)) { mostrar(dev, "info", "Completa todas las filas antes de comprobar."); return false; }
+    let bien = 0;
+    filas.forEach((tr, i) => {
+      const f = q.filas[i], ok = [f.r].concat(f.alt || []).includes(val[i]); if (ok) bien++;
+      tr.classList.add(ok ? "bien" : "mal"); $(".exp", tr).classList.remove("oculto"); $("input", tr).disabled = true;
+    });
+    puntos[q.n] = bien;
+    mostrar(dev, bien === q.filas.length ? "ok" : "mal", `<strong>${bien} de ${q.filas.length} correctas.</strong> ${q.nota || ""}`);
+    resumen();
+  }, () => {
+    $$("tbody tr", t).forEach(tr => { tr.classList.remove("bien", "mal"); $(".exp", tr).classList.add("oculto"); const x = $("input", tr); x.disabled = false; x.value = ""; });
+    puntos[q.n] = null; resumen();
+  });
+}
+/* ---------- Resultado por aprendizaje (nota truncada, sin redondear) ---------- */
+function resumen() {
+  const nombre = $("#nombre").value.trim() || "(escribe tu nombre arriba)";
+  const fecha = new Date().toLocaleDateString("es-AR", { day: "2-digit", month: "2-digit", year: "numeric" });
+  const respondidas = PREGUNTAS.filter(q => puntos[q.n] !== null).length;
+  let todos = true;
+  const filas = APRENDIZAJES.map(a => {
+    const qs = PREGUNTAS.filter(q => q.ap.includes(a.id));
+    const max = qs.reduce((s, q) => s + q.pts, 0);
+    const obt = qs.reduce((s, q) => s + (puntos[q.n] || 0), 0);
+    const faltan = qs.filter(q => puntos[q.n] === null).length;
+    const nota = Math.floor(10 * obt / max);
+    const aprueba = nota >= 7 && faltan === 0;
+    if (!aprueba) todos = false;
+    const estado = faltan ? `<span class="marca-pend">faltan ${faltan}</span>` : aprueba ? `<span class="marca-ok">✓ aprobado</span>` : `<span class="marca-mal">✗ a recuperar</span>`;
+    return `<tr><td><strong>${a.id}</strong> · ${a.nombre}<br><span class="nota">Preguntas ${qs.map(q => q.n).join(", ")}</span></td><td>${obt} de ${max}</td><td>${a.min}</td><td>${faltan ? "–" : nota}</td><td>${estado}</td></tr>`;
+  }).join("");
+  const total = PREGUNTAS.reduce((s, q) => s + (puntos[q.n] || 0), 0);
+  const final = respondidas < PREGUNTAS.length
+    ? `<p class="nota">Respondiste ${respondidas} de ${PREGUNTAS.length} preguntas. El resultado final aparece cuando respondas todas.</p>`
+    : todos ? `<p class="total marca-ok">Aprobaste todos los aprendizajes.</p>` : `<p class="total marca-mal">Hay aprendizajes para repasar antes del coloquio.</p><p class="nota">Vuelve a leer la teoría y los TP resueltos, y prueba otra vez las preguntas en rojo.</p>`;
+  $("#resumen").innerHTML = `<h3>Autoevaluación N° 4 · Propiedades de la materia (masa, volumen y densidad)</h3>
+    <div class="cab"><span>${nombre}</span><span>${fecha}</span></div>
+    <div style="overflow-x:auto"><table><thead><tr><th>Aprendizaje</th><th>Puntos</th><th>Mínimo</th><th>Nota</th><th>Estado</th></tr></thead><tbody>${filas}</tbody></table></div>
+    <p class="nota">Puntos de toda la autoevaluación: ${total} de 69. La nota es 10 × puntos ÷ máximo, sin redondear.</p>${final}`;
+}
+
+[1, 2].forEach(s => { const h = $(`#preguntas${s}`); PREGUNTAS.filter(q => q.sec === s).forEach(q => h.appendChild(bloque(q))); });
+$("#nombre").addEventListener("input", resumen);
+resumen();
+
+</script>
+</body>
+</html>

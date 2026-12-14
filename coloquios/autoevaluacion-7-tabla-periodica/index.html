@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autoevaluación N° 7: Tabla periódica y el átomo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../clases/01-materia-medicion-densidad/simuladores/estilo.css">
+<style>
+.aviso { border: 2px solid var(--warn); background: color-mix(in srgb, var(--warn) 10%, var(--surface)); border-radius: 12px; padding: 14px 18px; }
+.aviso strong { color: var(--warn); }
+.nombre-alumno { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.nombre-alumno input { font: inherit; font-size: 20px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); min-width: 280px; }
+
+.pregunta-bloque { border-top: 1px solid var(--line); padding-top: 18px; display: grid; gap: 12px; }
+.enunciado { display: flex; gap: 12px; align-items: baseline; }
+.enunciado .nro { font-family: var(--font-mono); font-size: 20px; color: var(--accent); min-width: 34px; }
+.enunciado .txt { font-size: 19px; font-weight: 600; }
+.enunciado .pts { font-family: var(--font-mono); font-size: 13px; color: var(--muted); white-space: nowrap; }
+.frase { margin: 0 0 0 46px; font-size: 18px; font-style: italic; border-left: 4px solid #5a6fb0; padding: 8px 14px; background: var(--bg); border-radius: 0 10px 10px 0; }
+.cuerpo { margin-left: 46px; display: grid; gap: 12px; }
+@media (max-width: 700px) { .cuerpo, .frase { margin-left: 0; } }
+
+.opciones-lista { display: grid; gap: 8px; }
+.opcion { display: flex; gap: 12px; align-items: center; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); cursor: pointer; min-height: 48px; font-size: 17px; }
+.opcion input { width: 22px; height: 22px; accent-color: var(--accent); flex: none; }
+.opcion.bien { border-color: var(--ok); box-shadow: inset 4px 0 0 var(--ok); }
+.opcion.mal { border-color: var(--bad); box-shadow: inset 4px 0 0 var(--bad); }
+.opcion .exp { display: block; font-size: 14px; color: var(--muted); margin-top: 4px; }
+
+.grilla { border-collapse: collapse; width: 100%; font-size: 16px; }
+.grilla th, .grilla td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: center; }
+.grilla th:first-child, .grilla td:first-child { text-align: left; }
+.grilla input { width: 24px; height: 24px; accent-color: var(--accent); cursor: pointer; }
+.grilla tr.bien td:first-child { box-shadow: inset 4px 0 0 var(--ok); }
+.grilla tr.mal td:first-child { box-shadow: inset 4px 0 0 var(--bad); }
+.grilla .def { display: block; font-size: 14px; color: var(--muted); }
+.grilla .exp { display: block; font-size: 13px; color: var(--ink); margin-top: 4px; }
+.grilla td.correcta { background: color-mix(in srgb, var(--ok) 18%, transparent); }
+
+.devolucion { border-radius: 10px; padding: 12px 16px; font-size: 16px; }
+.devolucion.ok { background: color-mix(in srgb, var(--ok) 14%, var(--surface)); border: 1px solid var(--ok); }
+.devolucion.mal { background: color-mix(in srgb, var(--bad) 10%, var(--surface)); border: 1px solid var(--bad); }
+.devolucion.info { background: var(--bg); border: 1px solid var(--line); }
+
+.lectura-texto { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; font-size: 17px; line-height: 1.65; }
+.lectura-texto h3 { margin-bottom: 8px; }
+.lectura-texto ul, .lectura-texto ol { padding-left: 22px; }
+details.texto > summary { cursor: pointer; font-weight: 600; font-size: 17px; padding: 6px 0; }
+
+.resumen { border: 2px solid var(--accent); border-radius: 14px; padding: 18px; display: grid; gap: 10px; background: var(--surface); }
+.resumen h3 { color: var(--accent); }
+.resumen .cab { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 15px; }
+.resumen table { border-collapse: collapse; width: 100%; }
+.resumen th, .resumen td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: center; font-size: 15px; }
+.resumen th:first-child, .resumen td:first-child { text-align: left; }
+.resumen .total { font-size: 20px; font-weight: 700; }
+.marca-ok { color: var(--ok); font-weight: 700; }
+.marca-mal { color: var(--bad); font-weight: 700; }
+.marca-pend { color: var(--muted); }
+
+/* Unir con flechas */
+.unir { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(40px, 120px) minmax(0, 1.6fr); gap: 0; align-items: start; }
+.unir .col { display: grid; gap: 10px; }
+.unir .col.der { grid-column: 3; }
+.unir svg.lineas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.punto { text-align: left; font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); cursor: pointer; min-height: 48px; }
+.col.izq .punto { font-weight: 600; }
+.punto[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 1px; }
+.punto.unido { border-color: var(--accent); }
+.punto.bien { border-color: var(--ok); box-shadow: inset 4px 0 0 var(--ok); }
+.punto.mal { border-color: var(--bad); box-shadow: inset 4px 0 0 var(--bad); }
+@media (max-width: 640px) { .unir { grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1.4fr); } .punto { font-size: 14px; padding: 8px; } }
+
+/* Completar */
+.banco { display: flex; flex-wrap: wrap; gap: 8px; }
+.banco span { border: 1px dashed var(--line); border-radius: 8px; padding: 4px 10px; font-size: 16px; background: var(--bg); }
+.completar { font-size: 18px; line-height: 2.2; }
+.completar input { font: inherit; font-size: 17px; width: 9.5em; padding: 2px 8px; border: none; border-bottom: 2px solid var(--muted); background: var(--bg); color: var(--ink); border-radius: 4px 4px 0 0; }
+.completar input.bien { border-bottom-color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, var(--bg)); }
+.completar input.mal { border-bottom-color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, var(--bg)); }
+.solucion { font-size: 14px; color: var(--ok); font-weight: 600; }
+
+/* Tabla de datos */
+.tabla-datos { border-collapse: collapse; }
+.tabla-datos th, .tabla-datos td { border: 1px solid var(--line); padding: 6px 10px; text-align: center; }
+.tabla-datos input { font: inherit; width: 5.5em; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); text-align: center; }
+.tabla-datos input.bien { border-color: var(--ok); box-shadow: 0 0 0 2px var(--ok); }
+.tabla-datos input.mal { border-color: var(--bad); box-shadow: 0 0 0 2px var(--bad); }
+.opcion svg.mini { width: 170px; height: auto; display: block; margin: 4px 0; }
+.opcion svg.mini text { font-family: "IBM Plex Sans", sans-serif; }
+.opcion.falta { outline: 2px dashed #2f8a4f; outline-offset: -2px; }
+.figura-q { margin: 6px 0 10px; } .figura-q svg { max-width: 100%; height: auto; display: block; }
+.figura-q svg text, svg.nuc text { font-family: "IBM Plex Sans", system-ui, sans-serif; }
+.opcion svg.nuc { width: 110px; height: auto; display: block; }
+input.campo { font: inherit; padding: 4px 8px; width: 100%; max-width: 220px; border: 1px solid #b9c0ba; border-radius: 6px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="kicker">CIENCIAS NATURALES – QUÍMICA · 1.ER AÑO · AUTOEVALUACIÓN</div>
+  <h1>Autoevaluación N° 7: Tabla periódica y el átomo</h1>
+  <p class="lead">Las preguntas de la <strong>Evaluación N° 7</strong>, con corrección y explicación inmediatas. Ten a mano tu tabla periódica, como en la evaluación.</p>
+</header>
+
+<nav class="secciones" aria-label="Partes">
+  <div class="fila">
+    <a href="../evaluacion-7/">← Evaluación N° 7</a>
+    <a href="../../teoria/tabla-periodica-y-atomo/">Teoría</a>
+    <a href="#s1">1 · Tabla periódica</a>
+    <a href="#s2">2 · Símbolos y fórmulas</a>
+    <a href="#s3">3 · Z y A</a>
+    <a href="#s4">4 · El átomo</a>
+    <a href="#resultado">Resultado</a>
+    <button type="button" id="tema">Tema oscuro</button>
+  </div>
+</nav>
+
+<main>
+
+<section class="bloque">
+  <div class="lema" role="note" style="border-left:6px solid var(--accent);background:var(--surface);border-radius:0 12px 12px 0;padding:14px 18px;font-size:18px;line-height:1.5"><strong>De los errores se aprende…</strong> siempre y cuando revise en qué me equivoqué, porque si no, no voy a aprender nada y seguiré cometiendo los mismos errores.<span style="display:block;font-size:15px;color:var(--muted);margin-top:6px">Cada vez que una respuesta salga en rojo, lee la explicación y anota en tu carpeta en qué te equivocaste antes de seguir.</span></div>
+  <div class="aviso" role="note">
+    <strong>Importante: esta página no guarda tus respuestas.</strong> Ten a mano tu carpeta para anotar en qué te equivocaste. Si la recargas o la cierras, se borra todo. Al terminar, haz una <strong>captura de pantalla del recuadro de resultados</strong>.
+  </div>
+  <div class="nombre-alumno">
+    <label for="nombre" style="font-weight:600">Apellido y nombre</label>
+    <input id="nombre" type="text" autocomplete="name" placeholder="Escribe tu apellido y nombre">
+    <span class="nota">Aparece en el recuadro de resultados, para que tu captura quede identificada.</span>
+  </div>
+</section>
+
+<section class="bloque" id="s1">
+  <div class="titulo"><span class="num">SECCIÓN 1</span><h2>La tabla periódica (aprendizaje 11)</h2></div>
+  <p class="nota">En las cuadrículas, cada fila correcta vale 1 punto.</p>
+  <div id="preguntas1"></div>
+</section>
+
+<section class="bloque" id="s2">
+  <div class="titulo"><span class="num">SECCIÓN 2</span><h2>Símbolos y fórmulas (aprendizaje 12)</h2></div>
+  <p class="nota">En las preguntas de «marca todas», para sumar hay que marcar todas las correctas y ninguna de más.</p>
+  <div id="preguntas2"></div>
+</section>
+
+<section class="bloque" id="s3">
+  <div class="titulo"><span class="num">SECCIÓN 3</span><h2>Componentes submicroscópicos (aprendizaje 13)</h2></div>
+  <p class="nota">Protones = Z; neutrones = A − Z; en el átomo neutro, electrones = Z.</p>
+  <div id="preguntas3"></div>
+</section>
+
+<section class="bloque" id="s4">
+  <div class="titulo"><span class="num">SECCIÓN 4</span><h2>El modelo atómico actual (aprendizaje 14)</h2></div>
+  
+  <div id="preguntas4"></div>
+</section>
+
+<section class="bloque" id="resultado">
+  <div class="titulo"><span class="num">RESULTADO</span><h2>Tu resultado por aprendizaje</h2></div>
+  <div class="resumen" id="resumen"></div>
+  <p class="nota" style="margin-top:8px"><strong>De los errores se aprende:</strong> antes de volver a intentar, revisa cada respuesta en rojo y anota en tu carpeta en qué te equivocaste.</p>
+</section>
+
+
+
+</main>
+<footer>Ciencias Naturales – Química · 1.er año · Ing. Agr. Silvina C. Prieto. Esta página no guarda datos: todo se borra al cerrarla.</footer>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+/* ---------- Tema claro/oscuro ---------- */
+(() => {
+  const b = $("#tema"), raiz = document.documentElement;
+  let t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const ap = () => { raiz.dataset.theme = t; b.textContent = t === "dark" ? "Tema claro" : "Tema oscuro"; };
+  ap(); b.addEventListener("click", () => { t = t === "dark" ? "light" : "dark"; ap(); });
+})();
+function mostrar(dev, tipo, html) { dev.className = `devolucion ${tipo}`; dev.innerHTML = html; }
+
+/* ---------- Preguntas de la evaluación ----------
+   sec: sección · pts: puntos · ap: aprendizajes en los que cuenta · ok: índice de la opción correcta */
+const NSNC = { t: "No sabe / No contesta", e: "No suma puntos. Lee otra vez la parte del texto que corresponde." };
+const PREGUNTAS = [
+ {
+  "n": 1,
+  "sec": 1,
+  "pts": 1,
+  "ap": [
+   "11"
+  ],
+  "txt": "¿Cómo está organizada la tabla periódica?",
+  "ok": 0,
+  "ops": [
+   {
+    "t": "Según el número atómico, en períodos y grupos.",
+    "e": "Moseley (1913) ordenó los elementos por número atómico creciente."
+   },
+   {
+    "t": "Según el número másico, en períodos y grupos.",
+    "e": "El número másico no es el criterio de orden; Mendeléiev usó la masa atómica y Moseley, el número atómico."
+   },
+   {
+    "t": "Está organizada al azar.",
+    "e": "Los elementos de un mismo grupo tienen propiedades parecidas: no es al azar."
+   }
+  ]
+ },
+ {
+  "n": 2,
+  "sec": 1,
+  "pts": 4,
+  "ap": [
+   "11"
+  ],
+  "tipo": "grilla",
+  "txt": "Hay grupos que tienen nombres especiales. Marca el número de grupo (según la numeración actual) de cada uno.",
+  "columnas": [
+   "Grupo 1",
+   "Grupo 2",
+   "Grupo 17",
+   "Grupo 18",
+   "Ns/Nc"
+  ],
+  "filas": [
+   {
+    "t": "Metales alcalinos",
+    "def": "",
+    "c": 0,
+    "e": "Grupo 1: Li, Na, K, Rb, Cs y Fr."
+   },
+   {
+    "t": "Metales alcalinotérreos",
+    "def": "",
+    "c": 1,
+    "e": "Grupo 2: Be, Mg, Ca, Sr, Ba y Ra."
+   },
+   {
+    "t": "Halógenos",
+    "def": "",
+    "c": 2,
+    "e": "Grupo 17: F, Cl, Br, I y At."
+   },
+   {
+    "t": "Gases nobles",
+    "def": "",
+    "c": 3,
+    "e": "Grupo 18: He, Ne, Ar, Kr, Xe y Rn."
+   }
+  ]
+ },
+ {
+  "n": 3,
+  "sec": 1,
+  "pts": 5,
+  "ap": [
+   "11"
+  ],
+  "tipo": "grilla",
+  "txt": "Busca en la tabla cuál es el elemento que está en cada lugar.",
+  "columnas": [
+   "Carbono",
+   "Flúor",
+   "Magnesio",
+   "Sodio",
+   "Radón",
+   "Ns/Nc"
+  ],
+  "filas": [
+   {
+    "t": "Período 2, grupo 14",
+    "def": "",
+    "c": 0,
+    "e": "Carbono (C, Z = 6)."
+   },
+   {
+    "t": "Período 2, grupo 17",
+    "def": "",
+    "c": 1,
+    "e": "Flúor (F, Z = 9)."
+   },
+   {
+    "t": "Período 3, grupo de los metales alcalinotérreos",
+    "def": "",
+    "c": 2,
+    "e": "Magnesio (Mg, Z = 12), grupo 2."
+   },
+   {
+    "t": "Período 3, grupo de los metales alcalinos",
+    "def": "",
+    "c": 3,
+    "e": "Sodio (Na, Z = 11), grupo 1."
+   },
+   {
+    "t": "Período 6, grupo 18",
+    "def": "",
+    "c": 4,
+    "e": "Radón (Rn, Z = 86)."
+   }
+  ]
+ },
+ {
+  "n": 4,
+  "sec": 1,
+  "pts": 2,
+  "ap": [
+   "11"
+  ],
+  "txt": "¿A qué grupo y período pertenece el carbono?",
+  "ok": 0,
+  "ops": [
+   {
+    "t": "Grupo 14, período 2",
+    "e": "El carbono (Z = 6) está en la segunda fila y en la columna 14."
+   },
+   {
+    "t": "Grupo 16, período 6",
+    "e": "Revisa la tabla: ese lugar es del polonio."
+   },
+   {
+    "t": "Grupo 15, período 5",
+    "e": "Ese lugar es del antimonio."
+   },
+   {
+    "t": "Grupo 3, período 4",
+    "e": "Ese lugar es del escandio."
+   }
+  ]
+ },
+ {
+  "n": 5,
+  "sec": 1,
+  "pts": 7,
+  "ap": [
+   "11"
+  ],
+  "tipo": "grilla",
+  "txt": "Cada fila horizontal de la tabla periódica es un período. Marca cuántos elementos hay en cada período.",
+  "columnas": [
+   "2 elementos",
+   "8 elementos",
+   "18 elementos",
+   "32 elementos",
+   "Ns/Nc"
+  ],
+  "filas": [
+   {
+    "t": "Período 1",
+    "def": "",
+    "c": 0,
+    "e": "H y He."
+   },
+   {
+    "t": "Período 2",
+    "def": "",
+    "c": 1,
+    "e": "Del Li al Ne."
+   },
+   {
+    "t": "Período 3",
+    "def": "",
+    "c": 1,
+    "e": "Del Na al Ar."
+   },
+   {
+    "t": "Período 4",
+    "def": "",
+    "c": 2,
+    "e": "Del K al Kr."
+   },
+   {
+    "t": "Período 5",
+    "def": "",
+    "c": 2,
+    "e": "Del Rb al Xe."
+   },
+   {
+    "t": "Período 6",
+    "def": "",
+    "c": 3,
+    "e": "Del Cs al Rn, contando los 15 elementos de la fila de abajo (57 a 71)."
+   },
+   {
+    "t": "Período 7",
+    "def": "",
+    "c": 3,
+    "e": "Del Fr al Og, contando los 15 elementos de la fila de abajo (89 a 103)."
+   }
+  ]
+ },
+ {
+  "n": 6,
+  "sec": 2,
+  "pts": 5,
+  "ap": [
+   "12"
+  ],
+  "tipo": "texto",
+  "txt": "Indica el símbolo de cada elemento. Cuida mayúsculas y minúsculas.",
+  "col1": "Elemento",
+  "col2": "Símbolo",
+  "nota": "Revisa las filas en rojo: el símbolo correcto está debajo de cada elemento.",
+  "filas": [
+   {
+    "t": "Calcio",
+    "r": "Ca",
+    "alt": [],
+    "e": "Ca: dos letras, la segunda en minúscula."
+   },
+   {
+    "t": "Plata",
+    "r": "Ag",
+    "alt": [],
+    "e": "Ag, del latín argentum."
+   },
+   {
+    "t": "Azufre",
+    "r": "S",
+    "alt": [],
+    "e": "S: una sola letra, en mayúscula."
+   },
+   {
+    "t": "Bromo",
+    "r": "Br",
+    "alt": [],
+    "e": "Br."
+   },
+   {
+    "t": "Cloro",
+    "r": "Cl",
+    "alt": [],
+    "e": "Cl: no confundir con C (carbono)."
+   }
+  ]
+ },
+ {
+  "n": 7,
+  "sec": 2,
+  "pts": 5,
+  "ap": [
+   "12"
+  ],
+  "tipo": "texto",
+  "txt": "Escribe el nombre del elemento que representa cada símbolo. Ten presente la ortografía: si lleva tilde y que empieza con mayúscula.",
+  "col1": "Símbolo",
+  "col2": "Nombre",
+  "nota": "Revisa las filas en rojo: el nombre correcto está debajo de cada símbolo.",
+  "filas": [
+   {
+    "t": "F",
+    "r": "Flúor",
+    "alt": [],
+    "e": "Flúor, con tilde."
+   },
+   {
+    "t": "Pb",
+    "r": "Plomo",
+    "alt": [],
+    "e": "Plomo, del latín plumbum."
+   },
+   {
+    "t": "Mg",
+    "r": "Magnesio",
+    "alt": [],
+    "e": "Magnesio."
+   },
+   {
+    "t": "Zn",
+    "r": "Zinc",
+    "alt": [
+     "Cinc"
+    ],
+    "e": "Zinc (también se acepta cinc)."
+   },
+   {
+    "t": "P",
+    "r": "Fósforo",
+    "alt": [],
+    "e": "Fósforo, con tilde."
+   }
+  ]
+ },
+ {
+  "n": 8,
+  "sec": 2,
+  "pts": 2,
+  "ap": [
+   "12"
+  ],
+  "tipo": "checks",
+  "txt": "Marca los isótopos del sodio.",
+  "ok": [
+   0,
+   2
+  ],
+  "ops": [
+   {
+    "t": "<svg class=\"nuc\" viewBox=\"0 0 120 80\" width=\"110\" style=\"width:110px;max-width:100%\" role=\"img\" aria-label=\"Na con A = 23 y Z = 11\"><rect x=\"1\" y=\"1\" width=\"118\" height=\"78\" rx=\"6\" fill=\"#fff\" stroke=\"#bbb\"/><text x=\"50\" y=\"30\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">23</text><text x=\"50\" y=\"62\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">11</text><text x=\"53\" y=\"62\" font-size=\"40\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">Na</text></svg>",
+    "e": "Z = 11: es sodio, con 12 neutrones."
+   },
+   {
+    "t": "<svg class=\"nuc\" viewBox=\"0 0 120 80\" width=\"110\" style=\"width:110px;max-width:100%\" role=\"img\" aria-label=\"Mg con A = 24 y Z = 12\"><rect x=\"1\" y=\"1\" width=\"118\" height=\"78\" rx=\"6\" fill=\"#fff\" stroke=\"#bbb\"/><text x=\"50\" y=\"30\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">24</text><text x=\"50\" y=\"62\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">12</text><text x=\"53\" y=\"62\" font-size=\"40\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">Mg</text></svg>",
+    "e": "Z = 12: es magnesio, no sodio."
+   },
+   {
+    "t": "<svg class=\"nuc\" viewBox=\"0 0 120 80\" width=\"110\" style=\"width:110px;max-width:100%\" role=\"img\" aria-label=\"Na con A = 24 y Z = 11\"><rect x=\"1\" y=\"1\" width=\"118\" height=\"78\" rx=\"6\" fill=\"#fff\" stroke=\"#bbb\"/><text x=\"50\" y=\"30\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">24</text><text x=\"50\" y=\"62\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">11</text><text x=\"53\" y=\"62\" font-size=\"40\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">Na</text></svg>",
+    "e": "Z = 11: es sodio, con 13 neutrones."
+   },
+   {
+    "t": "<svg class=\"nuc\" viewBox=\"0 0 120 80\" width=\"110\" style=\"width:110px;max-width:100%\" role=\"img\" aria-label=\"Ti con A = 48 y Z = 22\"><rect x=\"1\" y=\"1\" width=\"118\" height=\"78\" rx=\"6\" fill=\"#fff\" stroke=\"#bbb\"/><text x=\"50\" y=\"30\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">48</text><text x=\"50\" y=\"62\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">22</text><text x=\"53\" y=\"62\" font-size=\"40\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">Ti</text></svg>",
+    "e": "Z = 22: es titanio."
+   }
+  ]
+ },
+ {
+  "n": 9,
+  "sec": 2,
+  "pts": 2,
+  "ap": [
+   "12"
+  ],
+  "txt": "Marca el símbolo atómico adecuado de acuerdo con los datos Z = 28 y A = 64.",
+  "ok": 0,
+  "ops": [
+   {
+    "t": "<svg class=\"nuc\" viewBox=\"0 0 120 80\" width=\"110\" style=\"width:110px;max-width:100%\" role=\"img\" aria-label=\"Ni con A = 64 y Z = 28\"><rect x=\"1\" y=\"1\" width=\"118\" height=\"78\" rx=\"6\" fill=\"#fff\" stroke=\"#bbb\"/><text x=\"50\" y=\"30\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">64</text><text x=\"50\" y=\"62\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">28</text><text x=\"53\" y=\"62\" font-size=\"40\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">Ni</text></svg>",
+    "e": "Z = 28 (níquel) y A = 64."
+   },
+   {
+    "t": "<svg class=\"nuc\" viewBox=\"0 0 120 80\" width=\"110\" style=\"width:110px;max-width:100%\" role=\"img\" aria-label=\"He con A = 4 y Z = 2\"><rect x=\"1\" y=\"1\" width=\"118\" height=\"78\" rx=\"6\" fill=\"#fff\" stroke=\"#bbb\"/><text x=\"50\" y=\"30\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">4</text><text x=\"50\" y=\"62\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">2</text><text x=\"53\" y=\"62\" font-size=\"40\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">He</text></svg>",
+    "e": "Es helio: Z = 2."
+   },
+   {
+    "t": "<svg class=\"nuc\" viewBox=\"0 0 120 80\" width=\"110\" style=\"width:110px;max-width:100%\" role=\"img\" aria-label=\"Na con A = 24 y Z = 11\"><rect x=\"1\" y=\"1\" width=\"118\" height=\"78\" rx=\"6\" fill=\"#fff\" stroke=\"#bbb\"/><text x=\"50\" y=\"30\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">24</text><text x=\"50\" y=\"62\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">11</text><text x=\"53\" y=\"62\" font-size=\"40\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">Na</text></svg>",
+    "e": "Es sodio: Z = 11."
+   },
+   {
+    "t": "<svg class=\"nuc\" viewBox=\"0 0 120 80\" width=\"110\" style=\"width:110px;max-width:100%\" role=\"img\" aria-label=\"Ni con A = 61 y Z = 28\"><rect x=\"1\" y=\"1\" width=\"118\" height=\"78\" rx=\"6\" fill=\"#fff\" stroke=\"#bbb\"/><text x=\"50\" y=\"30\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">61</text><text x=\"50\" y=\"62\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">28</text><text x=\"53\" y=\"62\" font-size=\"40\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">Ni</text></svg>",
+    "e": "Es níquel, pero con A = 61."
+   }
+  ]
+ },
+ {
+  "n": 10,
+  "sec": 2,
+  "pts": 3,
+  "ap": [
+   "12"
+  ],
+  "txt": "Imagina que un átomo de calcio (Ca) pierde dos electrones. ¿Qué sucede con ese átomo?",
+  "ok": 0,
+  "ops": [
+   {
+    "t": "Sigue siendo un átomo de calcio, pero ya no es neutro: es un ion positivo.",
+    "e": "Tiene 20 protones y 18 electrones: es el ion Ca²⁺. Los protones no cambian, así que sigue siendo calcio."
+   },
+   {
+    "t": "No cambia en nada.",
+    "e": "Cambia su carga: ya no tiene la misma cantidad de protones que de electrones."
+   },
+   {
+    "t": "Deja de ser calcio.",
+    "e": "Lo que define al elemento son los protones, y esos no cambian."
+   }
+  ]
+ },
+ {
+  "n": 11,
+  "sec": 2,
+  "pts": 3,
+  "ap": [
+   "12"
+  ],
+  "txt": "Imagina que un átomo de oxígeno (O) gana dos electrones. ¿Qué sucede con ese átomo?",
+  "ok": 0,
+  "ops": [
+   {
+    "t": "Se convierte en un ion negativo.",
+    "e": "Tiene 8 protones y 10 electrones: es el ion O²⁻."
+   },
+   {
+    "t": "No cambia en nada.",
+    "e": "Cambia su carga: tiene más electrones que protones."
+   },
+   {
+    "t": "Deja de ser oxígeno.",
+    "e": "Sigue teniendo 8 protones: sigue siendo oxígeno."
+   }
+  ]
+ },
+ {
+  "n": 12,
+  "sec": 2,
+  "pts": 4,
+  "ap": [
+   "12"
+  ],
+  "tipo": "checks",
+  "txt": "Marca toda la información que puedes sacar de la fórmula química de la sustancia de la imagen. El nombre de la sustancia es nitrato de plata.",
+  "ok": [
+   0,
+   2,
+   4,
+   6
+  ],
+  "ops": [
+   {
+    "t": "Es un compuesto",
+    "e": "Tiene tres elementos distintos: Ag, N y O."
+   },
+   {
+    "t": "Es un elemento",
+    "e": "Tiene más de un tipo de símbolo: es un compuesto."
+   },
+   {
+    "t": "Tiene un átomo de plata",
+    "e": "Ag sin subíndice: un átomo."
+   },
+   {
+    "t": "No tiene plata entre sus átomos",
+    "e": "Ag es el símbolo de la plata."
+   },
+   {
+    "t": "Tiene nitrógeno",
+    "e": "N es el símbolo del nitrógeno."
+   },
+   {
+    "t": "No está formada por nitrógeno",
+    "e": "La N de la fórmula es nitrógeno."
+   },
+   {
+    "t": "Hay tres átomos de oxígeno",
+    "e": "El subíndice 3 está junto a la O."
+   }
+  ],
+  "img": "<p style=\"font-size:2.4rem;font-weight:700;margin:4px 0\">AgNO₃</p>"
+ },
+ {
+  "n": 13,
+  "sec": 2,
+  "pts": 4,
+  "ap": [
+   "12"
+  ],
+  "tipo": "checks",
+  "txt": "Marca toda la información que puedes sacar de la fórmula química de la molécula de la imagen. El nombre de la sustancia es ozono.",
+  "ok": [
+   1,
+   4
+  ],
+  "ops": [
+   {
+    "t": "Es un compuesto",
+    "e": "Tiene un solo tipo de símbolo: es un elemento."
+   },
+   {
+    "t": "Es un elemento",
+    "e": "Solo hay oxígeno."
+   },
+   {
+    "t": "La molécula no está formada por átomos",
+    "e": "Toda molécula está formada por átomos."
+   },
+   {
+    "t": "La molécula está formada por tres átomos de nitrógeno",
+    "e": "O es oxígeno, no nitrógeno."
+   },
+   {
+    "t": "La molécula está formada por tres átomos de oxígeno",
+    "e": "O con subíndice 3."
+   }
+  ],
+  "img": "<p style=\"font-size:2.4rem;font-weight:700;margin:4px 0\">O₃</p>"
+ },
+ {
+  "n": 14,
+  "sec": 2,
+  "pts": 4,
+  "ap": [
+   "12"
+  ],
+  "tipo": "checks",
+  "txt": "Marca toda la información que puedes sacar de la fórmula química de la sustancia de la imagen. El nombre de la sustancia es cloruro de sodio (sal de mesa).",
+  "ok": [
+   0,
+   3
+  ],
+  "ops": [
+   {
+    "t": "Es un compuesto",
+    "e": "Tiene dos elementos distintos: Na y Cl."
+   },
+   {
+    "t": "Es un elemento",
+    "e": "Tiene dos símbolos distintos."
+   },
+   {
+    "t": "No está formada por átomos",
+    "e": "Está formada por átomos de sodio y de cloro."
+   },
+   {
+    "t": "Está formada por 1 átomo de sodio y 1 átomo de cloro",
+    "e": "Ningún símbolo tiene subíndice: hay 1 sodio por cada 1 cloro."
+   },
+   {
+    "t": "Está formada por 1 átomo de oxígeno y 1 átomo de sodio",
+    "e": "No hay O en la fórmula: Cl es cloro."
+   }
+  ],
+  "img": "<p style=\"font-size:2.4rem;font-weight:700;margin:4px 0\">NaCl</p>"
+ },
+ {
+  "n": 15,
+  "sec": 3,
+  "pts": 2,
+  "ap": [
+   "13"
+  ],
+  "txt": "¿Qué significa cada término del símbolo de la imagen?",
+  "ok": 0,
+  "ops": [
+   {
+    "t": "X: es el símbolo químico del elemento; A: es el número másico; Z: es el número atómico",
+    "e": "A arriba (protones + neutrones) y Z abajo (protones)."
+   },
+   {
+    "t": "X: es el número másico; A: es el símbolo químico del elemento; Z: es el número atómico",
+    "e": "X es el símbolo, no un número."
+   },
+   {
+    "t": "X: es el símbolo químico del elemento; A: es el número atómico; Z: es el número másico",
+    "e": "Están invertidos: Z es el número atómico."
+   }
+  ],
+  "img": "<svg class=\"sans\" viewBox=\"0 0 160 90\" width=\"160\"><text x=\"70\" y=\"36\" text-anchor=\"end\" font-size=\"26\" font-style=\"italic\" font-weight=\"700\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">A</text><text x=\"70\" y=\"78\" text-anchor=\"end\" font-size=\"26\" font-style=\"italic\" font-weight=\"700\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">Z</text><text x=\"74\" y=\"78\" font-size=\"64\" font-style=\"italic\" font-weight=\"700\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">X</text></svg>"
+ },
+ {
+  "n": 16,
+  "sec": 3,
+  "pts": 2,
+  "ap": [
+   "13"
+  ],
+  "tipo": "checks",
+  "txt": "Indica el número de protones, neutrones y electrones del isótopo neutro de la imagen (2-a).",
+  "ok": [
+   0,
+   2,
+   4
+  ],
+  "ops": [
+   {
+    "t": "Protones: 2",
+    "e": "Protones = Z = 2."
+   },
+   {
+    "t": "Protones: 3",
+    "e": "Revisa: protones = Z; neutrones = A − Z; electrones = Z."
+   },
+   {
+    "t": "Neutrones: 1",
+    "e": "Neutrones = A − Z = 3 − 2 = 1."
+   },
+   {
+    "t": "Neutrones: 3",
+    "e": "Revisa: protones = Z; neutrones = A − Z; electrones = Z."
+   },
+   {
+    "t": "Electrones: 2",
+    "e": "En el átomo neutro, electrones = protones = 2."
+   },
+   {
+    "t": "Electrones: 3",
+    "e": "Revisa: protones = Z; neutrones = A − Z; electrones = Z."
+   }
+  ],
+  "img": "<svg class=\"sans\" viewBox=\"0 0 120 80\" width=\"150\" style=\"width:150px;max-width:100%\" role=\"img\" aria-label=\"He con A = 3 y Z = 2\"><rect x=\"1\" y=\"1\" width=\"118\" height=\"78\" rx=\"6\" fill=\"#fff\" stroke=\"#bbb\"/><text x=\"50\" y=\"30\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">3</text><text x=\"50\" y=\"62\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">2</text><text x=\"53\" y=\"62\" font-size=\"40\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">He</text></svg>"
+ },
+ {
+  "n": 17,
+  "sec": 3,
+  "pts": 2,
+  "ap": [
+   "13"
+  ],
+  "tipo": "checks",
+  "txt": "Indica el número de protones, neutrones y electrones del isótopo neutro de la imagen (2-b).",
+  "ok": [
+   0,
+   2,
+   4
+  ],
+  "ops": [
+   {
+    "t": "Protones: 2",
+    "e": "Protones = Z = 2."
+   },
+   {
+    "t": "Neutrones: 4",
+    "e": "Revisa: protones = Z; neutrones = A − Z; electrones = Z."
+   },
+   {
+    "t": "Neutrones: 2",
+    "e": "Neutrones = A − Z = 4 − 2 = 2."
+   },
+   {
+    "t": "Protones: 4",
+    "e": "Revisa: protones = Z; neutrones = A − Z; electrones = Z."
+   },
+   {
+    "t": "Electrones: 2",
+    "e": "En el átomo neutro, electrones = protones = 2."
+   },
+   {
+    "t": "Electrones: 4",
+    "e": "Revisa: protones = Z; neutrones = A − Z; electrones = Z."
+   }
+  ],
+  "img": "<svg class=\"sans\" viewBox=\"0 0 120 80\" width=\"150\" style=\"width:150px;max-width:100%\" role=\"img\" aria-label=\"He con A = 4 y Z = 2\"><rect x=\"1\" y=\"1\" width=\"118\" height=\"78\" rx=\"6\" fill=\"#fff\" stroke=\"#bbb\"/><text x=\"50\" y=\"30\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">4</text><text x=\"50\" y=\"62\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">2</text><text x=\"53\" y=\"62\" font-size=\"40\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">He</text></svg>"
+ },
+ {
+  "n": 18,
+  "sec": 3,
+  "pts": 2,
+  "ap": [
+   "13"
+  ],
+  "tipo": "checks",
+  "txt": "Indica el número de protones, neutrones y electrones del isótopo neutro de la imagen (2-c).",
+  "ok": [
+   0,
+   2,
+   4
+  ],
+  "ops": [
+   {
+    "t": "Protones: 12",
+    "e": "Protones = Z = 12."
+   },
+   {
+    "t": "Protones: 24",
+    "e": "Revisa: protones = Z; neutrones = A − Z; electrones = Z."
+   },
+   {
+    "t": "Neutrones: 12",
+    "e": "Neutrones = A − Z = 24 − 12 = 12."
+   },
+   {
+    "t": "Neutrones: 24",
+    "e": "Revisa: protones = Z; neutrones = A − Z; electrones = Z."
+   },
+   {
+    "t": "Electrones: 12",
+    "e": "En el átomo neutro, electrones = protones = 12."
+   },
+   {
+    "t": "Electrones: 10",
+    "e": "Revisa: protones = Z; neutrones = A − Z; electrones = Z."
+   }
+  ],
+  "img": "<svg class=\"sans\" viewBox=\"0 0 120 80\" width=\"150\" style=\"width:150px;max-width:100%\" role=\"img\" aria-label=\"Mg con A = 24 y Z = 12\"><rect x=\"1\" y=\"1\" width=\"118\" height=\"78\" rx=\"6\" fill=\"#fff\" stroke=\"#bbb\"/><text x=\"50\" y=\"30\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">24</text><text x=\"50\" y=\"62\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">12</text><text x=\"53\" y=\"62\" font-size=\"40\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">Mg</text></svg>"
+ },
+ {
+  "n": 19,
+  "sec": 3,
+  "pts": 2,
+  "ap": [
+   "13"
+  ],
+  "tipo": "checks",
+  "txt": "Indica el número de protones, neutrones y electrones del isótopo neutro de la imagen (2-d).",
+  "ok": [
+   0,
+   2,
+   4
+  ],
+  "ops": [
+   {
+    "t": "Protones: 12",
+    "e": "Protones = Z = 12."
+   },
+   {
+    "t": "Electrones: 14",
+    "e": "Revisa: protones = Z; neutrones = A − Z; electrones = Z."
+   },
+   {
+    "t": "Neutrones: 14",
+    "e": "Neutrones = A − Z = 26 − 12 = 14."
+   },
+   {
+    "t": "Neutrones: 12",
+    "e": "Revisa: protones = Z; neutrones = A − Z; electrones = Z."
+   },
+   {
+    "t": "Electrones: 12",
+    "e": "En el átomo neutro, electrones = protones = 12."
+   },
+   {
+    "t": "Protones: 14",
+    "e": "Revisa: protones = Z; neutrones = A − Z; electrones = Z."
+   }
+  ],
+  "img": "<svg class=\"sans\" viewBox=\"0 0 120 80\" width=\"150\" style=\"width:150px;max-width:100%\" role=\"img\" aria-label=\"Mg con A = 26 y Z = 12\"><rect x=\"1\" y=\"1\" width=\"118\" height=\"78\" rx=\"6\" fill=\"#fff\" stroke=\"#bbb\"/><text x=\"50\" y=\"30\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">26</text><text x=\"50\" y=\"62\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">12</text><text x=\"53\" y=\"62\" font-size=\"40\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">Mg</text></svg>"
+ },
+ {
+  "n": 20,
+  "sec": 3,
+  "pts": 2,
+  "ap": [
+   "13"
+  ],
+  "tipo": "checks",
+  "txt": "Indica el número de protones, neutrones y electrones del isótopo neutro de la imagen (2-e).",
+  "ok": [
+   0,
+   2,
+   4
+  ],
+  "ops": [
+   {
+    "t": "Protones: 48",
+    "e": "Protones = Z = 48."
+   },
+   {
+    "t": "Neutrones: 114",
+    "e": "Revisa: protones = Z; neutrones = A − Z; electrones = Z."
+   },
+   {
+    "t": "Neutrones: 66",
+    "e": "Neutrones = A − Z = 114 − 48 = 66."
+   },
+   {
+    "t": "Electrones: 66",
+    "e": "Revisa: protones = Z; neutrones = A − Z; electrones = Z."
+   },
+   {
+    "t": "Electrones: 48",
+    "e": "En el átomo neutro, electrones = protones = 48."
+   },
+   {
+    "t": "Protones: 66",
+    "e": "Revisa: protones = Z; neutrones = A − Z; electrones = Z."
+   }
+  ],
+  "img": "<svg class=\"sans\" viewBox=\"0 0 120 80\" width=\"150\" style=\"width:150px;max-width:100%\" role=\"img\" aria-label=\"Cd con A = 114 y Z = 48\"><rect x=\"1\" y=\"1\" width=\"118\" height=\"78\" rx=\"6\" fill=\"#fff\" stroke=\"#bbb\"/><text x=\"50\" y=\"30\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">114</text><text x=\"50\" y=\"62\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">48</text><text x=\"53\" y=\"62\" font-size=\"40\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">Cd</text></svg>"
+ },
+ {
+  "n": 21,
+  "sec": 3,
+  "pts": 2,
+  "ap": [
+   "13"
+  ],
+  "tipo": "checks",
+  "txt": "Indica el número de protones, neutrones y electrones del isótopo neutro de la imagen (2-f).",
+  "ok": [
+   0,
+   2,
+   4
+  ],
+  "ops": [
+   {
+    "t": "Protones: 35",
+    "e": "Protones = Z = 35."
+   },
+   {
+    "t": "Neutrones: 79",
+    "e": "Revisa: protones = Z; neutrones = A − Z; electrones = Z."
+   },
+   {
+    "t": "Neutrones: 44",
+    "e": "Neutrones = A − Z = 79 − 35 = 44."
+   },
+   {
+    "t": "Protones: 66",
+    "e": "Revisa: protones = Z; neutrones = A − Z; electrones = Z."
+   },
+   {
+    "t": "Electrones: 35",
+    "e": "En el átomo neutro, electrones = protones = 35."
+   },
+   {
+    "t": "Electrones: 44",
+    "e": "Revisa: protones = Z; neutrones = A − Z; electrones = Z."
+   }
+  ],
+  "img": "<svg class=\"sans\" viewBox=\"0 0 120 80\" width=\"150\" style=\"width:150px;max-width:100%\" role=\"img\" aria-label=\"Br con A = 79 y Z = 35\"><rect x=\"1\" y=\"1\" width=\"118\" height=\"78\" rx=\"6\" fill=\"#fff\" stroke=\"#bbb\"/><text x=\"50\" y=\"30\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">79</text><text x=\"50\" y=\"62\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">35</text><text x=\"53\" y=\"62\" font-size=\"40\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">Br</text></svg>"
+ },
+ {
+  "n": 22,
+  "sec": 3,
+  "pts": 2,
+  "ap": [
+   "13"
+  ],
+  "tipo": "checks",
+  "txt": "Indica el número de protones, neutrones y electrones del isótopo neutro de la imagen (2-g).",
+  "ok": [
+   0,
+   2,
+   4
+  ],
+  "ops": [
+   {
+    "t": "Protones: 78",
+    "e": "Protones = Z = 78."
+   },
+   {
+    "t": "Neutrones: 195",
+    "e": "Revisa: protones = Z; neutrones = A − Z; electrones = Z."
+   },
+   {
+    "t": "Neutrones: 117",
+    "e": "Neutrones = A − Z = 195 − 78 = 117."
+   },
+   {
+    "t": "Electrones: 44",
+    "e": "Revisa: protones = Z; neutrones = A − Z; electrones = Z."
+   },
+   {
+    "t": "Electrones: 78",
+    "e": "En el átomo neutro, electrones = protones = 78."
+   },
+   {
+    "t": "Protones: 117",
+    "e": "Revisa: protones = Z; neutrones = A − Z; electrones = Z."
+   }
+  ],
+  "img": "<svg class=\"sans\" viewBox=\"0 0 120 80\" width=\"150\" style=\"width:150px;max-width:100%\" role=\"img\" aria-label=\"Pt con A = 195 y Z = 78\"><rect x=\"1\" y=\"1\" width=\"118\" height=\"78\" rx=\"6\" fill=\"#fff\" stroke=\"#bbb\"/><text x=\"50\" y=\"30\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">195</text><text x=\"50\" y=\"62\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">78</text><text x=\"53\" y=\"62\" font-size=\"40\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">Pt</text></svg>"
+ },
+ {
+  "n": 23,
+  "sec": 3,
+  "pts": 2,
+  "ap": [
+   "13"
+  ],
+  "txt": "Marca el símbolo adecuado: cantidad de neutrones = 12; A = 24.",
+  "ok": 1,
+  "ops": [
+   {
+    "t": "<svg class=\"nuc\" viewBox=\"0 0 120 80\" width=\"110\" style=\"width:110px;max-width:100%\" role=\"img\" aria-label=\"Na con A = 23 y Z = 11\"><rect x=\"1\" y=\"1\" width=\"118\" height=\"78\" rx=\"6\" fill=\"#fff\" stroke=\"#bbb\"/><text x=\"50\" y=\"30\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">23</text><text x=\"50\" y=\"62\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">11</text><text x=\"53\" y=\"62\" font-size=\"40\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">Na</text></svg>",
+    "e": "A = 23: no coincide."
+   },
+   {
+    "t": "<svg class=\"nuc\" viewBox=\"0 0 120 80\" width=\"110\" style=\"width:110px;max-width:100%\" role=\"img\" aria-label=\"Mg con A = 24 y Z = 12\"><rect x=\"1\" y=\"1\" width=\"118\" height=\"78\" rx=\"6\" fill=\"#fff\" stroke=\"#bbb\"/><text x=\"50\" y=\"30\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">24</text><text x=\"50\" y=\"62\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">12</text><text x=\"53\" y=\"62\" font-size=\"40\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">Mg</text></svg>",
+    "e": "Z = 12 y A = 24: neutrones = 24 − 12 = 12."
+   },
+   {
+    "t": "<svg class=\"nuc\" viewBox=\"0 0 120 80\" width=\"110\" style=\"width:110px;max-width:100%\" role=\"img\" aria-label=\"Na con A = 24 y Z = 11\"><rect x=\"1\" y=\"1\" width=\"118\" height=\"78\" rx=\"6\" fill=\"#fff\" stroke=\"#bbb\"/><text x=\"50\" y=\"30\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">24</text><text x=\"50\" y=\"62\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">11</text><text x=\"53\" y=\"62\" font-size=\"40\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">Na</text></svg>",
+    "e": "A = 24, pero neutrones = 24 − 11 = 13."
+   },
+   {
+    "t": "<svg class=\"nuc\" viewBox=\"0 0 120 80\" width=\"110\" style=\"width:110px;max-width:100%\" role=\"img\" aria-label=\"Ti con A = 48 y Z = 22\"><rect x=\"1\" y=\"1\" width=\"118\" height=\"78\" rx=\"6\" fill=\"#fff\" stroke=\"#bbb\"/><text x=\"50\" y=\"30\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">48</text><text x=\"50\" y=\"62\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">22</text><text x=\"53\" y=\"62\" font-size=\"40\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">Ti</text></svg>",
+    "e": "A = 48: no coincide."
+   }
+  ]
+ },
+ {
+  "n": 24,
+  "sec": 3,
+  "pts": 2,
+  "ap": [
+   "13"
+  ],
+  "txt": "Marca el símbolo adecuado: Z = 28; cantidad de neutrones = 36.",
+  "ok": 0,
+  "ops": [
+   {
+    "t": "<svg class=\"nuc\" viewBox=\"0 0 120 80\" width=\"110\" style=\"width:110px;max-width:100%\" role=\"img\" aria-label=\"Ni con A = 64 y Z = 28\"><rect x=\"1\" y=\"1\" width=\"118\" height=\"78\" rx=\"6\" fill=\"#fff\" stroke=\"#bbb\"/><text x=\"50\" y=\"30\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">64</text><text x=\"50\" y=\"62\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">28</text><text x=\"53\" y=\"62\" font-size=\"40\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">Ni</text></svg>",
+    "e": "A = Z + neutrones = 28 + 36 = 64."
+   },
+   {
+    "t": "<svg class=\"nuc\" viewBox=\"0 0 120 80\" width=\"110\" style=\"width:110px;max-width:100%\" role=\"img\" aria-label=\"He con A = 4 y Z = 2\"><rect x=\"1\" y=\"1\" width=\"118\" height=\"78\" rx=\"6\" fill=\"#fff\" stroke=\"#bbb\"/><text x=\"50\" y=\"30\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">4</text><text x=\"50\" y=\"62\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">2</text><text x=\"53\" y=\"62\" font-size=\"40\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">He</text></svg>",
+    "e": "Z = 2: no coincide."
+   },
+   {
+    "t": "<svg class=\"nuc\" viewBox=\"0 0 120 80\" width=\"110\" style=\"width:110px;max-width:100%\" role=\"img\" aria-label=\"Na con A = 24 y Z = 11\"><rect x=\"1\" y=\"1\" width=\"118\" height=\"78\" rx=\"6\" fill=\"#fff\" stroke=\"#bbb\"/><text x=\"50\" y=\"30\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">24</text><text x=\"50\" y=\"62\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">11</text><text x=\"53\" y=\"62\" font-size=\"40\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">Na</text></svg>",
+    "e": "Z = 11: no coincide."
+   },
+   {
+    "t": "<svg class=\"nuc\" viewBox=\"0 0 120 80\" width=\"110\" style=\"width:110px;max-width:100%\" role=\"img\" aria-label=\"Ni con A = 61 y Z = 28\"><rect x=\"1\" y=\"1\" width=\"118\" height=\"78\" rx=\"6\" fill=\"#fff\" stroke=\"#bbb\"/><text x=\"50\" y=\"30\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">61</text><text x=\"50\" y=\"62\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">28</text><text x=\"53\" y=\"62\" font-size=\"40\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">Ni</text></svg>",
+    "e": "Z = 28, pero neutrones = 61 − 28 = 33."
+   }
+  ]
+ },
+ {
+  "n": 25,
+  "sec": 3,
+  "pts": 2,
+  "ap": [
+   "13"
+  ],
+  "txt": "Marca el símbolo adecuado: Z = 74; A = 186.",
+  "ok": 0,
+  "ops": [
+   {
+    "t": "<svg class=\"nuc\" viewBox=\"0 0 120 80\" width=\"110\" style=\"width:110px;max-width:100%\" role=\"img\" aria-label=\"W con A = 186 y Z = 74\"><rect x=\"1\" y=\"1\" width=\"118\" height=\"78\" rx=\"6\" fill=\"#fff\" stroke=\"#bbb\"/><text x=\"50\" y=\"30\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">186</text><text x=\"50\" y=\"62\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">74</text><text x=\"53\" y=\"62\" font-size=\"40\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">W</text></svg>",
+    "e": "Wolframio con Z = 74 y A = 186."
+   },
+   {
+    "t": "<svg class=\"nuc\" viewBox=\"0 0 120 80\" width=\"110\" style=\"width:110px;max-width:100%\" role=\"img\" aria-label=\"He con A = 4 y Z = 2\"><rect x=\"1\" y=\"1\" width=\"118\" height=\"78\" rx=\"6\" fill=\"#fff\" stroke=\"#bbb\"/><text x=\"50\" y=\"30\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">4</text><text x=\"50\" y=\"62\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">2</text><text x=\"53\" y=\"62\" font-size=\"40\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">He</text></svg>",
+    "e": "Z = 2: no coincide."
+   },
+   {
+    "t": "<svg class=\"nuc\" viewBox=\"0 0 120 80\" width=\"110\" style=\"width:110px;max-width:100%\" role=\"img\" aria-label=\"W con A = 182 y Z = 74\"><rect x=\"1\" y=\"1\" width=\"118\" height=\"78\" rx=\"6\" fill=\"#fff\" stroke=\"#bbb\"/><text x=\"50\" y=\"30\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">182</text><text x=\"50\" y=\"62\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">74</text><text x=\"53\" y=\"62\" font-size=\"40\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">W</text></svg>",
+    "e": "Z = 74, pero A = 182."
+   },
+   {
+    "t": "<svg class=\"nuc\" viewBox=\"0 0 120 80\" width=\"110\" style=\"width:110px;max-width:100%\" role=\"img\" aria-label=\"Ni con A = 61 y Z = 28\"><rect x=\"1\" y=\"1\" width=\"118\" height=\"78\" rx=\"6\" fill=\"#fff\" stroke=\"#bbb\"/><text x=\"50\" y=\"30\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">61</text><text x=\"50\" y=\"62\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">28</text><text x=\"53\" y=\"62\" font-size=\"40\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">Ni</text></svg>",
+    "e": "Z = 28: no coincide."
+   }
+  ]
+ },
+ {
+  "n": 26,
+  "sec": 3,
+  "pts": 2,
+  "ap": [
+   "13"
+  ],
+  "txt": "Marca el símbolo adecuado: Z = 80; A = 201.",
+  "ok": 0,
+  "ops": [
+   {
+    "t": "<svg class=\"nuc\" viewBox=\"0 0 120 80\" width=\"110\" style=\"width:110px;max-width:100%\" role=\"img\" aria-label=\"Hg con A = 201 y Z = 80\"><rect x=\"1\" y=\"1\" width=\"118\" height=\"78\" rx=\"6\" fill=\"#fff\" stroke=\"#bbb\"/><text x=\"50\" y=\"30\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">201</text><text x=\"50\" y=\"62\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">80</text><text x=\"53\" y=\"62\" font-size=\"40\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">Hg</text></svg>",
+    "e": "Mercurio con Z = 80 y A = 201."
+   },
+   {
+    "t": "<svg class=\"nuc\" viewBox=\"0 0 120 80\" width=\"110\" style=\"width:110px;max-width:100%\" role=\"img\" aria-label=\"Hg con A = 172 y Z = 80\"><rect x=\"1\" y=\"1\" width=\"118\" height=\"78\" rx=\"6\" fill=\"#fff\" stroke=\"#bbb\"/><text x=\"50\" y=\"30\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">172</text><text x=\"50\" y=\"62\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">80</text><text x=\"53\" y=\"62\" font-size=\"40\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">Hg</text></svg>",
+    "e": "Z = 80, pero A = 172."
+   },
+   {
+    "t": "<svg class=\"nuc\" viewBox=\"0 0 120 80\" width=\"110\" style=\"width:110px;max-width:100%\" role=\"img\" aria-label=\"W con A = 182 y Z = 74\"><rect x=\"1\" y=\"1\" width=\"118\" height=\"78\" rx=\"6\" fill=\"#fff\" stroke=\"#bbb\"/><text x=\"50\" y=\"30\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">182</text><text x=\"50\" y=\"62\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">74</text><text x=\"53\" y=\"62\" font-size=\"40\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">W</text></svg>",
+    "e": "Z = 74: no coincide."
+   },
+   {
+    "t": "<svg class=\"nuc\" viewBox=\"0 0 120 80\" width=\"110\" style=\"width:110px;max-width:100%\" role=\"img\" aria-label=\"Ni con A = 61 y Z = 28\"><rect x=\"1\" y=\"1\" width=\"118\" height=\"78\" rx=\"6\" fill=\"#fff\" stroke=\"#bbb\"/><text x=\"50\" y=\"30\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">61</text><text x=\"50\" y=\"62\" text-anchor=\"end\" font-size=\"18\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">28</text><text x=\"53\" y=\"62\" font-size=\"40\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">Ni</text></svg>",
+    "e": "Z = 28: no coincide."
+   }
+  ]
+ },
+ {
+  "n": 27,
+  "sec": 4,
+  "pts": 1,
+  "ap": [
+   "14"
+  ],
+  "txt": "¿Qué es un átomo?",
+  "ok": 0,
+  "ops": [
+   {
+    "t": "La unidad básica de un elemento que puede intervenir en una combinación química.",
+    "e": "Es la definición que usamos (Chang)."
+   },
+   {
+    "t": "La unidad básica de un elemento que no se combina con nada.",
+    "e": "Los átomos sí se combinan: así se forman los compuestos."
+   },
+   {
+    "t": "Es la unidad más pequeña que puede existir.",
+    "e": "El átomo está formado por partículas todavía más pequeñas: protones, neutrones y electrones."
+   }
+  ]
+ },
+ {
+  "n": 28,
+  "sec": 4,
+  "pts": 1,
+  "ap": [
+   "14"
+  ],
+  "txt": "¿Cuáles son las tres partículas subatómicas que más nos interesan desde la química?",
+  "ok": 0,
+  "ops": [
+   {
+    "t": "Protones, electrones y neutrones",
+    "e": "Son las que forman el núcleo (protones y neutrones) y la nube electrónica (electrones)."
+   },
+   {
+    "t": "Protones, electrones y positrones",
+    "e": "Los positrones no forman parte del átomo que estudiamos."
+   },
+   {
+    "t": "Protones, electrones y quarks",
+    "e": "Los quarks forman los protones y los neutrones, pero no los estudiamos en química."
+   }
+  ]
+ },
+ {
+  "n": 29,
+  "sec": 4,
+  "pts": 3,
+  "ap": [
+   "14"
+  ],
+  "txt": "Elige el dibujo que representa correctamente el esquema de un átomo y la ubicación de cada partícula subatómica.",
+  "ok": 0,
+  "ops": [
+   {
+    "t": "<svg class=\"mini\" viewBox=\"0 0 260 130\" style=\"width:300px;max-width:100%\" role=\"img\" aria-label=\"Esquema de átomo\"><circle cx=\"70\" cy=\"65\" r=\"56\" fill=\"#e9eef5\" stroke=\"#9db0c8\"/><circle cx=\"70\" cy=\"65\" r=\"7\" fill=\"#2a8a4a\" stroke=\"#1d2320\"/><line x1=\"77\" y1=\"65\" x2=\"140\" y2=\"80\" stroke=\"#1d2320\"/><text x=\"144\" y=\"78\" font-size=\"12\" font-weight=\"700\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">Núcleo:</text><text x=\"144\" y=\"94\" font-size=\"11\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">protones + neutrones</text><line x1=\"110\" y1=\"25\" x2=\"140\" y2=\"18\" stroke=\"#1d2320\"/><text x=\"144\" y=\"18\" font-size=\"12\" font-weight=\"700\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">Nube:</text><text x=\"144\" y=\"34\" font-size=\"11\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">electrones</text></svg>",
+    "e": "El núcleo tiene los protones y los neutrones; los electrones forman la nube."
+   },
+   {
+    "t": "<svg class=\"mini\" viewBox=\"0 0 260 130\" style=\"width:300px;max-width:100%\" role=\"img\" aria-label=\"Esquema de átomo\"><circle cx=\"70\" cy=\"65\" r=\"56\" fill=\"#e9eef5\" stroke=\"#9db0c8\"/><circle cx=\"70\" cy=\"65\" r=\"7\" fill=\"#2a8a4a\" stroke=\"#1d2320\"/><line x1=\"77\" y1=\"65\" x2=\"140\" y2=\"80\" stroke=\"#1d2320\"/><text x=\"144\" y=\"78\" font-size=\"12\" font-weight=\"700\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">Núcleo:</text><text x=\"144\" y=\"94\" font-size=\"11\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">electrones + neutrones</text><line x1=\"110\" y1=\"25\" x2=\"140\" y2=\"18\" stroke=\"#1d2320\"/><text x=\"144\" y=\"18\" font-size=\"12\" font-weight=\"700\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">Nube:</text><text x=\"144\" y=\"34\" font-size=\"11\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">protones</text></svg>",
+    "e": "Los protones están en el núcleo, no en la nube."
+   },
+   {
+    "t": "<svg class=\"mini\" viewBox=\"0 0 260 130\" style=\"width:300px;max-width:100%\" role=\"img\" aria-label=\"Esquema de átomo\"><circle cx=\"70\" cy=\"65\" r=\"56\" fill=\"#e9eef5\" stroke=\"#9db0c8\"/><circle cx=\"70\" cy=\"65\" r=\"7\" fill=\"#2a8a4a\" stroke=\"#1d2320\"/><line x1=\"77\" y1=\"65\" x2=\"140\" y2=\"80\" stroke=\"#1d2320\"/><text x=\"144\" y=\"78\" font-size=\"12\" font-weight=\"700\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">Núcleo:</text><text x=\"144\" y=\"94\" font-size=\"11\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">electrones</text><line x1=\"110\" y1=\"25\" x2=\"140\" y2=\"18\" stroke=\"#1d2320\"/><text x=\"144\" y=\"18\" font-size=\"12\" font-weight=\"700\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">Nube:</text><text x=\"144\" y=\"34\" font-size=\"11\" fill=\"#1d2320\" font-family=\"IBM Plex Sans, sans-serif\">protones + neutrones</text></svg>",
+    "e": "Está al revés: los electrones están afuera, en la nube."
+   }
+  ]
+ },
+ {
+  "n": 30,
+  "sec": 4,
+  "pts": 2,
+  "ap": [
+   "14"
+  ],
+  "txt": "Un átomo es materia; por lo tanto, ¿qué características debe tener?",
+  "ok": 0,
+  "ops": [
+   {
+    "t": "Poseer masa y volumen",
+    "e": "Materia es todo lo que tiene masa y ocupa un lugar en el espacio."
+   },
+   {
+    "t": "Poseer longitud y temperatura",
+    "e": "Esas son magnitudes que se pueden medir, pero no definen la materia."
+   },
+   {
+    "t": "Poseer masa y carga eléctrica",
+    "e": "Los neutrones no tienen carga y son materia."
+   },
+   {
+    "t": "Ninguna característica en especial: todo puede ser materia",
+    "e": "La materia tiene masa y volumen; por ejemplo, el calor no es materia."
+   }
+  ]
+ },
+ {
+  "n": 31,
+  "sec": 4,
+  "pts": 3,
+  "ap": [
+   "14"
+  ],
+  "txt": "De las tres partículas subatómicas, ¿cuáles determinan la masa del átomo y cuáles el volumen?",
+  "ok": 0,
+  "ops": [
+   {
+    "t": "La masa está determinada por la cantidad de protones y neutrones del núcleo, y el volumen, por la nube de electrones.",
+    "e": "Los electrones casi no tienen masa, pero ocupan el gran espacio alrededor del núcleo."
+   },
+   {
+    "t": "La masa y el volumen los determinan los protones, neutrones y electrones que están en el núcleo.",
+    "e": "Los electrones no están en el núcleo."
+   },
+   {
+    "t": "El átomo no tiene masa ni volumen.",
+    "e": "El átomo es materia: tiene masa y volumen."
+   }
+  ]
+ }
+];
+PREGUNTAS.forEach(q => { if (!q.tipo) q.ops.push(NSNC); });
+const APRENDIZAJES = [
+  { id: "11", nombre: "Tabla periódica como fuente de datos" },
+  { id: "12", nombre: "Símbolos y fórmulas químicas" },
+  { id: "13", nombre: "Componentes submicroscópicos de la materia" },
+  { id: "14", nombre: "Modelo atómico actual simplificado" }
+];
+// Mínimo para aprobar: el menor puntaje que da nota 7 (10 × puntos ÷ máximo, truncada)
+APRENDIZAJES.forEach(a => { const max = PREGUNTAS.filter(q => q.ap.includes(a.id)).reduce((s, q) => s + q.pts, 0); a.min = Math.ceil(0.7 * max - 1e-9); });
+
+/* ---------- Estado: puntos obtenidos por pregunta (null = sin responder) ---------- */
+const puntos = {};
+
+function bloque(q) {
+  const div = document.createElement("div"); div.className = "pregunta-bloque"; div.id = `p${q.n}`;
+  div.innerHTML = `<div class="enunciado"><span class="nro">${q.n}.</span><span class="txt">${q.txt}</span><span class="pts">${q.pts} pts · ${q.ap.join(" y ")}</span></div>` +
+    (q.frase ? `<p class="frase">«${q.frase}»</p>` : "") + (q.img ? `<div class="figura-q">${q.img}</div>` : "") + `<div class="cuerpo"></div>`;
+  puntos[q.n] = null;
+  const cuerpo = $(".cuerpo", div);
+  (q.tipo === "grilla" ? armarGrilla : q.tipo === "multi" ? armarMulti : q.tipo === "checks" ? armarChecks : q.tipo === "texto" ? armarTexto : armarLista)(q, cuerpo);
+  return div;
+}
+function botones(cuerpo, alComprobar, alReiniciar) {
+  const f = document.createElement("div"); f.className = "fila-botones";
+  f.innerHTML = `<button type="button" class="boton">Comprobar</button><button type="button" class="boton sec" disabled>Intentar de nuevo</button>`;
+  const dev = document.createElement("div"); dev.className = "devolucion oculto"; dev.setAttribute("aria-live", "polite");
+  cuerpo.append(f, dev);
+  const [bC, bR] = $$("button", f);
+  bC.addEventListener("click", () => { if (alComprobar(dev) !== false) { bC.disabled = true; bR.disabled = false; } });
+  bR.addEventListener("click", () => { alReiniciar(); dev.className = "devolucion oculto"; bC.disabled = false; bR.disabled = true; });
+}
+function armarLista(q, cuerpo) {
+  const lista = document.createElement("div"); lista.className = "opciones-lista";
+  q.ops.forEach((o, i) => {
+    const l = document.createElement("label"); l.className = "opcion";
+    l.innerHTML = `<input type="radio" name="q${q.n}" value="${i}"><span>${o.t}<span class="exp oculto">${o.e}</span></span>`;
+    lista.appendChild(l);
+  });
+  cuerpo.appendChild(lista);
+  botones(cuerpo, dev => {
+    const sel = $$("input", lista).findIndex(x => x.checked);
+    if (sel < 0) { mostrar(dev, "info", "Elige una opción antes de comprobar."); return false; }
+    $$(".opcion", lista).forEach((l, i) => {
+      if (i === q.ok) { l.classList.add("bien"); $(".exp", l).classList.remove("oculto"); }
+      else if (i === sel) { l.classList.add("mal"); $(".exp", l).classList.remove("oculto"); }
+      $("input", l).disabled = true;
+    });
+    const ok = sel === q.ok;
+    puntos[q.n] = ok ? q.pts : 0;
+    const correcta = q.ops[q.ok].t.replace(/<[^>]+>/g, "");
+    mostrar(dev, ok ? "ok" : "mal", ok ? `<strong>¡Correcta!</strong> ${q.ops[q.ok].e}` : `<strong>Revisa.</strong> La respuesta correcta es «${correcta}». ${q.ops[q.ok].e}`);
+    resumen();
+  }, () => {
+    $$(".opcion", lista).forEach(l => { l.classList.remove("bien", "mal"); $(".exp", l).classList.add("oculto"); const i = $("input", l); i.disabled = false; i.checked = false; });
+    puntos[q.n] = null; resumen();
+  });
+}
+function armarGrilla(q, cuerpo) {
+  const t = document.createElement("table"); t.className = "grilla";
+  t.innerHTML = `<thead><tr><th>Término</th>${q.columnas.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>` +
+    q.filas.map((f, i) => `<tr><td><strong>${f.t}:</strong> ${f.def ? `<span class="def">${f.def}</span>` : ""}<span class="exp oculto">${f.e}</span></td>${q.columnas.map((c, j) => `<td><input type="radio" name="g${q.n}_${i}" value="${j}" aria-label="${f.t}: ${c}"></td>`).join("")}</tr>`).join("") + `</tbody>`;
+  cuerpo.appendChild(t);
+  botones(cuerpo, dev => {
+    const filas = $$("tbody tr", t);
+    const sel = filas.map(tr => $$("input", tr).findIndex(x => x.checked));
+    if (sel.some(s => s < 0)) { mostrar(dev, "info", "Marca una opción en cada fila antes de comprobar."); return false; }
+    let bien = 0;
+    filas.forEach((tr, i) => {
+      const ok = sel[i] === q.filas[i].c; if (ok) bien++;
+      tr.classList.add(ok ? "bien" : "mal"); $(".exp", tr).classList.remove("oculto");
+      $$("td", tr)[q.filas[i].c + 1].classList.add("correcta");
+      $$("input", tr).forEach(x => x.disabled = true);
+    });
+    puntos[q.n] = bien;
+    mostrar(dev, bien === q.filas.length ? "ok" : "mal", `<strong>${bien} de ${q.filas.length} filas correctas.</strong> La opción correcta de cada fila está sombreada en verde.`);
+    resumen();
+  }, () => {
+    $$("tbody tr", t).forEach(tr => { tr.classList.remove("bien", "mal"); $(".exp", tr).classList.add("oculto"); $$("td", tr).forEach(td => td.classList.remove("correcta")); $$("input", tr).forEach(x => { x.disabled = false; x.checked = false; }); });
+    puntos[q.n] = null; resumen();
+  });
+}
+
+
+function armarMulti(q, cuerpo) {
+  const t = document.createElement("table"); t.className = "grilla";
+  t.innerHTML = `<thead><tr><th>Característica</th>${q.columnas.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>` +
+    q.filas.map((f, i) => `<tr><td><strong>${f.t}</strong><span class="exp oculto">${f.e}</span></td>${q.columnas.map((c, j) => `<td><input type="checkbox" name="m${q.n}_${i}" value="${j}" aria-label="${f.t}: ${c}"></td>`).join("")}</tr>`).join("") + `</tbody>`;
+  cuerpo.appendChild(t);
+  botones(cuerpo, dev => {
+    const filas = $$("tbody tr", t);
+    const sel = filas.map(tr => $$("input", tr).map((x, j) => x.checked ? j : -1).filter(j => j >= 0));
+    if (sel.some(s => !s.length)) { mostrar(dev, "info", "Marca al menos un estado en cada fila antes de comprobar."); return false; }
+    let bien = 0;
+    filas.forEach((tr, i) => {
+      const c = q.filas[i].c, ok = sel[i].length === c.length && c.every(j => sel[i].includes(j)); if (ok) bien++;
+      tr.classList.add(ok ? "bien" : "mal"); $(".exp", tr).classList.remove("oculto");
+      c.forEach(j => $$("td", tr)[j + 1].classList.add("correcta"));
+      $$("input", tr).forEach(x => x.disabled = true);
+    });
+    puntos[q.n] = bien;
+    mostrar(dev, bien === q.filas.length ? "ok" : "mal", `<strong>${bien} de ${q.filas.length} filas correctas.</strong> Los estados correctos de cada fila están sombreados en verde. Una fila vale solo si marcaste todos los que corresponden y ninguno de más.`);
+    resumen();
+  }, () => {
+    $$("tbody tr", t).forEach(tr => { tr.classList.remove("bien", "mal"); $(".exp", tr).classList.add("oculto"); $$("td", tr).forEach(td => td.classList.remove("correcta")); $$("input", tr).forEach(x => { x.disabled = false; x.checked = false; }); });
+    puntos[q.n] = null; resumen();
+  });
+}
+
+function armarChecks(q, cuerpo) {
+  const lista = document.createElement("div"); lista.className = "opciones-lista";
+  q.ops.forEach((o, i) => {
+    const l = document.createElement("label"); l.className = "opcion";
+    l.innerHTML = `<input type="checkbox" name="q${q.n}" value="${i}"><span>${o.t}<span class="exp oculto">${o.e}</span></span>`;
+    lista.appendChild(l);
+  });
+  cuerpo.appendChild(lista);
+  botones(cuerpo, dev => {
+    const sel = $$("input", lista).map((x, i) => x.checked ? i : -1).filter(i => i >= 0);
+    if (!sel.length) { mostrar(dev, "info", "Marca al menos una opción antes de comprobar."); return false; }
+    $$(".opcion", lista).forEach((l, i) => {
+      const deb = q.ok.includes(i), marc = sel.includes(i);
+      if (deb) l.classList.add(marc ? "bien" : "falta");
+      else if (marc) l.classList.add("mal");
+      if (deb || marc) $(".exp", l).classList.remove("oculto");
+      $("input", l).disabled = true;
+    });
+    const ok = sel.length === q.ok.length && q.ok.every(i => sel.includes(i));
+    puntos[q.n] = ok ? q.pts : 0;
+    mostrar(dev, ok ? "ok" : "mal", ok ? "<strong>¡Correcta!</strong> Marcaste todas las que corresponden y ninguna de más."
+      : "<strong>Revisa.</strong> Las opciones correctas están en verde (con borde punteado las que te faltó marcar). Para sumar los puntos hay que marcar todas las correctas y ninguna incorrecta.");
+    resumen();
+  }, () => {
+    $$(".opcion", lista).forEach(l => { l.classList.remove("bien", "mal", "falta"); $(".exp", l).classList.add("oculto"); const i = $("input", l); i.disabled = false; i.checked = false; });
+    puntos[q.n] = null; resumen();
+  });
+}
+function armarTexto(q, cuerpo) {
+  const t = document.createElement("table"); t.className = "grilla";
+  t.innerHTML = `<thead><tr><th>${q.col1}</th><th>${q.col2}</th></tr></thead><tbody>` +
+    q.filas.map((f, i) => `<tr><td><strong>${f.t}</strong><span class="exp oculto">${f.e}</span></td><td><input type="text" class="campo" autocomplete="off" spellcheck="false" aria-label="${f.t}"></td></tr>`).join("") + `</tbody>`;
+  cuerpo.appendChild(t);
+  botones(cuerpo, dev => {
+    const filas = $$("tbody tr", t);
+    const val = filas.map(tr => $("input", tr).value.trim());
+    if (val.some(v => !v)) { mostrar(dev, "info", "Completa todas las filas antes de comprobar."); return false; }
+    let bien = 0;
+    filas.forEach((tr, i) => {
+      const f = q.filas[i], ok = [f.r].concat(f.alt || []).includes(val[i]); if (ok) bien++;
+      tr.classList.add(ok ? "bien" : "mal"); $(".exp", tr).classList.remove("oculto"); $("input", tr).disabled = true;
+    });
+    puntos[q.n] = bien;
+    mostrar(dev, bien === q.filas.length ? "ok" : "mal", `<strong>${bien} de ${q.filas.length} correctas.</strong> ${q.nota || ""}`);
+    resumen();
+  }, () => {
+    $$("tbody tr", t).forEach(tr => { tr.classList.remove("bien", "mal"); $(".exp", tr).classList.add("oculto"); const x = $("input", tr); x.disabled = false; x.value = ""; });
+    puntos[q.n] = null; resumen();
+  });
+}
+/* ---------- Resultado por aprendizaje (nota truncada, sin redondear) ---------- */
+function resumen() {
+  const nombre = $("#nombre").value.trim() || "(escribe tu nombre arriba)";
+  const fecha = new Date().toLocaleDateString("es-AR", { day: "2-digit", month: "2-digit", year: "numeric" });
+  const respondidas = PREGUNTAS.filter(q => puntos[q.n] !== null).length;
+  let todos = true;
+  const filas = APRENDIZAJES.map(a => {
+    const qs = PREGUNTAS.filter(q => q.ap.includes(a.id));
+    const max = qs.reduce((s, q) => s + q.pts, 0);
+    const obt = qs.reduce((s, q) => s + (puntos[q.n] || 0), 0);
+    const faltan = qs.filter(q => puntos[q.n] === null).length;
+    const nota = Math.floor(10 * obt / max);
+    const aprueba = nota >= 7 && faltan === 0;
+    if (!aprueba) todos = false;
+    const estado = faltan ? `<span class="marca-pend">faltan ${faltan}</span>` : aprueba ? `<span class="marca-ok">✓ aprobado</span>` : `<span class="marca-mal">✗ a recuperar</span>`;
+    return `<tr><td><strong>${a.id}</strong> · ${a.nombre}<br><span class="nota">Preguntas ${qs.map(q => q.n).join(", ")}</span></td><td>${obt} de ${max}</td><td>${a.min}</td><td>${faltan ? "–" : nota}</td><td>${estado}</td></tr>`;
+  }).join("");
+  const total = PREGUNTAS.reduce((s, q) => s + (puntos[q.n] || 0), 0);
+  const final = respondidas < PREGUNTAS.length
+    ? `<p class="nota">Respondiste ${respondidas} de ${PREGUNTAS.length} preguntas. El resultado final aparece cuando respondas todas.</p>`
+    : todos ? `<p class="total marca-ok">Aprobaste todos los aprendizajes.</p>` : `<p class="total marca-mal">Hay aprendizajes para repasar antes del coloquio.</p><p class="nota">Vuelve a leer la teoría y los TP resueltos, y prueba otra vez las preguntas en rojo.</p>`;
+  $("#resumen").innerHTML = `<h3>Autoevaluación N° 7 · Tabla periódica y el átomo</h3>
+    <div class="cab"><span>${nombre}</span><span>${fecha}</span></div>
+    <div style="overflow-x:auto"><table><thead><tr><th>Aprendizaje</th><th>Puntos</th><th>Mínimo</th><th>Nota</th><th>Estado</th></tr></thead><tbody>${filas}</tbody></table></div>
+    <p class="nota">Puntos de toda la autoevaluación: ${total} de 85. La nota es 10 × puntos ÷ máximo, sin redondear.</p>${final}`;
+}
+
+[1, 2, 3, 4].forEach(s => { const h = $(`#preguntas${s}`); PREGUNTAS.filter(q => q.sec === s).forEach(q => h.appendChild(bloque(q))); });
+$("#nombre").addEventListener("input", resumen);
+resumen();
+
+</script>
+</body>
+</html>

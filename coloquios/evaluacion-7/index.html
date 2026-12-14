@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluación N° 7: Tabla periódica y el átomo – Coloquios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../clases/01-materia-medicion-densidad/simuladores/estilo.css">
+<style>
+.clases { display: grid; gap: 12px; }
+a.clase { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; text-decoration: none; color: var(--ink); }
+a.clase:hover, a.clase:focus-visible { border-color: var(--accent); outline: none; }
+.clase .n { font-family: var(--font-mono); font-size: 24px; color: var(--accent); text-align: center; }
+.clase .t { font-family: var(--font-display); font-size: 22px; font-weight: 700; display: block; }
+.clase .d { font-size: 16px; color: var(--muted); }
+.vacio { margin: 0; padding: 12px 18px; border: 1px dashed var(--line); border-radius: 14px; color: var(--muted); font-size: 16px; }
+.lista-control label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; font-size: 17px; }
+.lista-control input { width: 22px; height: 22px; flex: none; accent-color: var(--accent); margin-top: 2px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="kicker">CIENCIAS NATURALES – QUÍMICA · 1.ER AÑO · INTENSIFICACIÓN Y COLOQUIOS</div>
+  <h1>Evaluación N° 7: Tabla periódica y el átomo</h1>
+  <p class="lead">Todo lo que necesitas para recuperar la Evaluación N° 7: los trabajos prácticos para tu carpeta y la práctica con corrección inmediata.</p>
+</header>
+<nav class="secciones" aria-label="Partes">
+  <div class="fila">
+    <a href="../../">← Todas las páginas</a>
+    <a href="#teoria">Teoría</a>
+    <a href="#tp">Trabajos prácticos</a>
+    <a href="#practica">Practicar</a>
+    <button type="button" id="tema">Tema oscuro</button>
+  </div>
+</nav>
+<main>
+<section class="bloque" id="teoria">
+  <div class="titulo"><span class="num">1</span><h2>La teoría</h2></div>
+  <p class="pregunta">Antes de resolver los trabajos prácticos y las autoevaluaciones, repasa la teoría: los TP solos no alcanzan.</p>
+  <div class="clases">
+    <a class="clase" href="../../teoria/tabla-periodica-y-atomo/">
+      <span class="n">T</span>
+      <span><span class="t">Teoría: La tabla periódica y el átomo</span><span class="d">Símbolos y fórmulas, la tabla periódica (períodos, grupos, metales, no metales y metaloides), el átomo, número atómico y másico, isótopos e iones.</span></span>
+    </a>
+  </div>
+</section>
+<section class="bloque" id="tp">
+  <div class="titulo"><span class="num">2</span><h2>Los trabajos prácticos para tu carpeta</h2></div>
+  <p class="pregunta">Para el coloquio presentas la carpeta con estos trabajos prácticos, resueltos tal como se muestran: completos, prolijos y escritos a mano.</p>
+  <div class="clases">
+    <a class="clase" href="../tp15-simbolos-tabla-periodica/">
+      <span class="n">TP 15</span>
+      <span><span class="t">Símbolos y tabla periódica · Modelo resuelto</span><span class="d">Símbolos y nombres de los elementos, Mendeléiev y Moseley, número atómico y metales, no metales y metaloides.</span></span>
+    </a>
+  </div>
+</section>
+<section class="bloque" id="practica">
+  <div class="titulo"><span class="num">3</span><h2>Practicar para recuperar la evaluación</h2></div>
+  <div class="lema" role="note" style="border-left:6px solid var(--accent);background:var(--surface);border-radius:0 12px 12px 0;padding:14px 18px;font-size:18px;line-height:1.5"><strong>De los errores se aprende…</strong> siempre y cuando revise en qué me equivoqué, porque si no, no voy a aprender nada y seguiré cometiendo los mismos errores.<span style="display:block;font-size:15px;color:var(--muted);margin-top:6px">Cada vez que una respuesta salga en rojo, lee la explicación y anota en tu carpeta en qué te equivocaste antes de seguir.</span></div>
+  <p class="nota">Estas páginas corrigen al instante y no guardan tus respuestas: al terminar, haz una captura de pantalla del resultado.</p>
+  <div class="clases">
+    <a class="clase" href="../autoevaluacion-7-tabla-periodica/">
+      <span class="n">AE7</span>
+      <span><span class="t">Autoevaluación N° 7: Tabla periódica y el átomo</span><span class="d">Las preguntas de la Evaluación N° 7, con corrección y explicación inmediatas.</span></span>
+    </a>
+    <a class="clase" href="../../clases/02-tabla-periodica/">
+      <span class="n">P</span>
+      <span><span class="t">Práctica: Tabla periódica, primera aproximación</span><span class="d">Símbolos, nombres y ubicación en la tabla; protones, neutrones y electrones.</span></span>
+    </a>
+  </div>
+</section>
+</main>
+<footer>Ciencias Naturales – Química · 1.er año · Ing. Agr. Silvina C. Prieto</footer>
+<script>
+(() => {
+  const b = document.getElementById("tema"), raiz = document.documentElement;
+  let t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const ap = () => { raiz.dataset.theme = t; b.textContent = t === "dark" ? "Tema claro" : "Tema oscuro"; };
+  ap(); b.addEventListener("click", () => { t = t === "dark" ? "light" : "dark"; ap(); });
+})();
+</script>
+</body>
+</html>
