@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP N° 13: Estados de agregación – Sustancias puras y mezclas · Modelo resuelto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../clases/01-materia-medicion-densidad/simuladores/estilo.css">
+<style>
+.informe { background: #fffdf7; color: #1d2320; border: 1px solid var(--line); border-radius: 12px; padding: 28px 32px; display: grid; gap: 14px; font-size: 18px; line-height: 1.6; }
+.informe h2 { font-family: var(--font-display); font-size: 26px; margin: 0; text-align: center; }
+.informe h3 { font-family: var(--font-display); font-size: 20px; margin: 10px 0 0; border-bottom: 2px solid #c9c2ad; padding-bottom: 4px; }
+.informe h4 { margin: 4px 0 0; font-size: 18px; }
+.informe p, .informe ul, .informe ol { margin: 0; }
+.informe .encabezado { border: 1px solid #c9c2ad; border-radius: 8px; padding: 10px 14px; display: grid; gap: 2px; font-size: 16px; }
+.informe .completar { color: #7a6f55; font-style: italic; }
+.informe table { border-collapse: collapse; width: 100%; font-size: 16px; }
+.informe th, .informe td { border: 1px solid #b9b19a; padding: 6px 10px; text-align: left; vertical-align: top; }
+.informe th { background: #f1ecdd; }
+.esquemas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.esquemas figure { margin: 0; background: #fff; border: 1px solid #d9d3c1; border-radius: 10px; padding: 8px; }
+.esquemas svg { width: 100%; height: auto; display: block; }
+.esquemas figcaption { font-size: 14px; text-align: center; color: #4a5558; }
+.nota-alumno { border-left: 4px solid var(--warn); background: color-mix(in srgb, var(--warn) 10%, var(--surface)); padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: 16px; }
+.lista-control label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; font-size: 17px; }
+.lista-control input { width: 22px; height: 22px; flex: none; accent-color: var(--accent); margin-top: 2px; }
+@media print {
+  nav.secciones, .no-imprimir, footer { display: none !important; }
+  body { background: #fff; }
+  .informe { border: none; padding: 0; }
+}
+.resp { margin: 0; padding: 6px 12px; border-left: 4px solid #2f7d5b; background: #eef6f1; border-radius: 0 8px 8px 0; }
+.resp b { color: #1f5e43; }
+.proc { margin: 0; padding: 6px 12px; border-left: 4px solid #c9c2ad; background: #f7f4ea; border-radius: 0 8px 8px 0; font-family: "IBM Plex Mono", monospace; font-size: 15px; line-height: 1.7; white-space: pre-line; }
+.por-que { font-size: 15px; color: #4a5558; margin: 2px 0 0 16px; }
+.consigna { font-weight: 600; margin-top: 6px !important; }
+.pasos4 { display: grid; gap: 6px; }
+.pasos4 > div { display: grid; grid-template-columns: 150px 1fr; gap: 10px; border: 1px solid #d9d3c1; border-radius: 8px; padding: 8px 12px; background: #fff; }
+.pasos4 > div > b { color: #1f5e43; }
+.esq { max-width: 340px; background: #fff; border: 1px solid #d9d3c1; border-radius: 8px; padding: 6px; }
+.esq svg { width: 100%; height: auto; display: block; }
+@media (max-width: 640px) { .pasos4 > div { grid-template-columns: 1fr; } }
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="kicker">CIENCIAS NATURALES – QUÍMICA · 1.ER AÑO · INTENSIFICACIÓN Y COLOQUIOS</div>
+  <h1>TP N° 13: Estados de agregación, sustancias puras y mezclas · Modelo resuelto</h1>
+  <p class="lead">Así tiene que quedar el TP N° 13 en tu carpeta para el coloquio. Sirve para la Evaluación N° 5 (estados de agregación) y para la N° 6 (sustancias puras y mezclas).</p>
+</header>
+<nav class="secciones" aria-label="Partes">
+  <div class="fila">
+    <a href="../evaluacion-5/">← Evaluación N° 5</a>
+    <a href="../../teoria/estados-de-agregacion/">Teoría</a>
+    <a href="../../herramientas/resolver-problemas/">Herramientas</a>
+    <button type="button" id="tema">Tema oscuro</button>
+  </div>
+</nav>
+<main>
+<section class="bloque" id="como">
+  <div class="titulo"><span class="num">1</span><h2>Cómo presentarlo en la carpeta</h2></div>
+  <ul>
+    <li>Copia el número de cada consigna, la consigna y la respuesta correcta.</li>
+    <li>En las preguntas con imágenes, escribe la letra y <strong>por qué</strong> elegiste esa imagen: cuántos tipos de partículas hay, si son átomos sueltos o moléculas, y si están mezcladas en forma pareja o separadas.</li>
+  </ul>
+  <p class="no-imprimir"><button type="button" class="boton" onclick="print()">Imprimir el modelo</button></p>
+</section>
+<section class="bloque" id="tp">
+  <div class="titulo"><span class="num">2</span><h2>El TP resuelto</h2></div>
+  <article class="informe">
+    <h2>TP N° 13: Estados de agregación – Sustancias puras y mezclas</h2>
+    <div class="encabezado">
+      <span><strong>Institución:</strong> Escuela Experimental PROA – Sede Marcos Juárez</span>
+      <span><strong>Asignatura:</strong> Ciencias Naturales Química</span>
+      <span><strong>Curso y fecha:</strong> <span class="completar">1.° año, división … · fecha</span></span>
+      <span><strong>Alumno/a:</strong> <span class="completar">apellido y nombre</span></span>
+    </div>
+<p class="nota-alumno no-imprimir">Este TP tiene muchas preguntas con imágenes. En las opciones con letras, <strong>A</strong> es la imagen de arriba a la izquierda, <strong>B</strong> la de arriba a la derecha, <strong>C</strong> la de abajo a la izquierda y <strong>D</strong> la de abajo a la derecha. Para interpretar los dibujos de partículas: cada tipo de esfera (color y tamaño) es un tipo de átomo; esferas unidas forman una molécula.</p>
+    <h3>Parte 1: Estados de agregación</h3>
+    <p class="consigna">1- Marca cada característica al estado de agregación que corresponde.</p>
+    <p class="resp"><b>Respuesta:</b> <br>Forma propia → <strong>sólido</strong><br>Volumen propio → <strong>sólido y líquido</strong><br>Forma del recipiente que los contiene → <strong>líquido y gaseoso</strong><br>Volumen del recipiente que los contiene → <strong>gaseoso</strong><br>Partículas fuertemente atraídas entre sí, con movimiento de vibración → <strong>sólido</strong><br>Partículas menos fuertemente atraídas que en los sólidos, que se deslizan entre sí (fluyen) → <strong>líquido</strong><br>Compresibles → <strong>gaseoso</strong><br>Partículas con movimiento muy libre → <strong>gaseoso</strong></p>
+    <p class="por-que">Algunas características corresponden a dos estados: hay que marcar los dos.</p>
+    <p class="consigna">2- Marca lo que corresponde.</p>
+    <p class="resp"><b>Respuesta:</b> <br>Pasaje de líquido a gaseoso → <strong>vaporización</strong><br>Pasaje de gaseoso a líquido → <strong>condensación</strong><br>Pasaje de sólido a líquido → <strong>fusión</strong><br>Pasaje de líquido a sólido → <strong>solidificación</strong></p>
+    <p class="consigna">3- ¿Qué cambios de estado se producen en estas situaciones de la vida cotidiana?</p>
+    <p class="resp"><b>Respuesta:</b> <br>La cera de una vela se endurece al enfriarse → <strong>solidificación</strong><br>Al sacar una botella del freezer un día húmedo de verano, se cubre de agua → <strong>condensación</strong> (el vapor de agua del aire se enfría al tocar la botella y pasa a líquido)<br>La ropa mojada se seca al sol → <strong>vaporización</strong> (por evaporación)<br>Un cubo de hielo se derrite a temperatura ambiente → <strong>fusión</strong></p>
+    <p class="consigna">4- ¿Qué factores pueden provocar cambios de estado?</p>
+    <p class="resp"><b>Respuesta:</b> <strong>Temperatura y presión.</strong></p>
+    <p class="por-que">La densidad cambia con el estado, pero no lo provoca.</p>
+    <p class="consigna">5- Según el modelo cinético-corpuscular, ¿qué figura representa una sustancia en estado gaseoso?</p>
+    <p class="resp"><b>Respuesta:</b> <strong>a</strong>: las partículas están muy separadas.</p>
+    <p class="por-que">b representa un líquido (juntas y desordenadas) y c, un sólido (juntas y ordenadas).</p>
+    <p class="consigna">6- Lee el texto y marca todas las opciones donde se utiliza el modelo cinético-corpuscular para representar la materia.</p>
+    <p class="resp"><b>Respuesta:</b> <strong>Opciones 1, 4 y 6</strong>: las esferas celestes ordenadas, la molécula de esferas unidas por barras y los dos círculos llenos de esferitas de colores.</p>
+    <p class="por-que">Las opciones 2, 3 y 5 son fotos (cubitos de hielo, sulfato de cobre y vasos con líquidos): muestran la materia como la vemos, no la representan con esferas.</p>
+    <h3>Parte 2: Sustancias puras y mezclas</h3>
+    <p class="consigna">7- El esquema representa cómo se clasifica la materia. Marca todas las afirmaciones verdaderas.</p>
+    <p class="resp"><b>Respuesta:</b> <strong>Las mezclas pueden ser homogéneas o heterogéneas</strong> y <strong>los compuestos y los elementos son sustancias puras</strong>.</p>
+    <p class="por-que">Las sustancias puras y las mezclas sí son materia (están debajo de «Materia» en el esquema), y los compuestos no son mezclas: son sustancias puras.</p>
+    <p class="consigna">8- Observa el esquema (esferas azules, y esferas blancas grandes unidas a grises) y marca todas las opciones correctas.</p>
+    <p class="resp"><b>Respuesta:</b> <strong>Se trata de una mezcla homogénea; hay dos sustancias; hay una sustancia pura compuesto (formada por dos átomos diferentes) y una sustancia pura elemento (formada por dos átomos iguales).</strong></p>
+    <p class="por-que">Las moléculas de dos esferas azules iguales son un elemento; las de una esfera blanca y una gris, un compuesto. Están mezcladas en forma pareja, sin zonas separadas: mezcla homogénea.</p>
+    <p class="consigna">9- Observa el esquema (moléculas verde-azul y moléculas blanca-gris) y marca todas las opciones correctas.</p>
+    <p class="resp"><b>Respuesta:</b> <strong>Se trata de una mezcla homogénea; hay dos sustancias; hay dos sustancias puras compuesto.</strong></p>
+    <p class="por-que">Cada molécula verde está unida a una azul: son átomos diferentes, así que es un compuesto. Las blancas unidas a grises forman otro compuesto. Hay dos tipos de moléculas, mezcladas en forma pareja.</p>
+    <p class="consigna">10- ¿Qué imagen corresponde a una mezcla heterogénea?</p>
+    <p class="resp"><b>Respuesta:</b> <strong>A</strong>: las esferas azules forman una capa separada arriba de las demás.</p>
+    <p class="por-que">B es una sustancia pura (un solo tipo de partícula). C y D tienen sus partículas mezcladas en forma pareja: son homogéneas.</p>
+    <p class="consigna">11- ¿Qué imagen corresponde a una mezcla homogénea?</p>
+    <p class="resp"><b>Respuesta:</b> <strong>A</strong>: dos tipos de moléculas mezcladas en forma pareja.</p>
+    <p class="por-que">B es una sustancia pura; en C las esferas blancas chicas quedan separadas abajo, y en D las azules quedan separadas arriba: C y D son heterogéneas.</p>
+    <p class="consigna">12- Mezcla heterogénea formada por tres compuestos: ¿qué imagen cumple con los criterios?</p>
+    <p class="resp"><b>Respuesta:</b> <strong>A</strong>: tres tipos de moléculas formadas por átomos diferentes, con una capa separada arriba.</p>
+    <p class="por-que">B tiene un elemento (las azules); C está formada por elementos (esferas sueltas); D es homogénea.</p>
+    <p class="consigna">13- Mezcla heterogénea formada por tres sustancias, dos compuestos y un elemento: ¿qué imagen cumple con los criterios?</p>
+    <p class="resp"><b>Respuesta:</b> <strong>A</strong>: el elemento (esferas azules) forma una capa separada sobre los dos compuestos.</p>
+    <p class="por-que">B es homogénea, C está formada solo por elementos y D es homogénea.</p>
+    <p class="consigna">14- Mezcla homogénea formada por dos sustancias, un compuesto y un elemento: ¿qué imagen cumple con los criterios?</p>
+    <p class="resp"><b>Respuesta:</b> <strong>A</strong>: el compuesto (blanca unida a gris) y el elemento (dos azules unidas) mezclados en forma pareja.</p>
+    <p class="por-que">B tiene dos compuestos, C tiene dos compuestos y D está formada solo por elementos.</p>
+    <p class="consigna">15- Mezcla homogénea formada por tres elementos: ¿qué imagen cumple con los criterios?</p>
+    <p class="resp"><b>Respuesta:</b> <strong>A</strong>: tres tipos de esferas sueltas (blancas grandes, blancas chicas y verdes), mezcladas en forma pareja.</p>
+    <p class="por-que">Un elemento tiene un solo tipo de átomo. En B, C y D hay compuestos (esferas de distinto color unidas).</p>
+    <p class="consigna">16- Marca según corresponda.</p>
+    <p class="resp"><b>Respuesta:</b> <br>Agua destilada → <strong>compuesto</strong><br>Nitrato de sodio (NaNO₃) → <strong>compuesto</strong><br>Oro → <strong>elemento</strong><br>Oxígeno → <strong>elemento</strong><br>Aire → <strong>mezcla homogénea</strong><br>Agua potable → <strong>mezcla homogénea</strong> (tiene sales y gases disueltos)<br>Conjunto de monedas de 50 y 25 centavos → <strong>mezcla heterogénea</strong><br>Café con leche y azúcar → <strong>mezcla homogénea</strong><br>Alambre de cobre → <strong>elemento</strong><br>Galletita con chips de chocolate → <strong>mezcla heterogénea</strong><br>Nitrox (mezcla de oxígeno y nitrógeno para buzos) → <strong>mezcla homogénea</strong><br>Sopa de verduras → <strong>mezcla heterogénea</strong><br>Agua de mar → <strong>mezcla homogénea</strong> (agua con sales disueltas)</p>
+    <p class="consigna">17- Marca las opciones que podrían describir las imágenes.</p>
+    <p class="resp"><b>Respuesta:</b> <br>Imagen a → <strong>mezcla heterogénea</strong>: las esferas violetas quedan todas juntas abajo.<br>Imagen b → <strong>mezcla heterogénea</strong>: todavía hay un grupo de violetas sin mezclar.<br>Imagen c → <strong>mezcla homogénea</strong>: las violetas están repartidas en forma pareja.</p>
+  </article>
+</section>
+</main>
+<footer>Ciencias Naturales – Química · 1.er año · Ing. Agr. Silvina C. Prieto</footer>
+<script>
+(() => {
+  const b = document.getElementById("tema"), raiz = document.documentElement;
+  let t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const ap = () => { raiz.dataset.theme = t; b.textContent = t === "dark" ? "Tema claro" : "Tema oscuro"; };
+  ap(); b.addEventListener("click", () => { t = t === "dark" ? "light" : "dark"; ap(); });
+})();
+</script>
+</body>
+</html>
